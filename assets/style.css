@@ -1386,3 +1386,39 @@ textarea {
         max-width: 90%;
     }
 }
+.account-action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.exchange-account-button {
+    padding: 12px 17px;
+    border: 1px solid #d9c8e8;
+    border-radius: 13px;
+    background: var(--lavender);
+    color: var(--purple-dark);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.exchange-account-button:hover {
+    background: var(--pink-light);
+    transform: translateY(-2px);
+}
+
+@media(max-width:480px) {
+    .account-action-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .account-action-buttons button {
+        width: 100%;
+    }
+}
