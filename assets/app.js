@@ -1,17 +1,34 @@
 /* RIMA STORE FF public static frontend — Supabase browser client */
-const db = window.supabase.createClient(RIMA_CONFIG.SUPABASE_URL, RIMA_CONFIG.SUPABASE_ANON_KEY);
+// Supabase is optional for rendering the public landing page. If its CDN is unavailable,
+// keep the storefront visible and let protected actions show a temporary connection notice.
+const supabaseReady = !!(window.supabase && typeof window.supabase.createClient === 'function');
+const db = supabaseReady ? window.supabase.createClient(RIMA_CONFIG.SUPABASE_URL, RIMA_CONFIG.SUPABASE_ANON_KEY) : null;
+const safeStorage = {
+    getItem(key){ try { return window.localStorage.getItem(key); } catch (_) { return null; } },
+    setItem(key,value){ try { window.localStorage.setItem(key,value); } catch (_) {} },
+    removeItem(key){ try { window.localStorage.removeItem(key); } catch (_) {} }
+};
+function createStoreId(){
+    if(window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID().replace(/-/g,'');
+    if(window.crypto && typeof window.crypto.getRandomValues === 'function'){
+        const bytes = new Uint8Array(16);
+        window.crypto.getRandomValues(bytes);
+        return Array.from(bytes, value => value.toString(16).padStart(2,'0')).join('');
+    }
+    return Date.now().toString(36) + Math.random().toString(36).slice(2);
+}
 const $ = (s, root=document) => root.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = (v,currency='DH') => Number(v||0).toLocaleString('fr-MA') + ' ' + (currency||'DH');
 const profileKey='rima_customer_profile_v1';
 const deviceKey='rima_store_device_v1';
-let deviceId=localStorage.getItem(deviceKey);if(!deviceId){deviceId=crypto.randomUUID().replaceAll('-','');localStorage.setItem(deviceKey,deviceId)}
+let deviceId=safeStorage.getItem(deviceKey);if(!deviceId){deviceId=createStoreId();safeStorage.setItem(deviceKey,deviceId)}
 let profile=null;
 try {
-    profile=JSON.parse(localStorage.getItem(profileKey)||'null');
+    profile=JSON.parse(safeStorage.getItem(profileKey)||'null');
 } catch (error) {
     console.warn('Saved customer profile is invalid; clearing it.', error);
-    localStorage.removeItem(profileKey);
+    safeStorage.removeItem(profileKey);
 }
 let currentAccount=null;
 let pendingDestination=null;
@@ -19,10 +36,10 @@ let pendingPaymentMethod=null;
 const announcementSeenKey='rima_store_seen_announcements_v1';
 const customerNotificationSeenKey='rima_store_seen_customer_notifications_v1';
 
-function getSeenAnnouncements(){try{return new Set(JSON.parse(localStorage.getItem(announcementSeenKey)||'[]').map(String))}catch(_){return new Set()}}
-function saveSeenAnnouncements(ids){localStorage.setItem(announcementSeenKey,JSON.stringify([...ids].slice(-500)))}
-function getSeenCustomerNotifications(){try{return new Set(JSON.parse(localStorage.getItem(customerNotificationSeenKey)||'[]').map(String))}catch(_){return new Set()}}
-function saveSeenCustomerNotifications(ids){localStorage.setItem(customerNotificationSeenKey,JSON.stringify([...ids].slice(-1000)))}
+function getSeenAnnouncements(){try{return new Set(JSON.parse(safeStorage.getItem(announcementSeenKey)||'[]').map(String))}catch(_){return new Set()}}
+function saveSeenAnnouncements(ids){safeStorage.setItem(announcementSeenKey,JSON.stringify([...ids].slice(-500)))}
+function getSeenCustomerNotifications(){try{return new Set(JSON.parse(safeStorage.getItem(customerNotificationSeenKey)||'[]').map(String))}catch(_){return new Set()}}
+function saveSeenCustomerNotifications(ids){safeStorage.setItem(customerNotificationSeenKey,JSON.stringify([...ids].slice(-1000)))}
 function markAnnouncementSeen(id){const seen=getSeenAnnouncements();seen.add(String(id));saveSeenAnnouncements(seen)}
 function markCustomerNotificationSeen(id){const seen=getSeenCustomerNotifications();seen.add(String(id));saveSeenCustomerNotifications(seen)}
 async function fetchStoreAnnouncements(){try{const {data,error}=await db.from('store_announcements').select('id,account_id,account_title,category,title,message,category_label,created_at').order('created_at',{ascending:false}).limit(100);if(error)throw error;return data||[]}catch(e){console.warn('Store announcements unavailable',e);return []}}
@@ -200,7 +217,7 @@ async function register(e){
     }
 
     try{
-        const token=crypto.randomUUID().replaceAll('-','');
+        const token=createStoreId();
         const {data,error}=await db.rpc('register_customer_profile_v1',{
             p_name:name,
             p_token:token
@@ -222,7 +239,7 @@ async function register(e){
         }
 
         profile={name,token};
-        localStorage.setItem(profileKey,JSON.stringify(profile));
+        safeStorage.setItem(profileKey,JSON.stringify(profile));
         closeModal();
         toast('تم حفظ اسمك بنجاح');
 
@@ -261,7 +278,7 @@ $('#profileBtn').onclick=()=>{
     `);
 
     $('#logout').onclick=()=>{
-        localStorage.removeItem(profileKey);
+        safeStorage.removeItem(profileKey);
         profile=null;
         closeModal();
         toast('تم تسجيل الخروج من هذا الجهاز');
@@ -775,7 +792,7 @@ async function submitAccountOrder(e,a){
         }
 
         const ext=file.name.split('.').pop().toLowerCase();
-        const path=`order-proofs/${crypto.randomUUID()}.${ext}`;
+        const path=`order-proofs/${createStoreId()}.${ext}`;
 
         const up=await db.storage.from('account-proofs').upload(path,file,{
             contentType:file.type,
@@ -1281,7 +1298,7 @@ document.addEventListener('click',e=>{
 const themeToggle=$('#themeToggle');
 
 if(themeToggle){
-    const savedTheme=localStorage.getItem('rima_theme_v1');
+    const savedTheme=safeStorage.getItem('rima_theme_v1');
 
     if(savedTheme==='dark')document.body.classList.add('dark-mode');
 
@@ -1291,7 +1308,7 @@ if(themeToggle){
         document.body.classList.toggle('dark-mode');
         const dark=document.body.classList.contains('dark-mode');
 
-        localStorage.setItem('rima_theme_v1',dark?'dark':'light');
+        safeStorage.setItem('rima_theme_v1',dark?'dark':'light');
         themeToggle.textContent=dark?'☀️':'🌙';
     };
 }
@@ -1331,6 +1348,8 @@ if(notificationBtn){
     });
 }
 
+// Reveal animation is opt-in: if this script or its dependencies fail, the page stays visible.
+document.documentElement.classList.add('js-reveal');
 // Reveal the original homepage sections on scroll.
 if('IntersectionObserver' in window){
     const revealObserver=new IntersectionObserver(
