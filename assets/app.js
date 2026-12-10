@@ -47,7 +47,7 @@ $('#exchangeAccount').onclick = () => openModal(`
     <div style="text-align:center">
         <div style="font-size:42px;margin-bottom:12px">🔄</div>
         <h2>تبديل الحساب</h2>
-        <p class="muted">تبديل الحساب غير متوفر حالياً، المرجو العودة لاحقاً.</p>
+        <p class="muted">تبديل الحساب غير متوفر حاليا.</p>
         <button class="primary-button" id="exchangeOk">حسناً</button>
     </div>
 `);
