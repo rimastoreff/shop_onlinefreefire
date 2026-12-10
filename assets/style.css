@@ -1588,3 +1588,107 @@ body.dark-mode .register-field{background:rgba(255,255,255,.035)}
 @media(prefers-reduced-motion:reduce){
     .gender-choice-card,.gender-choice-icon,.account-explore-button,.register-success-state,.register-success-mark,.register-success-line span{animation:none!important;transition:none!important}
 }
+
+
+/* V14.9 — premium navigation cards and payment hub */
+.about-link-card{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    text-align:right;
+    min-height:245px;
+    color:inherit;
+    text-decoration:none;
+    cursor:pointer;
+    position:relative;
+    isolation:isolate;
+}
+.about-link-card:focus-visible,.payment-hub-card:focus-visible{
+    outline:3px solid rgba(171,137,202,.55);
+    outline-offset:4px;
+}
+.about-link-card .about-icon{transition:transform .25s,box-shadow .25s}
+.about-link-card:hover .about-icon{transform:translateY(-4px) rotate(-5deg);box-shadow:0 12px 24px rgba(120,85,145,.15)}
+.about-card-action{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    margin-top:auto;
+    padding:10px 15px;
+    border-radius:12px;
+    color:#fff;
+    background:linear-gradient(110deg,#dca0c2,#a58bd1);
+    font-size:12px;
+    font-weight:900;
+    box-shadow:0 7px 18px rgba(150,112,178,.18);
+    transition:transform .2s,box-shadow .2s;
+}
+.about-link-card:hover .about-card-action{transform:translateY(-2px);box-shadow:0 11px 23px rgba(150,112,178,.25)}
+.payment-hub-page{padding:36px 0 75px;min-height:65vh;animation:pageEnter .35s ease both}
+.payment-hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:900px;margin:30px auto}
+.payment-hub-card{
+    position:relative;
+    isolation:isolate;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    min-height:285px;
+    padding:28px;
+    overflow:hidden;
+    text-decoration:none;
+    color:var(--text,var(--purple-dark));
+    border:1px solid rgba(173,145,196,.26);
+    border-radius:26px;
+    background:linear-gradient(145deg,#fff,#fbf7ff);
+    box-shadow:0 14px 38px rgba(100,70,125,.09);
+    transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.payment-hub-card:before{
+    content:"";
+    position:absolute;
+    z-index:-1;
+    width:210px;height:210px;
+    top:-95px;left:-70px;
+    border-radius:50%;
+    background:rgba(220,173,215,.18);
+}
+.payment-hub-card:hover{transform:translateY(-6px);box-shadow:0 23px 48px rgba(100,70,125,.15);border-color:#c9afd9}
+.payment-hub-card:active{transform:scale(.985)}
+.payment-hub-icon{
+    display:grid;place-items:center;
+    width:70px;height:70px;
+    margin-bottom:17px;
+    border-radius:22px;
+    color:#fff;
+    font-size:32px;
+    background:linear-gradient(145deg,#e1a2c3,#a48bd1);
+    box-shadow:0 12px 24px rgba(160,120,184,.22);
+}
+.membership-hub-card .payment-hub-icon{background:linear-gradient(145deg,#e2bf83,#ad8cc5)}
+.payment-hub-kicker{font-size:10px;letter-spacing:1.7px;font-weight:900;color:#a18aaa;direction:ltr}
+.payment-hub-card h2{margin:7px 0;font-size:23px;font-weight:900}
+.payment-hub-card p{margin:0 0 22px;color:var(--muted);font-size:13px;line-height:2}
+.payment-hub-action{
+    display:inline-flex;align-items:center;gap:9px;
+    margin-top:auto;padding:12px 17px;
+    border-radius:13px;color:#fff;
+    background:linear-gradient(110deg,#d99cbd,#a18acc);
+    font-size:12px;font-weight:900;
+    box-shadow:0 8px 20px rgba(150,112,178,.2);
+}
+.payment-hub-footer{
+    display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+    max-width:900px;margin:28px auto 0;padding:20px;
+    border:1px solid var(--border);border-radius:18px;background:var(--white);
+    color:var(--muted);font-size:13px;
+}
+.payment-hub-footer a{color:var(--purple-dark);font-weight:900;text-decoration:none}
+.payment-hub-footer a:hover{text-decoration:underline}
+.service-list-page .service-guidance{margin:20px 0 25px}
+@media(max-width:650px){
+    .payment-hub-grid{grid-template-columns:1fr;gap:14px;margin:22px auto}
+    .payment-hub-card{min-height:235px;padding:22px;border-radius:22px}
+    .payment-hub-card h2{font-size:21px}
+    .about-link-card{min-height:215px}
+    .payment-hub-footer{align-items:flex-start;flex-direction:column}
+}
