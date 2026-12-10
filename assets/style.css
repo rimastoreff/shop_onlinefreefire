@@ -1439,3 +1439,8 @@ textarea {
 .notification-mark-read:hover{background:#f7effa}
 .payment-unavailable-note{margin:10px 0;border:1px solid #e8c7d0;background:#fff6f8;color:#9b4057}
 @media(prefers-reduced-motion:no-preference){.notification-card{transition:transform .18s ease,box-shadow .18s ease}.notification-card:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(100,65,115,.08)}}
+
+
+/* V14.7.0 — non-blocking temporary connection notice */
+.access-retry-notice{position:relative;z-index:20;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:9px 14px;background:#fff7e8;color:#77531a;border-bottom:1px solid #f1d9a8;font-size:13px;font-weight:700;text-align:center}
+.access-retry-notice button{border:1px solid #d7b56c;border-radius:9px;background:#fff;color:#77531a;padding:5px 10px;font:inherit;cursor:pointer}
