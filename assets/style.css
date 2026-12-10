@@ -1422,3 +1422,46 @@ textarea {
         width: 100%;
     }
 }
+
+
+/* Site-wide background image managed from the private Admin panel. */
+:root {
+    --site-background-image: none;
+    --site-background-overlay: rgba(250, 246, 249, .42);
+}
+body.dark-mode {
+    --site-background-overlay: rgba(23, 21, 27, .55);
+}
+body {
+    position: relative;
+    isolation: isolate;
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: linear-gradient(var(--site-background-overlay), var(--site-background-overlay)), var(--site-background-image);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+body.has-site-background-image .hero {
+    background:
+        radial-gradient(ellipse at 12% 15%, rgba(233,160,197,.10), transparent 35%),
+        radial-gradient(ellipse at 88% 80%, rgba(165,139,209,.10), transparent 38%),
+        transparent;
+}
+body.has-site-background-image.dark-mode .hero,
+body.dark-mode.has-site-background-image .hero {
+    background:
+        radial-gradient(ellipse at 12% 15%, rgba(217,149,186,.10), transparent 35%),
+        radial-gradient(ellipse at 88% 80%, rgba(165,139,209,.09), transparent 38%),
+        transparent;
+}
+body.has-site-background-image .accounts-section,
+body.has-site-background-image .payment-section,
+body.has-site-background-image .full-screen-state {
+    background: transparent;
+}
