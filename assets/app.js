@@ -364,7 +364,7 @@ function accountCard(a){
                 <h3>${esc(a.title)}</h3>
                 ${a.recommended?'<span class="tag recommended">⭐ موصى بها</span>':''}
             </div>
-            ${a.discount?`<span class="tag">🔥 تخفيض ${esc(a.discount.percent)}%</span>`:''}
+            ${a.discount?`<span class="discount-ribbon"><span class="discount-ribbon-icon">✦</span><span>عرض خاص</span><strong>وفر ${esc(a.discount.percent)}%</strong></span>`:''}
             <div class="account-card-price">
                 <span>الثمن ابتداءً من</span>
                 <strong>${price?money(price,currency):'حسب الاختيار'}</strong>
@@ -599,7 +599,7 @@ async function loadAccount(id){
                 <a href="#${a.category==='boys'?'boys':'girls'}">← رجوع للحسابات</a>
                 <h1>${esc(a.title)}</h1>
                 ${a.recommended?'<span class="tag recommended">⭐ موصى بها</span>':''}
-                ${a.discount?`<span class="tag">🔥 تخفيض ${esc(a.discount.percent)}%</span>`:''}
+                ${a.discount?`<span class="discount-ribbon"><span class="discount-ribbon-icon">✦</span><span>عرض خاص</span><strong>وفر ${esc(a.discount.percent)}%</strong></span>`:''}
                 <div class="account-detail-price">
                     <span>ثمن الحساب</span>
                     <strong>${startPrice?money(startPrice,a.currency||'DH'):'حسب طريقة الدفع'}</strong>
