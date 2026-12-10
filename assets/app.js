@@ -215,8 +215,8 @@ async function loadAppearance(){
 function showRegister(){
     openModal(`
         <section class="register-panel" dir="rtl">
-            <div class="register-decoration" aria-hidden="true">✦</div>
-            <div class="register-icon" aria-hidden="true">♡</div>
+            <div class="register-decoration" aria-hidden="true">✧</div>
+            <div class="register-icon" aria-hidden="true"><span>R</span></div>
             <span class="register-kicker">RIMA STORE FF · WELCOME</span>
             <h2>مرحبا بك في متجرنا</h2>
             <p class="register-description">اختَر اسماً يظهر معنا في طلباتك، واحتفظ به لتجربة تسوق أسهل في كل زيارة.</p>
@@ -231,9 +231,9 @@ function showRegister(){
                     <small>من 3 إلى 24 حرفاً أو رقماً</small>
                 </div>
                 <button class="register-submit" type="submit">
-                    <span>حفظ ومتابعة</span><span aria-hidden="true">♡</span>
+                    <span>حفظ ومتابعة</span><span class="register-submit-mark" aria-hidden="true">✦</span>
                 </button>
-                <p class="register-privacy">🔒 سيتم حفظ الاسم على هذا الجهاز فقط.</p>
+                <p class="register-privacy"><span aria-hidden="true">◆</span> سيتم حفظ الاسم على هذا الجهاز فقط.</p>
             </form>
         </section>
     `);
@@ -276,6 +276,19 @@ async function register(e){
         safeStorage.setItem(profileKey,JSON.stringify(profile));
         lastTrackedVisit='';
         await trackSiteVisit();
+
+        const registerPanel=$('.register-panel');
+        if(registerPanel){
+            registerPanel.classList.add('register-success-state');
+            registerPanel.innerHTML=`
+                <div class="register-success-mark" aria-hidden="true"><span>✓</span></div>
+                <span class="register-kicker">RIMA STORE FF</span>
+                <h2>تم حفظ اسمك بنجاح</h2>
+                <p class="register-description">أهلاً بك معنا. حسابك جاهز، نتمنى لك تجربة تسوق سهلة وممتعة.</p>
+                <div class="register-success-line"><span></span></div>
+            `;
+            await new Promise(resolve=>setTimeout(resolve,1450));
+        }
         closeModal();
         toast('تم حفظ اسمك بنجاح');
 
@@ -414,16 +427,20 @@ function loadAccountCategories(){
             </div>
             <div class="gender-choice-grid">
                 <a class="gender-choice-card girls-choice" href="#girls">
-                    <span class="gender-choice-icon">👧</span>
+                    <span class="gender-choice-icon" aria-hidden="true">
+                        <svg viewBox="0 0 96 96" focusable="false"><circle cx="48" cy="34" r="17" fill="currentColor" opacity=".9"/><path d="M18 83c2-19 13-29 30-29s28 10 30 29" fill="currentColor" opacity=".9"/><path d="M30 34c0-19 9-28 19-28 12 0 20 10 20 25-5-6-10-9-17-10-5 7-12 11-22 13Z" fill="currentColor"/></svg>
+                    </span>
                     <h2>حسابات البنات</h2>
-                    <p>الحسابات المصنفة في قسم البنات.</p>
-                    <span class="account-explore-button">عرض الحسابات ←</span>
+                    <p>تصفّحي الحسابات المتوفرة واختاري ما يناسبك.</p>
+                    <span class="account-explore-button">اكتشفي الحسابات <span aria-hidden="true">←</span></span>
                 </a>
                 <a class="gender-choice-card boys-choice" href="#boys">
-                    <span class="gender-choice-icon">👦</span>
+                    <span class="gender-choice-icon" aria-hidden="true">
+                        <svg viewBox="0 0 96 96" focusable="false"><circle cx="48" cy="34" r="17" fill="currentColor" opacity=".9"/><path d="M18 83c2-19 13-29 30-29s28 10 30 29" fill="currentColor" opacity=".9"/><path d="M31 29c2-15 9-23 19-23 9 0 16 7 18 20-10-6-24-6-37 3Z" fill="currentColor"/></svg>
+                    </span>
                     <h2>حسابات الأولاد</h2>
-                    <p>الحسابات المصنفة في قسم الأولاد.</p>
-                    <span class="account-explore-button">عرض الحسابات ←</span>
+                    <p>تصفّح الحسابات المتوفرة واختر ما يناسبك.</p>
+                    <span class="account-explore-button">اكتشف الحسابات <span aria-hidden="true">←</span></span>
                 </a>
             </div>
         </section>
