@@ -715,13 +715,19 @@ footer {
 
 /* ANIMATION */
 
+/* Keep the storefront visible by default. Animations are enabled only after app.js starts. */
 .reveal {
-    opacity: 0;
-    transform: translateY(20px);
+    opacity: 1;
+    transform: none;
     transition: opacity .7s ease, transform .7s ease;
 }
 
-.reveal.show {
+.js-reveal .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.js-reveal .reveal.show {
     opacity: 1;
     transform: translateY(0);
 }
