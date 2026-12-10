@@ -1465,3 +1465,11 @@ body.has-site-background-image .payment-section,
 body.has-site-background-image .full-screen-state {
     background: transparent;
 }
+
+/* FIX: keep homepage content visible immediately during refresh */
+.reveal,
+.reveal.show {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+}
