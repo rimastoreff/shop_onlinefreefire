@@ -1692,3 +1692,10 @@ body.dark-mode .register-field{background:rgba(255,255,255,.035)}
     .about-link-card{min-height:215px}
     .payment-hub-footer{align-items:flex-start;flex-direction:column}
 }
+
+
+/* V15.0 — faster tap feedback and lighter interaction transitions */
+html{scroll-behavior:auto}
+button,a,[role="button"]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.primary-button,.secondary-button,.nav-button,.instagram-button,.btn,.payment-card,.register-submit,.close,.about-link-card,.payment-hub-card{transition-duration:.12s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
