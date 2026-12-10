@@ -363,7 +363,100 @@ async function attachDiscounts(rows){
     }
 }
 
+async function hashCustomerToken(token){
+    const bytes=new TextEncoder().encode(String(token||''));
+    const digest=await crypto.subtle.digest('SHA-256',bytes);
+    return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+function ratingStars(value){
+    const n=Math.max(0,Math.min(5,Number(value)||0));
+    return '★'.repeat(n)+'☆'.repeat(5-n);
+}
+
+async function loadStoreRatings(){
+    const summary=$('#storeRatingSummary');
+    const reviews=$('#storeApprovedReviews');
+    const admin=$('#storeAdminRating');
+    if(!summary||!reviews||!admin||!db)return;
+    summary.textContent='جاري تحميل التقييمات...';
+    try{
+        const [{data:approved,error:reviewsError},{data:adminData,error:adminError}]=await Promise.all([
+            db.from('store_reviews').select('id,customer_name,rating,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(30),
+            db.from('store_admin_rating').select('rating,updated_at').eq('id',true).maybeSingle()
+        ]);
+        if(reviewsError)throw reviewsError;
+        if(adminError)throw adminError;
+        const rows=approved||[];
+        const average=rows.length?rows.reduce((sum,row)=>sum+Number(row.rating||0),0)/rows.length:0;
+        summary.innerHTML=rows.length
+            ?'<strong>'+average.toFixed(1)+'/5</strong> <span class="rating-stars">'+ratingStars(Math.round(average))+'</span><small>'+rows.length+' تقييم من الزبائن</small>'
+            :'لا توجد تقييمات زبائن منشورة بعد.';
+        const adminRating=Number(adminData?.rating||0);
+        admin.innerHTML=adminRating
+            ?'<span class="rating-stars">'+ratingStars(adminRating)+'</span><strong>'+adminRating+'/5</strong><small>تقييم المتجر من الإدارة</small>'
+            :'تقييم الإدارة لم يُضف بعد.';
+        reviews.innerHTML=rows.length?rows.map(row=>'<article class="store-review-item"><div><strong>'+esc(row.customer_name)+'</strong><span class="rating-stars">'+ratingStars(row.rating)+'</span></div><small>'+new Date(row.created_at).toLocaleDateString('ar-MA')+'</small></article>').join('')
+            :'<p class="muted">ستظهر هنا تقييمات الزبائن بعد موافقة الإدارة عليها.</p>';
+    }catch(error){
+        console.warn('Store ratings unavailable:',error);
+        summary.textContent='تعذر تحميل التقييمات حالياً.';
+        reviews.innerHTML='<p class="muted">تحقق من إعداد جدول التقييمات في Supabase.</p>';
+        admin.textContent='تعذر تحميل تقييم الإدارة.';
+    }
+}
+
+async function submitStoreReview(event){
+    event.preventDefault();
+    if(!profile?.token){
+        toast('سجل اسمك في حسابي أولاً لإرسال التقييم.');
+        showRegister();
+        return;
+    }
+    const form=event.currentTarget;
+    const button=form.querySelector('button[type="submit"]');
+    const rating=Number(new FormData(form).get('rating'));
+    if(!Number.isInteger(rating)||rating<1||rating>5){
+        toast('اختَر تقييماً من نجمة إلى 5 نجوم.');
+        return;
+    }
+    if(!db){toast('تعذر الاتصال بقاعدة البيانات.');return;}
+    button.disabled=true;
+    button.textContent='جاري إرسال التقييم...';
+    try{
+        const tokenHash=await hashCustomerToken(getToken());
+        const {error}=await db.from('store_reviews').insert({
+            customer_name:profile.name,
+            customer_token_hash:tokenHash,
+            rating,
+            status:'pending'
+        });
+        if(error){
+            if(error.code==='23505'){
+                toast('سبق لك إرسال تقييم لهذا المتجر.');
+            }else{
+                console.error('Review submission failed:',error);
+                toast('تعذر إرسال التقييم. تأكد من إعداد Supabase.');
+            }
+            return;
+        }
+        form.reset();
+        toast('توصلنا بتقييمك. سيظهر بعد مراجعة الإدارة.');
+    }catch(error){
+        console.error('Review submission failed:',error);
+        toast('وقع مشكل أثناء إرسال التقييم.');
+    }finally{
+        button.disabled=false;
+        button.textContent='إرسال التقييم';
+    }
+}
+
+document.addEventListener('submit',event=>{
+    if(event.target?.id==='storeReviewForm')submitStoreReview(event);
+});
+
 async function loadHome(){
+    await loadStoreRatings();
     return true;
 }
 
