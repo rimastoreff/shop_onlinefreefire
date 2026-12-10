@@ -1699,3 +1699,39 @@ html{scroll-behavior:auto}
 button,a,[role="button"]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .primary-button,.secondary-button,.nav-button,.instagram-button,.btn,.payment-card,.register-submit,.close,.about-link-card,.payment-hub-card{transition-duration:.12s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* V15.1 — lightweight, instant-feeling button feedback */
+a,button,[role="button"],input[type="submit"]{
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+}
+.primary-button,.secondary-button,.nav-button,.instagram-button,.btn,
+.payment-card,.register-submit,.close,.about-link-card,
+.payment-hub-card,.gender-choice-card,.account-explore-button,
+.notification-tab,.notification-mark-read,.exchange-account-button{
+    transition:transform .1s ease,border-color .1s ease,box-shadow .1s ease,background-color .1s ease!important;
+    will-change:auto;
+}
+.primary-button:hover,.secondary-button:hover,.nav-button:hover,
+.instagram-button:hover,.btn:hover,.payment-card:hover,
+.about-link-card:hover,.payment-hub-card:hover,.gender-choice-card:hover,
+.account-explore-button:hover,.notification-mark-read:hover,
+.exchange-account-button:hover{
+    filter:none!important;
+}
+.primary-button:active,.secondary-button:active,.nav-button:active,
+.instagram-button:active,.btn:active,.payment-card:active,
+.about-link-card:active,.payment-hub-card:active,
+.gender-choice-card:active,.account-explore-button:active,
+.notification-tab:active,.notification-mark-read:active,
+.exchange-account-button:active{
+    transform:scale(.985);
+}
+@media(prefers-reduced-motion:reduce){
+    a,button,[role="button"],input[type="submit"],.category-picker-page,
+    .full-screen-state,.payment-hub-page{
+        animation:none!important;
+        transition:none!important;
+    }
+}
