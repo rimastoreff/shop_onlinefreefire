@@ -15,11 +15,18 @@ try {
 }
 let currentAccount=null;
 let pendingDestination=null;
+let pendingPaymentMethod=null;
 const announcementSeenKey='rima_store_seen_announcements_v1';
+const customerNotificationSeenKey='rima_store_seen_customer_notifications_v1';
 
 function getSeenAnnouncements(){try{return new Set(JSON.parse(localStorage.getItem(announcementSeenKey)||'[]').map(String))}catch(_){return new Set()}}
 function saveSeenAnnouncements(ids){localStorage.setItem(announcementSeenKey,JSON.stringify([...ids].slice(-500)))}
+function getSeenCustomerNotifications(){try{return new Set(JSON.parse(localStorage.getItem(customerNotificationSeenKey)||'[]').map(String))}catch(_){return new Set()}}
+function saveSeenCustomerNotifications(ids){localStorage.setItem(customerNotificationSeenKey,JSON.stringify([...ids].slice(-1000)))}
+function markAnnouncementSeen(id){const seen=getSeenAnnouncements();seen.add(String(id));saveSeenAnnouncements(seen)}
+function markCustomerNotificationSeen(id){const seen=getSeenCustomerNotifications();seen.add(String(id));saveSeenCustomerNotifications(seen)}
 async function fetchStoreAnnouncements(){try{const {data,error}=await db.from('store_announcements').select('id,account_id,account_title,category,title,message,category_label,created_at').order('created_at',{ascending:false}).limit(100);if(error)throw error;return data||[]}catch(e){console.warn('Store announcements unavailable',e);return []}}
+
 function toast(msg){
     const t=$('#toast');
     if(!t){console.warn('Toast element is missing:',msg);return}
@@ -28,22 +35,48 @@ function toast(msg){
     clearTimeout(window.toastTimer);
     window.toastTimer=setTimeout(()=>{t.style.display='none'},3500);
 }
-function showStoreLoading(message='جاري تحميل الحسابات...'){let el=$('#storeLoadingOverlay');if(!el){el=document.createElement('div');el.id='storeLoadingOverlay';el.className='store-loading-overlay';el.setAttribute('role','status');el.setAttribute('aria-live','polite');el.innerHTML='<div class="store-loading-box"><span class="store-loader" aria-hidden="true"></span><strong class="store-loading-text"></strong><small>المرجو الانتظار قليلاً</small></div>';document.body.appendChild(el)}el.querySelector('.store-loading-text').textContent=message;el.classList.add('visible');return el}
-function hideStoreLoading(){const el=$('#storeLoadingOverlay');if(el)el.classList.remove('visible')}
+
+function showStoreLoading(message='جاري تحميل الحسابات...'){
+    let el=$('#storeLoadingOverlay');
+    if(!el){
+        el=document.createElement('div');
+        el.id='storeLoadingOverlay';
+        el.className='store-loading-overlay';
+        el.setAttribute('role','status');
+        el.setAttribute('aria-live','polite');
+        el.innerHTML='<div class="store-loading-box"><span class="store-loader" aria-hidden="true"></span><strong class="store-loading-text"></strong><small>المرجو الانتظار قليلاً</small></div>';
+        document.body.appendChild(el);
+    }
+    el.querySelector('.store-loading-text').textContent=message;
+    el.classList.add('visible');
+    return el;
+}
+
+function hideStoreLoading(){
+    const el=$('#storeLoadingOverlay');
+    if(el)el.classList.remove('visible');
+}
+
 function openModal(html){
     const modal=$('#modal');
     const content=$('#modalContent');
-    if(!modal||!content){console.error('Modal elements are missing.');return}
+    if(!modal||!content){
+        console.error('Modal elements are missing.');
+        return;
+    }
     content.innerHTML=html;
     modal.classList.remove('hidden');
 }
+
 function closeModal(){
     $('#modal')?.classList.add('hidden');
 }
+
 $('#closeModal')?.addEventListener('click',closeModal);
 $('#modal')?.addEventListener('click',event=>{
     if(event.target?.id==='modal')closeModal();
 });
+
 function getToken(){return profile?.token||''}
 
 async function checkAccess(){
@@ -122,41 +155,43 @@ async function checkAccess(){
 async function loadAppearance(){
     try{
         const {data,error}=await db.from('store_site_appearance')
-            .select('background_mode,background_color,background_color_2,background_image_url')
+            .select('background_mode,background_color,background_color_2')
             .eq('id',true)
             .maybeSingle();
+
         if(error||!data)return;
 
         const c1=/^#[0-9a-f]{6}$/i.test(data.background_color||'')?data.background_color:'#FAF6F9';
         const c2=/^#[0-9a-f]{6}$/i.test(data.background_color_2||'')?data.background_color_2:'#F5EFF9';
-        const bg=data.background_mode==='gradient'?`linear-gradient(135deg, ${c1}, ${c2})`:c1;
+        const bg=data.background_mode==='gradient'
+            ?`linear-gradient(135deg, ${c1}, ${c2})`
+            :c1;
+
         document.documentElement.style.setProperty('--site-background',bg);
-                const imageUrl=String(data.background_image_url||'').trim();
-        if(imageUrl){
-            try{
-                const parsed=new URL(imageUrl,window.location.origin);
-                if(!['http:','https:'].includes(parsed.protocol))throw new Error('Unsupported background image URL protocol');
-                document.documentElement.style.setProperty('--site-background-image',`url("${parsed.href.replace(/["\\]/g,'\\$&')}")`);
-                document.body.classList.add('has-site-background-image');
-            }catch(imageError){
-                document.documentElement.style.removeProperty('--site-background-image');
-                document.body.classList.remove('has-site-background-image');
-                console.warn('Invalid site background image URL',imageError);
-            }
-        }else{
-            document.documentElement.style.removeProperty('--site-background-image');
-            document.body.classList.remove('has-site-background-image');
-        }
     }catch(e){
         console.warn('Appearance settings unavailable',e);
     }
 }
 
-function showRegister(){openModal(`<h2>حفظ اسمك في المتجر</h2><p class="muted">اكتب اسمك مرة واحدة واضغط حفظ. سنحتفظ به على هذا الجهاز لاستعماله في طلباتك القادمة.</p><form id="registerForm"><div class="field"><label>اسمك في المتجر</label><input name="name" minlength="3" maxlength="24" autocomplete="nickname" required></div><button class="btn" type="submit">حفظ الاسم والمتابعة</button></form>`);$('#registerForm').onsubmit=register}
+function showRegister(){
+    openModal(`
+        <h2>حفظ اسمك في المتجر</h2>
+        <p class="muted">اكتب اسمك مرة واحدة واضغط حفظ. سنحتفظ به على هذا الجهاز لاستعماله في طلباتك القادمة.</p>
+        <form id="registerForm">
+            <div class="field">
+                <label>اسمك في المتجر</label>
+                <input name="name" minlength="3" maxlength="24" autocomplete="nickname" required>
+            </div>
+            <button class="btn" type="submit">حفظ الاسم والمتابعة</button>
+        </form>
+    `);
+    $('#registerForm').onsubmit=register;
+}
 
 async function register(e){
     e.preventDefault();
     const name=e.currentTarget.elements.namedItem('name').value.trim();
+
     if(name.length<3||name.length>24||!/[\p{L}]/u.test(name)||/[^\p{L}\p{N} _'-]/u.test(name)){
         toast('الاسم يجب أن يحتوي على حروف وأرقام فقط.');
         return;
@@ -178,6 +213,7 @@ async function register(e){
             p_customer_token:token,
             p_device_id:deviceId
         });
+
         if(deviceError){
             toast('تم إنشاء الحساب، لكن تعذر ربط الجهاز. حدّث الصفحة وحاول مجدداً.');
             return;
@@ -194,6 +230,7 @@ async function register(e){
         if(pendingDestination){
             const destination=pendingDestination;
             pendingDestination=null;
+
             if(destination==='#payment'){
                 document.querySelector('#payment')?.scrollIntoView({behavior:'smooth'});
             }else if(location.hash===destination){
@@ -207,25 +244,223 @@ async function register(e){
         toast('تعذر إتمام التسجيل بسبب مشكلة في الاتصال. حاول مجدداً.');
     }
 }
-$('#profileBtn').onclick=()=>{if(!profile){showRegister();return}openModal(`<h2>حسابي</h2><div class="notice">اسم المتجر: <b>${esc(profile.name)}</b></div><p class="muted">احتفظ بهذا المتصفح حتى تتمكن من متابعة طلباتك.</p><button id="logout" class="btn ghost">تسجيل الخروج من هذا الجهاز</button>`);$('#logout').onclick=()=>{localStorage.removeItem(profileKey);profile=null;closeModal();toast('تم تسجيل الخروج من هذا الجهاز')}};
 
-function accountCard(a){const img=a.cover_image_url||'';const opts=a.purchase_options||{};const enabled=['membership','diamonds'].filter(k=>opts[k]&&opts[k].enabled===true);const qty=enabled.map(k=>k==='membership'?`👑 ${opts[k].quantity||1} عضوية ${opts[k].period==='monthly'?'شهرية':'أسبوعية'}`:`💎 ${opts[k].quantity||0} جوهرة`);const optionPrices=['orange','inwi','membership','diamonds'].map(k=>opts[k]?.enabled===true?Number(opts[k]?.price||0):0).filter(n=>n>0);const price=Number(a.price||0)>0?Number(a.price):optionPrices.length?Math.min(...optionPrices):0;const currency=a.currency||'DH';return `<article class="dynamic-card account-showcase-card">${img?`<img src="${esc(img)}" alt="${esc(a.title)}" loading="lazy">`:'<div class="account-card-placeholder">🎮</div>'}<div class="account-card-body"><div class="account-card-top"><h3>${esc(a.title)}</h3>${a.recommended?'<span class="tag recommended">⭐ موصى بها</span>':''}</div>${a.discount?`<span class="tag">🔥 تخفيض ${esc(a.discount.percent)}%</span>`:''}<div class="account-card-price"><span>الثمن ابتداءً من</span><strong>${price?money(price,currency):'حسب الاختيار'}</strong></div><div class="account-card-features">${qty.length?qty.map(x=>`<span>${x}</span>`).join(''):'<span>اختيارات الشراء تظهر بعد فتح الحساب</span>'}</div><p>${esc((a.description||'').slice(0,105))}</p><button class="primary-button" data-account="${esc(a.id)}">عرض الحساب واختيار الشراء ✦</button></div></article>`}
+$('#profileBtn').onclick=()=>{
+    if(!profile){
+        showRegister();
+        return;
+    }
 
-function offerCard(o){const icon=o.offer_type==='diamonds'?'💎':o.offer_type==='membership'?'👑':'🎁';return `<article class="dynamic-card">${o.image_url?`<img src="${esc(o.image_url)}">`:`<div class="cover" style="display:grid;place-items:center;font-size:55px">${icon}</div>`}<span class="tag ${o.recommended?'recommended':''}">${o.recommended?'⭐ موصى بها':o.offer_type==='diamonds'?'جواهر':o.offer_type==='membership'?'عضويات':'خدمات'}</span><h3>${esc(o.title)}</h3><p>${esc(o.description||'')}</p><button class="btn" data-offer="${esc(o.id)}">اختيار العرض</button></article>`}
+    openModal(`
+        <h2>حسابي</h2>
+        <div class="notice">اسم المتجر: <b>${esc(profile.name)}</b></div>
+        <p class="muted">احتفظ بهذا المتصفح حتى تتمكن من متابعة طلباتك.</p>
+        <button id="logout" class="btn ghost">تسجيل الخروج من هذا الجهاز</button>
+    `);
 
-async function attachDiscounts(rows){try{const {data}=await db.from('store_discounts').select('scope,account_id,percent').eq('is_active',true);const all=(data||[]).find(x=>x.scope==='all');const byId=new Map((data||[]).filter(x=>x.scope==='account').map(x=>[String(x.account_id),x]));return (rows||[]).map(a=>({...a,discount:byId.get(String(a.id))||all||null}))}catch(e){return rows||[]}}
+    $('#logout').onclick=()=>{
+        localStorage.removeItem(profileKey);
+        profile=null;
+        closeModal();
+        toast('تم تسجيل الخروج من هذا الجهاز');
+    };
+};
 
-async function loadHome(){return true}
+function accountCard(a){
+    const img=a.cover_image_url||'';
+    const opts=a.purchase_options||{};
+    const enabled=['membership','diamonds'].filter(k=>opts[k]&&opts[k].enabled===true);
 
-function loadAccountCategories(){$('#app').innerHTML=`<section class="container category-picker-page"><a class="back-link" href="#home">← الرئيسية</a><div class="section-heading"><div class="section-tag">ACCOUNT COLLECTION</div><h1>اختَر قسم الحسابات</h1><p>اختَر القسم المناسب لمشاهدة الحسابات المتوفرة.</p></div><div class="gender-choice-grid"><a class="gender-choice-card girls-choice" href="#girls"><span class="gender-choice-icon">👧</span><h2>حسابات البنات</h2><p>الحسابات المصنفة في قسم البنات.</p><span class="account-explore-button">عرض الحسابات ←</span></a><a class="gender-choice-card boys-choice" href="#boys"><span class="gender-choice-icon">👦</span><h2>حسابات الأولاد</h2><p>الحسابات المصنفة في قسم الأولاد.</p><span class="account-explore-button">عرض الحسابات ←</span></a></div></section>`}
+    const qty=enabled.map(k=>
+        k==='membership'
+            ?`👑 ${opts[k].quantity||1} عضوية ${opts[k].period==='monthly'?'شهرية':'أسبوعية'}`
+            :`💎 ${opts[k].quantity||0} جوهرة`
+    );
 
-async function loadCategory(category){const started=Date.now();showStoreLoading('جاري تحميل حسابات '+(category==='girls'?'البنات':'الأولاد')+'...');$('#app').classList.remove('hidden');$('#app').innerHTML=`<section class="section"><a href="#home">← الرئيسية</a><h1>${category==='girls'?'حسابات فري فاير بنات':'حسابات فري فاير شباب'}</h1><div id="categoryCards" class="dynamic-account-grid"></div></section>`;try{const query=db.from('accounts').select('*').eq('category',category).eq('is_active',true).order('created_at',{ascending:false});const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),12000));const {data:raw,error}=await Promise.race([query,timeout]);const data=await attachDiscounts(raw);$('#categoryCards').innerHTML=error?'<p class="muted">تعذر تحميل الحسابات. راجع إعدادات Supabase.</p>':(data||[]).map(accountCard).join('')||'<p class="muted">لا توجد حسابات متاحة حالياً.</p>'}catch(err){console.error(err);$('#categoryCards').innerHTML='<p class="muted">تعذر تحميل الحسابات. تحقق من الاتصال وحاول مجدداً.</p>'}finally{const wait=Math.max(0,1500-(Date.now()-started));setTimeout(hideStoreLoading,wait)}}
+    const optionPrices=['orange','inwi','membership','diamonds']
+        .map(k=>opts[k]?.enabled===true?Number(opts[k]?.price||0):0)
+        .filter(n=>n>0);
 
-async function loadServices(kind=null){$('#app').classList.remove('hidden');const guidance=kind==='diamonds'?'بعد اختيار الحساب واختيار الدفع بالجواهر، تختلف الكمية حسب نوع الحساب. استعمل معرّف اللاعب الذي يظهر لك، انسخه وأكمل الشحن، ثم أرسل صورة إثبات الشحن.':kind==='membership'?'بعد اختيار الحساب واختيار الدفع بالعضوية، اختر العضوية المناسبة حسب الحساب. استعمل معرّف اللاعب الذي يظهر لك، ثم أرسل صورة إثبات الشحن.':'';$('#app').innerHTML=`<section class="container" style="padding:35px 0"><a href="#home">← الرئيسية</a><div class="section-heading"><div class="section-tag">STORE OFFERS</div><h1>${kind==='membership'?'العضويات':kind==='diamonds'?'شحن الجواهر':'الجواهر والعضويات والخدمات ✨'}</h1><p>اختَر العرض المناسب واطّلع على تفاصيله قبل الطلب.</p></div>${guidance?`<div class="notice service-guidance">${esc(guidance)}</div>`:''}<div id="serviceCards" class="dynamic-offer-grid">جاري التحميل...</div></section>`;let q=db.from('store_offers').select('*').eq('is_active',true).order('sort_order').order('created_at',{ascending:false});if(kind)q=q.eq('offer_type',kind);const {data,error}=await q;$('#serviceCards').innerHTML=error?'<p class="muted">تعذر تحميل العروض.</p>':(data||[]).map(offerCard).join('')||'<p class="muted">لا توجد عروض متاحة حالياً.</p>'}
+    const price=Number(a.price||0)>0
+        ?Number(a.price)
+        :optionPrices.length
+            ?Math.min(...optionPrices)
+            :0;
+
+    const currency=a.currency||'DH';
+
+    return `<article class="dynamic-card account-showcase-card">
+        ${img?`<img src="${esc(img)}" alt="${esc(a.title)}" loading="lazy">`:'<div class="account-card-placeholder">🎮</div>'}
+        <div class="account-card-body">
+            <div class="account-card-top">
+                <h3>${esc(a.title)}</h3>
+                ${a.recommended?'<span class="tag recommended">⭐ موصى بها</span>':''}
+            </div>
+            ${a.discount?`<span class="tag">🔥 تخفيض ${esc(a.discount.percent)}%</span>`:''}
+            <div class="account-card-price">
+                <span>الثمن ابتداءً من</span>
+                <strong>${price?money(price,currency):'حسب الاختيار'}</strong>
+            </div>
+            <div class="account-card-features">
+                ${qty.length?qty.map(x=>`<span>${x}</span>`).join(''):'<span>اختيارات الشراء تظهر بعد فتح الحساب</span>'}
+            </div>
+            <p>${esc((a.description||'').slice(0,105))}</p>
+            <button class="primary-button" data-account="${esc(a.id)}">عرض الحساب واختيار الشراء ✦</button>
+        </div>
+    </article>`;
+}
+
+function offerCard(o){
+    const icon=o.offer_type==='diamonds'?'💎':o.offer_type==='membership'?'👑':'🎁';
+
+    return `<article class="dynamic-card">
+        ${o.image_url?`<img src="${esc(o.image_url)}">`:`<div class="cover" style="display:grid;place-items:center;font-size:55px">${icon}</div>`}
+        <span class="tag ${o.recommended?'recommended':''}">
+            ${o.recommended?'⭐ موصى بها':o.offer_type==='diamonds'?'جواهر':o.offer_type==='membership'?'عضويات':'خدمات'}
+        </span>
+        <h3>${esc(o.title)}</h3>
+        <p>${esc(o.description||'')}</p>
+        <button class="btn" data-offer="${esc(o.id)}">اختيار العرض</button>
+    </article>`;
+}
+
+async function attachDiscounts(rows){
+    try{
+        const {data}=await db.from('store_discounts')
+            .select('scope,account_id,percent')
+            .eq('is_active',true);
+
+        const all=(data||[]).find(x=>x.scope==='all');
+        const byId=new Map((data||[])
+            .filter(x=>x.scope==='account')
+            .map(x=>[String(x.account_id),x]));
+
+        return (rows||[]).map(a=>({
+            ...a,
+            discount:byId.get(String(a.id))||all||null
+        }));
+    }catch(e){
+        return rows||[];
+    }
+}
+
+async function loadHome(){
+    return true;
+}
+
+function loadAccountCategories(){
+    $('#app').innerHTML=`
+        <section class="container category-picker-page">
+            <a class="back-link" href="#home">← الرئيسية</a>
+            <div class="section-heading">
+                <div class="section-tag">ACCOUNT COLLECTION</div>
+                <h1>اختَر قسم الحسابات</h1>
+                <p>اختَر القسم المناسب لمشاهدة الحسابات المتوفرة.</p>
+            </div>
+            <div class="gender-choice-grid">
+                <a class="gender-choice-card girls-choice" href="#girls">
+                    <span class="gender-choice-icon">👧</span>
+                    <h2>حسابات البنات</h2>
+                    <p>الحسابات المصنفة في قسم البنات.</p>
+                    <span class="account-explore-button">عرض الحسابات ←</span>
+                </a>
+                <a class="gender-choice-card boys-choice" href="#boys">
+                    <span class="gender-choice-icon">👦</span>
+                    <h2>حسابات الأولاد</h2>
+                    <p>الحسابات المصنفة في قسم الأولاد.</p>
+                    <span class="account-explore-button">عرض الحسابات ←</span>
+                </a>
+            </div>
+        </section>
+    `;
+}
+
+async function loadCategory(category){
+    const started=Date.now();
+
+    showStoreLoading('جاري تحميل حسابات '+(category==='girls'?'البنات':'الأولاد')+'...');
+    $('#app').classList.remove('hidden');
+
+    $('#app').innerHTML=`
+        <section class="section">
+            <a href="#home">← الرئيسية</a>
+            <h1>${category==='girls'?'حسابات فري فاير بنات':'حسابات فري فاير شباب'}</h1>
+            <div id="categoryCards" class="dynamic-account-grid"></div>
+        </section>
+    `;
+
+    try{
+        const query=db.from('accounts')
+            .select('*')
+            .eq('category',category)
+            .eq('is_active',true)
+            .order('created_at',{ascending:false});
+
+        const timeout=new Promise((_,reject)=>
+            setTimeout(()=>reject(new Error('timeout')),12000)
+        );
+
+        const {data:raw,error}=await Promise.race([query,timeout]);
+        const data=await attachDiscounts(raw);
+
+        $('#categoryCards').innerHTML=error
+            ?'<p class="muted">تعذر تحميل الحسابات. راجع إعدادات Supabase.</p>'
+            :(data||[]).map(accountCard).join('')||'<p class="muted">لا توجد حسابات متاحة حالياً.</p>';
+
+    }catch(err){
+        console.error(err);
+        $('#categoryCards').innerHTML='<p class="muted">تعذر تحميل الحسابات. تحقق من الاتصال وحاول مجدداً.</p>';
+    }finally{
+        const wait=Math.max(0,1500-(Date.now()-started));
+        setTimeout(hideStoreLoading,wait);
+    }
+}
+
+async function loadServices(kind=null){
+    $('#app').classList.remove('hidden');
+
+    const guidance=kind==='diamonds'
+        ?'بعد اختيار الحساب واختيار الدفع بالجواهر، تختلف الكمية حسب نوع الحساب. استعمل معرّف اللاعب الذي يظهر لك، انسخه وأكمل الشحن، ثم أرسل صورة إثبات الشحن.'
+        :kind==='membership'
+            ?'بعد اختيار الحساب واختيار الدفع بالعضوية، اختر العضوية المناسبة حسب الحساب. استعمل معرّف اللاعب الذي يظهر لك، ثم أرسل صورة إثبات الشحن.'
+            :'';
+
+    $('#app').innerHTML=`
+        <section class="container" style="padding:35px 0">
+            <a href="#home">← الرئيسية</a>
+            <div class="section-heading">
+                <div class="section-tag">STORE OFFERS</div>
+                <h1>${kind==='membership'?'العضويات':kind==='diamonds'?'شحن الجواهر':'الجواهر والعضويات والخدمات ✨'}</h1>
+                <p>اختَر العرض المناسب واطّلع على تفاصيله قبل الطلب.</p>
+            </div>
+            ${guidance?`<div class="notice service-guidance">${esc(guidance)}</div>`:''}
+            <div id="serviceCards" class="dynamic-offer-grid">جاري التحميل...</div>
+        </section>
+    `;
+
+    let q=db.from('store_offers')
+        .select('*')
+        .eq('is_active',true)
+        .order('sort_order')
+        .order('created_at',{ascending:false});
+
+    if(kind)q=q.eq('offer_type',kind);
+
+    const {data,error}=await q;
+
+    $('#serviceCards').innerHTML=error
+        ?'<p class="muted">تعذر تحميل العروض.</p>'
+        :(data||[]).map(offerCard).join('')||'<p class="muted">لا توجد عروض متاحة حالياً.</p>';
+}
 
 /* Account details + purchase and exchange buttons */
 async function loadAccount(id){
-    const result=await db.from('accounts').select('*').eq('id',id).eq('is_active',true).single();
+    const result=await db.from('accounts')
+        .select('*')
+        .eq('id',id)
+        .eq('is_active',true)
+        .single();
+
     let a=result.data;
 
     if(result.error||!a){
@@ -236,13 +471,22 @@ async function loadAccount(id){
     a=(await attachDiscounts([a]))[0];
     currentAccount=a;
 
-    const {data:imgs}=await db.from('account_images').select('image_url,sort_order').eq('account_id',id).order('sort_order');
+    const {data:imgs}=await db.from('account_images')
+        .select('image_url,sort_order')
+        .eq('account_id',id)
+        .order('sort_order');
+
     const all=[a.cover_image_url,...(imgs||[]).map(x=>x.image_url)].filter(Boolean);
     const opts=a.purchase_options||{};
     const features=[];
 
-    if(opts.membership?.enabled===true)features.push(`👑 ${opts.membership.quantity||1} عضوية ${opts.membership.period==='monthly'?'شهرية':'أسبوعية'}`);
-    if(opts.diamonds?.enabled===true)features.push(`💎 ${opts.diamonds.quantity||0} جوهرة`);
+    if(opts.membership?.enabled===true){
+        features.push(`👑 ${opts.membership.quantity||1} عضوية ${opts.membership.period==='monthly'?'شهرية':'أسبوعية'}`);
+    }
+
+    if(opts.diamonds?.enabled===true){
+        features.push(`💎 ${opts.diamonds.quantity||0} جوهرة`);
+    }
 
     const startPrice=Number(a.price||a.price_orange||a.price_inwi||0);
 
@@ -271,7 +515,7 @@ async function loadAccount(id){
                     <button id="buyAccount" class="primary-button">شراء الحساب ✦</button>
                     <button id="exchangeAccount" class="exchange-account-button" type="button">🔄 تبديل الحساب</button>
                 </div>
-                            </article>
+            </article>
         </section>
     `;
 
@@ -296,43 +540,826 @@ async function loadAccount(id){
     };
 }
 
-function rechargeRow(index,network='orange'){const amounts=network==='inwi'?[5,10,20,30,50,100]:[5,10,20,50,100];return `<div class="recharge-row"><div style="display:flex;justify-content:space-between;align-items:center"><b>كود التعبئة ${index+1}</b><button type="button" class="remove-row" data-remove-recharge>حذف</button></div><div class="grid-two"><div class="field"><label>الكود (أرقام فقط)</label><input name="recharge_code[]" inputmode="numeric" pattern="[0-9]{4,40}" minlength="4" maxlength="40" required></div><div class="field"><label>قيمة التعبئة</label><select name="recharge_amount[]">${amounts.map(n=>`<option value="${n}">${n} DH</option>`).join('')}</select></div></div></div>`}
-function showAccountPurchase(a){if(!profile){showRegister();toast('أنشئ حساب المتجر أولاً لإرسال الطلب');return}const o=a.purchase_options||{};let choices='';for(const k of ['membership','diamonds','orange','inwi']){const c=o[k]||{};const legacyEnabled=!Object.prototype.hasOwnProperty.call(o,k)&&!Object.keys(o).length&&((k==='orange'&&Number(a.price_orange||a.price)>0)||(k==='inwi'&&Number(a.price_inwi||a.price)>0));if(c.enabled!==true&&!legacyEnabled)continue;const label=k==='membership'?`👑 عضوية ${c.quantity||1} ${c.period==='monthly'?'شهرية':'أسبوعية'}`:k==='diamonds'?`💎 ${c.quantity||0} جوهرة`:k==='orange'?'🟠 Orange المغرب':'🟣 Inwi المغرب';const price=c.price||((k==='orange'?a.price_orange:k==='inwi'?a.price_inwi:0)||0);const currency=c.currency||a.currency||'DH';choices+=`<label class="choice purchase-choice"><input type="radio" name="option" value="${k}" required> <span><b>${label}</b>${price?`<small>${money(price,currency)}</small>`:''}</span></label>`}openModal(`<div class="purchase-modal-head"><span class="purchase-kicker">RIMA STORE FF · طلب جديد</span><h2>شراء الحساب</h2><p>${esc(a.title)}</p></div><div class="purchase-steps"><span>١. اختر الطريقة</span><span>٢. أدخل المعلومات</span><span>٣. أرسل الطلب</span></div><div class="notice purchase-note purchase-one-choice">يمكنك اختيار طريقة دفع واحدة فقط.</div><form id="accountOrder" aria-label="اختيار طريقة دفع واحدة"><div class="field"><label>طريقة التواصل المفضلة</label><select name="contactType" required><option value="instagram">📸 Instagram</option><option value="whatsapp">🟢 WhatsApp</option></select></div><div class="field"><label id="contactLabel">اسم المستخدم على Instagram</label><input name="contact" maxlength="100" placeholder="@username" required></div><h3 class="purchase-section-title">اختر طريقة الدفع</h3>${choices||'<p class="muted">لا توجد اختيارات شراء مفعّلة لهذا الحساب حالياً.</p>'}<div id="playerArea" class="notice hidden"><b>معرّف اللاعب للشحن</b><div class="player-copy-row"><strong>1455230212</strong><button type="button" class="btn ghost" id="copyPlayer">📋 نسخ ID</button></div><p class="muted">انسخ المعرّف وأكمل الشحن من اللعبة، ثم أرفق صورة الإثبات لتسهيل مراجعة طلبك.</p></div><div id="rechargeArea" class="field hidden"><h3>أكواد التعبئة</h3><p class="muted">أدخل أكواد التعبئة وقيمتها حسب الشبكة المختارة.</p><div id="rechargeRows"></div><button type="button" class="secondary-button" id="addRecharge">＋ إضافة كود آخر</button></div><div id="proofArea" class="field hidden"><label>صورة إثبات الشحن</label><input name="proof" type="file" accept="image/jpeg,image/png,image/webp"><p class="proof-hint">إرفاق الصورة اختياري، لكنه يُفضّل لتسريع مراجعة الطلب وقبوله.</p></div><div id="paymentInfo" class="notice hidden">بعد إرسال الطلب، ستتم مراجعته من طرف إدارة المتجر. يمكنك متابعة حالته من الإشعارات.</div><button class="primary-button purchase-submit" type="submit" ${choices?'':'disabled'}>تأكيد وإرسال الطلب ✦</button><p class="muted purchase-security">لا ترسل كلمة المرور أو بيانات تسجيل الدخول الخاصة بحسابك.</p></form>`);const form=$('#accountOrder');form.elements.namedItem('contactType').onchange=()=>{const ig=form.elements.namedItem('contactType').value==='instagram';const input=form.elements.namedItem('contact');$('#contactLabel').textContent=ig?'اسم المستخدم على Instagram':'رقم الهاتف الخاص بك على WhatsApp';input.placeholder=ig?'@username':'رقم الهاتف مع مفتاح الدولة';input.type=ig?'text':'tel';input.inputMode=ig?'text':'tel';input.pattern=ig?'@?[A-Za-z0-9._]{2,30}':'[+0-9 ()-]{8,20}'};form.elements.namedItem('contactType').onchange();const sync=()=>{const v=form.querySelector('[name=option]:checked')?.value||'';$('#playerArea').classList.toggle('hidden',!['diamonds','membership'].includes(v));$('#proofArea').classList.toggle('hidden',!['diamonds','membership'].includes(v));$('#rechargeArea').classList.toggle('hidden',!['orange','inwi'].includes(v));$('#paymentInfo').classList.toggle('hidden',!v);if(['orange','inwi'].includes(v)&&!$('#rechargeRows').children.length)$('#rechargeRows').innerHTML=rechargeRow(0,v);else if(['orange','inwi'].includes(v))$('#rechargeRows').querySelectorAll('select').forEach(sel=>sel.innerHTML=(v==='inwi'?[5,10,20,30,50,100]:[5,10,20,50,100]).map(n=>`<option value="${n}">${n} DH</option>`).join(''))};form.querySelectorAll('[name=option]').forEach(r=>r.onchange=sync);$('#addRecharge').onclick=()=>{if($('#rechargeRows').children.length>=10){toast('الحد الأقصى 10 أكواد');return}$('#rechargeRows').insertAdjacentHTML('beforeend',rechargeRow($('#rechargeRows').children.length,form.querySelector('[name=option]:checked')?.value||'orange'))};$('#rechargeRows').addEventListener('click',e=>{if(e.target.closest('[data-remove-recharge]')){if($('#rechargeRows').children.length>1)e.target.closest('.recharge-row').remove();else toast('يجب إدخال كود واحد على الأقل')}});$('#copyPlayer').onclick=()=>{navigator.clipboard?.writeText('1455230212').then(()=>toast('تم نسخ ID')).catch(()=>toast('تعذر النسخ'))};form.onsubmit=e=>{const contact=form.elements.namedItem('contact');const type=form.elements.namedItem('contactType').value;contact.value=`${type==='instagram'?'Instagram':'WhatsApp'}: ${contact.value.trim()}`;submitAccountOrder(e,a)}}
-async function submitAccountOrder(e,a){e.preventDefault();const f=e.currentTarget;const selected=f.elements.namedItem('option')?.value;const cfg=(a.purchase_options||{})[selected]||{};const contact=f.elements.namedItem('contact').value.trim();if(!selected||!contact)return;let recharges=[];if(['orange','inwi'].includes(selected)){const codes=[...f.querySelectorAll('[name="recharge_code[]"]')],amounts=[...f.querySelectorAll('[name="recharge_amount[]"]')];const allowed=selected==='orange'?[5,10,20,50,100]:[5,10,20,30,50,100];if(!codes.length||codes.length!==amounts.length||codes.some((x,i)=>!/^[0-9]{4,40}$/.test(x.value.trim())||!allowed.includes(Number(amounts[i].value)))){toast('تحقق من جميع أكواد الروشار وقيمها');return}recharges=codes.map((x,i)=>({network:selected,recharge_code:x.value.trim(),amount:Number(amounts[i].value)}))}let proofUrl=null;const file=f.elements.namedItem('proof')?.files?.[0];if(file){if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>8*1024*1024){toast('الصورة يجب أن تكون JPG أو PNG أو WEBP وأقل من 8MB');return}const ext=file.name.split('.').pop().toLowerCase();const path=`order-proofs/${crypto.randomUUID()}.${ext}`;const up=await db.storage.from('account-proofs').upload(path,file,{contentType:file.type,upsert:false});if(up.error){toast('تعذر رفع الإثبات: '+up.error.message);return}proofUrl=path}const quantity=['diamonds','membership'].includes(selected)?Number(cfg.quantity||1):null;const price=Number(cfg.price||(['orange','inwi'].includes(selected)?(selected==='orange'?a.price_orange:a.price_inwi):a.price)||0);const currency=cfg.currency||a.currency||'DH';const label=selected==='diamonds'?'جواهر':selected==='membership'?`عضوية ${quantity} ${cfg.period==='monthly'?'شهرية':'أسبوعية'}`:selected==='orange'?'Orange المغرب':'Inwi المغرب';const payload={account_id:a.id,account_title:a.title,selected_option:label,option_key:selected,quantity,price,currency,buyer_name:profile.name,buyer_contact:contact,player_id:['diamonds','membership'].includes(selected)?'1455230212':null,payment_method:['orange','inwi'].includes(selected)?selected:'manual_review',proof_url:proofUrl,customer_token:getToken(),status:'pending',recharges};const {data,error}=await db.rpc('create_account_purchase_order_v9',{p_payload:payload});if(error||!data){toast(error?.message||'تعذر تسجيل الطلب');return}const id=typeof data==='object'?(data.id||data[0]?.id):data;openModal(`<h2>تم إرسال الطلب بنجاح ✅</h2><p>رقم الطلب: <b>${esc(id)}</b></p><p class="muted">احتفظ برقم الطلب، ويمكنك متابعة حالته من الإشعارات.</p>${['diamonds','membership'].includes(selected)&&!proofUrl?'<div class="notice">لم ترفق صورة إثبات الشحن. تم استلام الطلب، لكن يُفضّل التواصل مع المتجر لتسهيل التحقق.</div>':''}<button id="trackNow" class="primary-button">متابعة الطلب</button>`);$('#trackNow').onclick=()=>{closeModal();location.hash=`track/${id}/${getToken()}`}}
+function rechargeRow(index,network='orange'){
+    const amounts=network==='inwi'?[5,10,20,30,50,100]:[5,10,20,50,100];
 
-async function loadOffer(id){const {data:o,error}=await db.from('store_offers').select('*').eq('id',id).eq('is_active',true).single();if(error||!o){toast('العرض غير متوفر');return}if(!profile){showRegister();return}const player=o.target_player_id||'';openModal(`<h2>${esc(o.title)}</h2><p class="muted">${esc(o.description||'')}</p><p class="price">${esc(o.price||'')} ${esc(o.currency||'')}</p>${o.quantity?`<p class="muted">الكمية: ${esc(o.quantity)}</p>`:''}${o.period?`<p class="muted">نوع العضوية: ${o.period==='weekly'?'أسبوعية':'شهرية'}</p>`:''}<form id="offerOrder"><div class="field"><label>رقم الهاتف أو وسيلة التواصل</label><input name="contact" required maxlength="100"></div><div class="field"><label>معرّف اللاعب</label><input name="player" maxlength="80" value="${esc(player)}" placeholder="أدخل ID اللاعب"></div><label class="choice"><input type="radio" name="method" value="orange" required> Orange المغرب 🇲🇦</label><label class="choice"><input type="radio" name="method" value="inwi" required> Inwi المغرب 🇲🇦</label><div id="offerRecharge" class="field hidden"><h3>أكواد التعبئة</h3><div id="offerRechargeRows"></div><button type="button" class="secondary-button" id="addOfferRecharge">＋ إضافة كود آخر</button></div><div class="notice">بعد إرسال الطلب، ستتم مراجعته من طرف الإدارة. لا ترسل كلمة المرور أو معلومات البطاقة.</div><button class="primary-button" type="submit">إتمام الدفع وإرسال الطلب</button></form>`);const f=$('#offerOrder');f.querySelectorAll('[name=method]').forEach(r=>r.onchange=()=>{const method=f.querySelector('[name=method]:checked').value;$('#offerRecharge').classList.remove('hidden');$('#offerRechargeRows').innerHTML=rechargeRow(0,method)});$('#addOfferRecharge').onclick=()=>{const method=f.querySelector('[name=method]:checked')?.value||'orange';if($('#offerRechargeRows').children.length>=10){toast('الحد الأقصى 10 أكواد');return}$('#offerRechargeRows').insertAdjacentHTML('beforeend',rechargeRow($('#offerRechargeRows').children.length,method))};$('#offerRechargeRows').addEventListener('click',e=>{if(e.target.closest('[data-remove-recharge]')){if($('#offerRechargeRows').children.length>1)e.target.closest('.recharge-row').remove();else toast('يجب إدخال كود واحد على الأقل')}});f.onsubmit=async e=>{e.preventDefault();const method=f.querySelector('[name=method]:checked')?.value;const codes=[...f.querySelectorAll('[name="recharge_code[]"]')],amounts=[...f.querySelectorAll('[name="recharge_amount[]"]')];const allowed=method==='inwi'?[5,10,20,30,50,100]:[5,10,20,50,100];if(!method||!codes.length||codes.length!==amounts.length||codes.some((x,i)=>!/^[0-9]{4,40}$/.test(x.value.trim())||!allowed.includes(Number(amounts[i].value)))){toast('تحقق من أكواد الروشار وقيمها');return}const recharges=codes.map((x,i)=>({recharge_code:x.value.trim(),amount:Number(amounts[i].value)}));const {data,error}=await db.rpc('create_store_order_with_recharges',{p_offer_id:id,p_buyer_name:profile.name,p_buyer_contact:f.elements.namedItem('contact').value.trim(),p_player_id:f.elements.namedItem('player').value.trim()||null,p_payment_method:method,p_recharges:recharges,p_customer_token:getToken()});if(error||!data){toast(error?.message||'تعذر تسجيل الطلب');return}const oid=typeof data==='object'?(data.id||data[0]?.id):data;openModal(`<h2>تم إرسال الطلب بنجاح ✅</h2><p>رقم الطلب: <b>${esc(oid)}</b></p><p class="muted">طلبك الآن قيد مراجعة الإدارة.</p><button class="primary-button" id="trackOffer">متابعة الطلب</button>`);$('#trackOffer').onclick=()=>{closeModal();location.hash=`service-track/${oid}/${getToken()}`}}}
+    return `<div class="recharge-row">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+            <b>كود التعبئة ${index+1}</b>
+            <button type="button" class="remove-row" data-remove-recharge>حذف</button>
+        </div>
+        <div class="grid-two">
+            <div class="field">
+                <label>الكود (أرقام فقط)</label>
+                <input name="recharge_code[]" inputmode="numeric" pattern="[0-9]{4,40}" minlength="4" maxlength="40" required>
+            </div>
+            <div class="field">
+                <label>قيمة التعبئة</label>
+                <select name="recharge_amount[]">
+                    ${amounts.map(n=>`<option value="${n}">${n} DH</option>`).join('')}
+                </select>
+            </div>
+        </div>
+    </div>`;
+}
 
-async function loadTracking(id,token,service=false){$('#app').innerHTML='<section class="container" style="padding:35px 0"><a href="#home">← الرئيسية</a><h1>متابعة طلبك 📦</h1><div id="trackingResult" class="status-card">جاري تحميل حالة الطلب...</div></section>';const rpc=service?'get_store_order_status':'get_account_purchase_order_status';const {data,error}=await db.rpc(rpc,{p_order_id:id,p_customer_token:token||getToken()});let order=Array.isArray(data)?data[0]:data;if(error||!order){$('#trackingResult').innerHTML=`<p class="bad">تعذر تحميل الطلب: ${esc(error?.message||'رابط المتابعة غير صحيح')}</p>`;return}const status=order.status||order.order_status||'pending';const statusText=status==='accepted'?'تم قبول الطلب ✅':status==='rejected'?'تم رفض الطلب ❌':'قيد المراجعة ⏳';const statusClass=status==='accepted'?'good':status==='rejected'?'bad':'';$('#trackingResult').innerHTML=`<h2>${esc(order.account_title||order.offer_title||'طلبك')}</h2><p>الحالة: <b class="${statusClass}">${statusText}</b></p>${order.selected_option?`<p>الاختيار: ${esc(order.selected_option)}</p>`:''}${order.quantity?`<p>الكمية: ${esc(order.quantity)} ${order.option_key==='membership'?'عضوية':'جوهرة'}</p>`:''}${order.price||order.offer_price?`<p>المبلغ: <b>${esc(order.price||order.offer_price)} ${esc(order.currency||'DH')}</b></p>`:''}${order.payment_method?`<p>طريقة الدفع: ${order.payment_method==='orange'?'Orange المغرب':order.payment_method==='inwi'?'Inwi المغرب':esc(order.payment_method)}</p>`:''}${order.admin_note?`<div class="notice">رسالة الإدارة: ${esc(order.admin_note)}</div>`:''}${status==='accepted'&&order.admin_note&&/رمز التأكيد: ([A-Z0-9]{8})/.test(order.admin_note)?`<button class="secondary-button" id="copyOrderCode" data-code="${order.admin_note.match(/رمز التأكيد: ([A-Z0-9]{8})/)[1]}">نسخ رمز التأكيد</button>`:''}<p class="muted">آخر تحديث: ${esc(order.reviewed_at||order.updated_at||order.created_at||'')}</p><p class="muted">سيتم تحديث الحالة هنا بعد مراجعة الإدارة. لا ترسل طلباً مكرراً.</p><a class="primary-button" href="#notifications">عرض الإشعارات 🔔</a>`}
-async function loadNotifications(){if(!profile){showRegister();return}$('#app').innerHTML='<section class="container" style="padding:35px 0"><a href="#home">← الرئيسية</a><h1>إشعاراتك 🔔</h1><div id="noticeList"><p class="muted">جاري تحميل الإشعارات...</p></div></section>';const [{data,error},announcements]=await Promise.all([db.rpc('get_customer_notifications_v10',{p_customer_token:getToken()}),fetchStoreAnnouncements()]);const rows=Array.isArray(data)?data:(data?[data]:[]);const seen=getSeenAnnouncements();const announcementHtml=announcements.map(n=>`<a class="status-card store-announcement ${seen.has(String(n.id))?'':'announcement-unread'}" href="#account/${encodeURIComponent(n.account_id)}"><span class="announcement-new">جديد</span><b>${esc(n.title||'صاحب المتجر أرسل حساباً جديداً')}</b><p>${esc(n.message||'تمت إضافة حساب جديد.')}</p><p><b>القسم:</b> ${esc(n.category_label||(n.category==='girls'?'حسابات البنات':'حسابات الأولاد'))}</p><p><b>الحساب:</b> ${esc(n.account_title||'حساب جديد')}</p><small class="muted">${esc(n.created_at||'')}</small><span class="announcement-open">عرض الحساب ←</span></a>`).join('');const customerHtml=rows.map(n=>`<article class="status-card"><b>${esc(n.title||'تحديث من المتجر')}</b><p>${esc(n.message||'')}</p>${n.admin_note?`<p><b>رسالة الإدارة:</b> ${esc(n.admin_note)}</p>`:''}<small class="muted">${esc(n.created_at||'')}</small>${n.tracking_order_id?`<p><a href="#${n.order_kind==='service_order'?'service-track':'track'}/${esc(n.tracking_order_id)}/${getToken()}">متابعة الطلب ←</a></p>`:''}</article>`).join('');$('#noticeList').innerHTML=(announcementHtml+customerHtml)|| (error?`<p class="muted">تعذر تحميل الإشعارات: ${esc(error.message)}</p>`:'<p class="muted">لا توجد إشعارات حالياً.</p>');saveSeenAnnouncements(announcements.map(n=>String(n.id)));await db.rpc('mark_customer_notifications_v10_read',{p_customer_token:getToken()});$('#notificationBadge')?.classList.add('hidden')}
+function showAccountPurchase(a){
+    if(!profile){
+        showRegister();
+        toast('أنشئ حساب المتجر أولاً لإرسال الطلب');
+        return;
+    }
 
-async function refreshNotifications(){if(!profile)return;try{const [{data,error},announcements]=await Promise.all([db.rpc('get_customer_notifications_v10',{p_customer_token:getToken()}),fetchStoreAnnouncements()]);if(error)return;const rows=Array.isArray(data)?data:(data?[data]:[]);const seen=getSeenAnnouncements();const unreadAnnouncements=announcements.filter(n=>!seen.has(String(n.id))).length;const n=rows.filter(x=>!x.is_read).length+unreadAnnouncements;const b=$('#notificationBadge');if(b){b.textContent=n;b.classList.toggle('hidden',!n)}}catch(e){console.warn(e)}}
+    const o=a.purchase_options||{};
+    let choices='';
 
-async function route(){const accessOk=await checkAccess();if(!accessOk)return;const [page,id,token]=location.hash.replace(/^#/,'').split('/');if(['accounts','girls','boys','services','account','offer'].includes(page)&&!profile){pendingDestination=location.hash;showRegister();return}if(!page||page==='home'){$('#app').innerHTML=$('#app').dataset.home||$('#app').innerHTML;await loadHome();return}if(page==='accounts'){loadAccountCategories();return}if(page==='girls'||page==='boys')return loadCategory(page);if(page==='services')return loadServices(id||null);if(page==='notifications')return loadNotifications();if(page==='account')return loadAccount(id);if(page==='offer')return loadOffer(id);if(page==='track')return loadTracking(id,token);if(page==='service-track')return loadTracking(id,token,true)}
+    for(const k of ['membership','diamonds','orange','inwi']){
+        if(pendingPaymentMethod&&k!==pendingPaymentMethod)continue;
+        const c=o[k]||{};
+
+        const legacyEnabled=!Object.prototype.hasOwnProperty.call(o,k)
+            &&!Object.keys(o).length
+            &&((k==='orange'&&Number(a.price_orange||a.price)>0)
+            ||(k==='inwi'&&Number(a.price_inwi||a.price)>0));
+
+        if(c.enabled!==true&&!legacyEnabled)continue;
+
+        const label=k==='membership'
+            ?`👑 عضوية ${c.quantity||1} ${c.period==='monthly'?'شهرية':'أسبوعية'}`
+            :k==='diamonds'
+                ?`💎 ${c.quantity||0} جوهرة`
+                :k==='orange'
+                    ?'🟠 Orange المغرب'
+                    :'🟣 Inwi المغرب';
+
+        const price=c.price||((k==='orange'?a.price_orange:k==='inwi'?a.price_inwi:0)||0);
+        const currency=c.currency||a.currency||'DH';
+        const checked=pendingPaymentMethod===k?'checked':'';
+
+        choices+=`<label class="choice purchase-choice">
+            <input type="radio" name="option" value="${k}" ${checked} required>
+            <span><b>${label}</b>${price?`<small>${money(price,currency)}</small>`:''}</span>
+        </label>`;
+    }
+
+    const unavailableMessage=pendingPaymentMethod&&!choices
+        ?`<div class="notice payment-unavailable-note">طريقة ${pendingPaymentMethod==='orange'?'Orange':pendingPaymentMethod==='inwi'?'Inwi':pendingPaymentMethod==='membership'?'العضويات':'الجواهر'} غير متاحة لهذا الحساب حالياً. يمكنك الرجوع واختيار حساب آخر.</div>`
+        :'';
+
+    openModal(`
+        <div class="purchase-modal-head">
+            <span class="purchase-kicker">RIMA STORE FF · طلب جديد</span>
+            <h2>شراء الحساب</h2>
+            <p>${esc(a.title)}</p>
+        </div>
+        <div class="purchase-steps">
+            <span>١. اختر الطريقة</span>
+            <span>٢. أدخل المعلومات</span>
+            <span>٣. أرسل الطلب</span>
+        </div>
+        <div class="notice purchase-note purchase-one-choice">يمكنك اختيار طريقة دفع واحدة فقط.</div>
+        ${unavailableMessage}
+        <form id="accountOrder" aria-label="اختيار طريقة دفع واحدة">
+            <div class="field">
+                <label>طريقة التواصل المفضلة</label>
+                <select name="contactType" required>
+                    <option value="instagram">📸 Instagram</option>
+                    <option value="whatsapp">🟢 WhatsApp</option>
+                </select>
+            </div>
+            <div class="field">
+                <label id="contactLabel">اسم المستخدم على Instagram</label>
+                <input name="contact" maxlength="100" placeholder="@username" required>
+            </div>
+            <h3 class="purchase-section-title">${pendingPaymentMethod?'طريقة الدفع المحددة':'اختر طريقة الدفع'}</h3>
+            ${choices||'<p class="muted">لا توجد اختيارات شراء مفعّلة لهذا الحساب حالياً.</p>'}
+            <div id="playerArea" class="notice hidden">
+                <b>معرّف اللاعب للشحن</b>
+                <div class="player-copy-row">
+                    <strong>1455230212</strong>
+                    <button type="button" class="btn ghost" id="copyPlayer">📋 نسخ ID</button>
+                </div>
+                <p class="muted">انسخ المعرّف وأكمل الشحن من اللعبة، ثم أرفق صورة الإثبات لتسهيل مراجعة طلبك.</p>
+            </div>
+            <div id="rechargeArea" class="field hidden">
+                <h3>أكواد التعبئة</h3>
+                <p class="muted">أدخل أكواد التعبئة وقيمتها حسب الشبكة المختارة.</p>
+                <div id="rechargeRows"></div>
+                <button type="button" class="secondary-button" id="addRecharge">＋ إضافة كود آخر</button>
+            </div>
+            <div id="proofArea" class="field hidden">
+                <label>صورة إثبات الشحن</label>
+                <input name="proof" type="file" accept="image/jpeg,image/png,image/webp">
+                <p class="proof-hint">إرفاق الصورة اختياري، لكنه يُفضّل لتسريع مراجعة الطلب وقبوله.</p>
+            </div>
+            <div id="paymentInfo" class="notice hidden">بعد إرسال الطلب، ستتم مراجعته من طرف إدارة المتجر. يمكنك متابعة حالته من الإشعارات.</div>
+            <button class="primary-button purchase-submit" type="submit" ${choices?'':'disabled'}>تأكيد وإرسال الطلب ✦</button>
+            <p class="muted purchase-security">لا ترسل كلمة المرور أو بيانات تسجيل الدخول الخاصة بحسابك.</p>
+        </form>
+    `);
+
+    const form=$('#accountOrder');
+
+    form.elements.namedItem('contactType').onchange=()=>{
+        const ig=form.elements.namedItem('contactType').value==='instagram';
+        const input=form.elements.namedItem('contact');
+
+        $('#contactLabel').textContent=ig
+            ?'اسم المستخدم على Instagram'
+            :'رقم الهاتف الخاص بك على WhatsApp';
+
+        input.placeholder=ig?'@username':'رقم الهاتف مع مفتاح الدولة';
+        input.type=ig?'text':'tel';
+        input.inputMode=ig?'text':'tel';
+        input.pattern=ig?'@?[A-Za-z0-9._]{2,30}':'[+0-9 ()-]{8,20}';
+    };
+
+    form.elements.namedItem('contactType').onchange();
+
+    const sync=()=>{
+        const v=form.querySelector('[name=option]:checked')?.value||'';
+
+        $('#playerArea').classList.toggle('hidden',!['diamonds','membership'].includes(v));
+        $('#proofArea').classList.toggle('hidden',!['diamonds','membership'].includes(v));
+        $('#rechargeArea').classList.toggle('hidden',!['orange','inwi'].includes(v));
+        $('#paymentInfo').classList.toggle('hidden',!v);
+
+        if(['orange','inwi'].includes(v)&&!$('#rechargeRows').children.length){
+            $('#rechargeRows').innerHTML=rechargeRow(0,v);
+        }else if(['orange','inwi'].includes(v)){
+            $('#rechargeRows').querySelectorAll('select').forEach(sel=>{
+                sel.innerHTML=(v==='inwi'?[5,10,20,30,50,100]:[5,10,20,50,100])
+                    .map(n=>`<option value="${n}">${n} DH</option>`).join('');
+            });
+        }
+    };
+
+    form.querySelectorAll('[name=option]').forEach(r=>r.onchange=sync);
+    sync();
+
+    $('#addRecharge').onclick=()=>{
+        if($('#rechargeRows').children.length>=10){
+            toast('الحد الأقصى 10 أكواد');
+            return;
+        }
+
+        $('#rechargeRows').insertAdjacentHTML(
+            'beforeend',
+            rechargeRow($('#rechargeRows').children.length,form.querySelector('[name=option]:checked')?.value||'orange')
+        );
+    };
+
+    $('#rechargeRows').addEventListener('click',e=>{
+        if(e.target.closest('[data-remove-recharge]')){
+            if($('#rechargeRows').children.length>1){
+                e.target.closest('.recharge-row').remove();
+            }else{
+                toast('يجب إدخال كود واحد على الأقل');
+            }
+        }
+    });
+
+    $('#copyPlayer').onclick=()=>{
+        navigator.clipboard?.writeText('1455230212')
+            .then(()=>toast('تم نسخ ID'))
+            .catch(()=>toast('تعذر النسخ'));
+    };
+
+    form.onsubmit=e=>{
+        const contact=form.elements.namedItem('contact');
+        const type=form.elements.namedItem('contactType').value;
+        contact.value=`${type==='instagram'?'Instagram':'WhatsApp'}: ${contact.value.trim()}`;
+        submitAccountOrder(e,a);
+    };
+}
+async function submitAccountOrder(e,a){
+    e.preventDefault();
+
+    const f=e.currentTarget;
+    const selected=f.elements.namedItem('option')?.value;
+    const cfg=(a.purchase_options||{})[selected]||{};
+    const contact=f.elements.namedItem('contact').value.trim();
+
+    if(!selected||!contact)return;
+
+    let recharges=[];
+
+    if(['orange','inwi'].includes(selected)){
+        const codes=[...f.querySelectorAll('[name="recharge_code[]"]')];
+        const amounts=[...f.querySelectorAll('[name="recharge_amount[]"]')];
+        const allowed=selected==='orange'?[5,10,20,50,100]:[5,10,20,30,50,100];
+
+        if(!codes.length||codes.length!==amounts.length||codes.some((x,i)=>
+            !/^[0-9]{4,40}$/.test(x.value.trim())||!allowed.includes(Number(amounts[i].value))
+        )){
+            toast('تحقق من جميع أكواد الروشار وقيمها');
+            return;
+        }
+
+        recharges=codes.map((x,i)=>({
+            network:selected,
+            recharge_code:x.value.trim(),
+            amount:Number(amounts[i].value)
+        }));
+    }
+
+    let proofUrl=null;
+    const file=f.elements.namedItem('proof')?.files?.[0];
+
+    if(file){
+        if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>8*1024*1024){
+            toast('الصورة يجب أن تكون JPG أو PNG أو WEBP وأقل من 8MB');
+            return;
+        }
+
+        const ext=file.name.split('.').pop().toLowerCase();
+        const path=`order-proofs/${crypto.randomUUID()}.${ext}`;
+
+        const up=await db.storage.from('account-proofs').upload(path,file,{
+            contentType:file.type,
+            upsert:false
+        });
+
+        if(up.error){
+            toast('تعذر رفع الإثبات: '+up.error.message);
+            return;
+        }
+
+        proofUrl=path;
+    }
+
+    const quantity=['diamonds','membership'].includes(selected)?Number(cfg.quantity||1):null;
+
+    const price=Number(
+        cfg.price||(['orange','inwi'].includes(selected)
+            ?(selected==='orange'?a.price_orange:a.price_inwi)
+            :a.price)||0
+    );
+
+    const currency=cfg.currency||a.currency||'DH';
+
+    const label=selected==='diamonds'
+        ?'جواهر'
+        :selected==='membership'
+            ?`عضوية ${quantity} ${cfg.period==='monthly'?'شهرية':'أسبوعية'}`
+            :selected==='orange'
+                ?'Orange المغرب'
+                :'Inwi المغرب';
+
+    const payload={
+        account_id:a.id,
+        account_title:a.title,
+        selected_option:label,
+        option_key:selected,
+        quantity,
+        price,
+        currency,
+        buyer_name:profile.name,
+        buyer_contact:contact,
+        player_id:['diamonds','membership'].includes(selected)?'1455230212':null,
+        payment_method:['orange','inwi'].includes(selected)?selected:'manual_review',
+        proof_url:proofUrl,
+        customer_token:getToken(),
+        status:'pending',
+        recharges
+    };
+
+    const {data,error}=await db.rpc('create_account_purchase_order_v9',{
+        p_payload:payload
+    });
+
+    if(error||!data){
+        toast(error?.message||'تعذر تسجيل الطلب');
+        return;
+    }
+
+    const id=typeof data==='object'?(data.id||data[0]?.id):data;
+    pendingPaymentMethod=null;
+
+    openModal(`
+        <h2>تم إرسال الطلب بنجاح ✅</h2>
+        <p>رقم الطلب: <b>${esc(id)}</b></p>
+        <p class="muted">احتفظ برقم الطلب، ويمكنك متابعة حالته من الإشعارات.</p>
+        ${['diamonds','membership'].includes(selected)&&!proofUrl?'<div class="notice">لم ترفق صورة إثبات الشحن. تم استلام الطلب، لكن يُفضّل التواصل مع المتجر لتسهيل التحقق.</div>':''}
+        <button id="trackNow" class="primary-button">متابعة الطلب</button>
+    `);
+
+    $('#trackNow').onclick=()=>{
+        closeModal();
+        location.hash=`track/${id}/${getToken()}`;
+    };
+}
+
+async function loadOffer(id){
+    const {data:o,error}=await db.from('store_offers')
+        .select('*')
+        .eq('id',id)
+        .eq('is_active',true)
+        .single();
+
+    if(error||!o){
+        toast('العرض غير متوفر');
+        return;
+    }
+
+    if(!profile){
+        showRegister();
+        return;
+    }
+
+    const player=o.target_player_id||'';
+
+    openModal(`
+        <h2>${esc(o.title)}</h2>
+        <p class="muted">${esc(o.description||'')}</p>
+        <p class="price">${esc(o.price||'')} ${esc(o.currency||'')}</p>
+        ${o.quantity?`<p class="muted">الكمية: ${esc(o.quantity)}</p>`:''}
+        ${o.period?`<p class="muted">نوع العضوية: ${o.period==='weekly'?'أسبوعية':'شهرية'}</p>`:''}
+        <form id="offerOrder">
+            <div class="field">
+                <label>رقم الهاتف أو وسيلة التواصل</label>
+                <input name="contact" required maxlength="100">
+            </div>
+            <div class="field">
+                <label>معرّف اللاعب</label>
+                <input name="player" maxlength="80" value="${esc(player)}" placeholder="أدخل ID اللاعب">
+            </div>
+            <label class="choice">
+                <input type="radio" name="method" value="orange" required> Orange المغرب 🇲🇦
+            </label>
+            <label class="choice">
+                <input type="radio" name="method" value="inwi" required> Inwi المغرب 🇲🇦
+            </label>
+            <div id="offerRecharge" class="field hidden">
+                <h3>أكواد التعبئة</h3>
+                <div id="offerRechargeRows"></div>
+                <button type="button" class="secondary-button" id="addOfferRecharge">＋ إضافة كود آخر</button>
+            </div>
+            <div class="notice">بعد إرسال الطلب، ستتم مراجعته من طرف الإدارة. لا ترسل كلمة المرور أو معلومات البطاقة.</div>
+            <button class="primary-button" type="submit">إتمام الدفع وإرسال الطلب</button>
+        </form>
+    `);
+
+    const f=$('#offerOrder');
+
+    f.querySelectorAll('[name=method]').forEach(r=>{
+        r.onchange=()=>{
+            const method=f.querySelector('[name=method]:checked').value;
+            $('#offerRecharge').classList.remove('hidden');
+            $('#offerRechargeRows').innerHTML=rechargeRow(0,method);
+        };
+    });
+
+    $('#addOfferRecharge').onclick=()=>{
+        const method=f.querySelector('[name=method]:checked')?.value||'orange';
+
+        if($('#offerRechargeRows').children.length>=10){
+            toast('الحد الأقصى 10 أكواد');
+            return;
+        }
+
+        $('#offerRechargeRows').insertAdjacentHTML(
+            'beforeend',
+            rechargeRow($('#offerRechargeRows').children.length,method)
+        );
+    };
+
+    $('#offerRechargeRows').addEventListener('click',e=>{
+        if(e.target.closest('[data-remove-recharge]')){
+            if($('#offerRechargeRows').children.length>1){
+                e.target.closest('.recharge-row').remove();
+            }else{
+                toast('يجب إدخال كود واحد على الأقل');
+            }
+        }
+    });
+
+    f.onsubmit=async e=>{
+        e.preventDefault();
+
+        const method=f.querySelector('[name=method]:checked')?.value;
+        const codes=[...f.querySelectorAll('[name="recharge_code[]"]')];
+        const amounts=[...f.querySelectorAll('[name="recharge_amount[]"]')];
+        const allowed=method==='inwi'?[5,10,20,30,50,100]:[5,10,20,50,100];
+
+        if(!method||!codes.length||codes.length!==amounts.length||codes.some((x,i)=>
+            !/^[0-9]{4,40}$/.test(x.value.trim())||!allowed.includes(Number(amounts[i].value))
+        )){
+            toast('تحقق من أكواد الروشار وقيمها');
+            return;
+        }
+
+        const recharges=codes.map((x,i)=>({
+            recharge_code:x.value.trim(),
+            amount:Number(amounts[i].value)
+        }));
+
+        const {data,error}=await db.rpc('create_store_order_with_recharges',{
+            p_offer_id:id,
+            p_buyer_name:profile.name,
+            p_buyer_contact:f.elements.namedItem('contact').value.trim(),
+            p_player_id:f.elements.namedItem('player').value.trim()||null,
+            p_payment_method:method,
+            p_recharges:recharges,
+            p_customer_token:getToken()
+        });
+
+        if(error||!data){
+            toast(error?.message||'تعذر تسجيل الطلب');
+            return;
+        }
+
+        const oid=typeof data==='object'?(data.id||data[0]?.id):data;
+
+        openModal(`
+            <h2>تم إرسال الطلب بنجاح ✅</h2>
+            <p>رقم الطلب: <b>${esc(oid)}</b></p>
+            <p class="muted">طلبك الآن قيد مراجعة الإدارة.</p>
+            <button class="primary-button" id="trackOffer">متابعة الطلب</button>
+        `);
+
+        $('#trackOffer').onclick=()=>{
+            closeModal();
+            location.hash=`service-track/${oid}/${getToken()}`;
+        };
+    };
+}
+
+async function loadTracking(id,token,service=false){
+    $('#app').innerHTML=`
+        <section class="container" style="padding:35px 0">
+            <a href="#home">← الرئيسية</a>
+            <h1>متابعة طلبك 📦</h1>
+            <div id="trackingResult" class="status-card">جاري تحميل حالة الطلب...</div>
+        </section>
+    `;
+
+    const rpc=service?'get_store_order_status':'get_account_purchase_order_status';
+
+    const {data,error}=await db.rpc(rpc,{
+        p_order_id:id,
+        p_customer_token:token||getToken()
+    });
+
+    let order=Array.isArray(data)?data[0]:data;
+
+    if(error||!order){
+        $('#trackingResult').innerHTML=`<p class="bad">تعذر تحميل الطلب: ${esc(error?.message||'رابط المتابعة غير صحيح')}</p>`;
+        return;
+    }
+
+    const status=order.status||order.order_status||'pending';
+    const statusText=status==='accepted'
+        ?'تم قبول الطلب ✅'
+        :status==='rejected'
+            ?'تم رفض الطلب ❌'
+            :'قيد المراجعة ⏳';
+
+    const statusClass=status==='accepted'?'good':status==='rejected'?'bad':'';
+
+    $('#trackingResult').innerHTML=`
+        <h2>${esc(order.account_title||order.offer_title||'طلبك')}</h2>
+        <p>الحالة: <b class="${statusClass}">${statusText}</b></p>
+        ${order.selected_option?`<p>الاختيار: ${esc(order.selected_option)}</p>`:''}
+        ${order.quantity?`<p>الكمية: ${esc(order.quantity)} ${order.option_key==='membership'?'عضوية':'جوهرة'}</p>`:''}
+        ${order.price||order.offer_price?`<p>المبلغ: <b>${esc(order.price||order.offer_price)} ${esc(order.currency||'DH')}</b></p>`:''}
+        ${order.payment_method?`<p>طريقة الدفع: ${order.payment_method==='orange'?'Orange المغرب':order.payment_method==='inwi'?'Inwi المغرب':esc(order.payment_method)}</p>`:''}
+        ${order.admin_note?`<div class="notice">رسالة الإدارة: ${esc(order.admin_note)}</div>`:''}
+        ${status==='accepted'&&order.admin_note&&/رمز التأكيد: ([A-Z0-9]{8})/.test(order.admin_note)?`<button class="secondary-button" id="copyOrderCode" data-code="${order.admin_note.match(/رمز التأكيد: ([A-Z0-9]{8})/)[1]}">نسخ رمز التأكيد</button>`:''}
+        <p class="muted">آخر تحديث: ${esc(order.reviewed_at||order.updated_at||order.created_at||'')}</p>
+        <p class="muted">سيتم تحديث الحالة هنا بعد مراجعة الإدارة. لا ترسل طلباً مكرراً.</p>
+        <a class="primary-button" href="#notifications">عرض الإشعارات 🔔</a>
+    `;
+}
+
+async function loadNotifications(){
+    if(!profile){
+        showRegister();
+        return;
+    }
+
+    $('#app').innerHTML=`
+        <section class="container notifications-page" style="padding:35px 0">
+            <a href="#home">← الرئيسية</a>
+            <div class="section-heading">
+                <div class="section-tag">YOUR UPDATES</div>
+                <h1>إشعاراتك 🔔</h1>
+                <p>آخر أخبار الحسابات وتحديثات طلباتك، مرتبة من الأحدث إلى الأقدم.</p>
+            </div>
+            <div class="notification-tabs" role="group" aria-label="تصفية الإشعارات">
+                <button type="button" class="notification-tab active" data-notification-filter="all">الكل</button>
+                <button type="button" class="notification-tab" data-notification-filter="orders">الطلبات</button>
+                <button type="button" class="notification-tab" data-notification-filter="accounts">الحسابات الجديدة</button>
+            </div>
+            <div id="noticeList"><p class="muted">جاري تحميل الإشعارات...</p></div>
+        </section>
+    `;
+
+    const [{data,error},announcements]=await Promise.all([
+        db.rpc('get_customer_notifications_v10',{p_customer_token:getToken()}),
+        fetchStoreAnnouncements()
+    ]);
+
+    const rows=Array.isArray(data)?data:(data?[data]:[]);
+    const seenAnnouncements=getSeenAnnouncements();
+    const seenCustomer=getSeenCustomerNotifications();
+
+    const items=[
+        ...announcements.map(n=>({
+            kind:'announcement',
+            id:String(n.id),
+            created_at:n.created_at,
+            account_id:n.account_id,
+            account_title:n.account_title||'حساب جديد',
+            category:n.category,
+            category_label:n.category_label||(n.category==='girls'?'حسابات البنات':'حسابات الأولاد'),
+            title:n.title||'تمت إضافة حساب جديد إلى المتجر',
+            message:n.message||'تمت إضافة حساب جديد. اكتشف التفاصيل الآن.',
+            is_read:seenAnnouncements.has(String(n.id))
+        })),
+        ...rows.map(n=>({
+            kind:'order',
+            id:String(n.id??n.notification_id??`${n.created_at||''}-${n.tracking_order_id||''}`),
+            created_at:n.created_at,
+            title:n.title||'تحديث بخصوص طلبك',
+            message:n.message||'',
+            admin_note:n.admin_note||'',
+            tracking_order_id:n.tracking_order_id,
+            order_kind:n.order_kind,
+            is_read:n.is_read===true||seenCustomer.has(String(n.id??n.notification_id??`${n.created_at||''}-${n.tracking_order_id||''}`))
+        }))
+    ].sort((a,b)=>{
+        const ta=Date.parse(a.created_at||'')||0;
+        const tb=Date.parse(b.created_at||'')||0;
+        return tb-ta;
+    });
+
+    const renderItem=n=>{
+        const unread=!n.is_read;
+        const label=unread?'<span class="notification-new">جديد</span>':'<span class="notification-read-label">تمت القراءة</span>';
+        const parsedDate=n.created_at?new Date(n.created_at):null;
+        const date=n.created_at?`<small class="muted notification-date">${esc(parsedDate&&!Number.isNaN(parsedDate.getTime())?parsedDate.toLocaleString('ar-MA',{dateStyle:'medium',timeStyle:'short'}):n.created_at)}</small>`:'';
+
+        if(n.kind==='announcement'){
+            return `<article class="status-card store-announcement notification-card ${unread?'announcement-unread':''}" data-notification-kind="accounts" data-notification-id="${esc(n.id)}">
+                <div class="notification-card-head"><span class="notification-kind">🎮 حساب جديد</span>${label}</div>
+                <b>${esc(n.title)}</b>
+                <p>${esc(n.message)}</p>
+                <p><b>القسم:</b> ${esc(n.category_label)}</p>
+                <p><b>الحساب:</b> ${esc(n.account_title)}</p>
+                ${date}
+                <a class="announcement-open" data-open-announcement="${esc(n.id)}" href="#account/${encodeURIComponent(n.account_id)}">عرض الحساب ←</a>
+                ${unread?`<button type="button" class="notification-mark-read" data-mark-announcement="${esc(n.id)}">تم الاطلاع</button>`:''}
+            </article>`;
+        }
+
+        return `<article class="status-card notification-card notification-order ${unread?'notification-unread':''}" data-notification-kind="orders" data-notification-id="${esc(n.id)}">
+            <div class="notification-card-head"><span class="notification-kind">📦 تحديث طلب</span>${label}</div>
+            <b>${esc(n.title)}</b>
+            <p>${esc(n.message)}</p>
+            ${n.admin_note?`<p><b>رسالة الإدارة:</b> ${esc(n.admin_note)}</p>`:''}
+            ${date}
+            ${n.tracking_order_id?`<a class="announcement-open" data-open-customer-notification="${esc(n.id)}" href="#${n.order_kind==='service_order'?'service-track':'track'}/${encodeURIComponent(n.tracking_order_id)}/${getToken()}">متابعة الطلب ←</a>`:''}
+            ${unread?`<button type="button" class="notification-mark-read" data-mark-customer-notification="${esc(n.id)}">تم الاطلاع</button>`:''}
+        </article>`;
+    };
+
+    const list=$('#noticeList');
+    if(items.length){
+        list.innerHTML=items.map(renderItem).join('');
+    }else{
+        list.innerHTML=error
+            ?`<p class="muted">تعذر تحميل إشعارات الطلبات: ${esc(error.message)}</p><p class="muted">لا توجد إشعارات حسابات جديدة حالياً.</p>`
+            :'<p class="muted">لا توجد إشعارات حالياً.</p>';
+    }
+
+    const applyFilter=filter=>{
+        document.querySelectorAll('[data-notification-filter]').forEach(button=>button.classList.toggle('active',button.dataset.notificationFilter===filter));
+        document.querySelectorAll('#noticeList [data-notification-kind]').forEach(card=>{
+            card.classList.toggle('hidden',filter!=='all'&&card.dataset.notificationKind!==filter);
+        });
+    };
+
+    document.querySelectorAll('[data-notification-filter]').forEach(button=>{
+        button.onclick=()=>applyFilter(button.dataset.notificationFilter);
+    });
+
+    list.addEventListener('click',e=>{
+        const announcementButton=e.target.closest('[data-mark-announcement]');
+        if(announcementButton){
+            const id=announcementButton.dataset.markAnnouncement;
+            markAnnouncementSeen(id);
+            const card=announcementButton.closest('[data-notification-id]');
+            card?.classList.remove('announcement-unread');
+            announcementButton.remove();
+            card?.querySelector('.notification-new')?.replaceWith(Object.assign(document.createElement('span'),{className:'notification-read-label',textContent:'تمت القراءة'}));
+            refreshNotifications();
+            return;
+        }
+
+        const customerButton=e.target.closest('[data-mark-customer-notification]');
+        if(customerButton){
+            const id=customerButton.dataset.markCustomerNotification;
+            markCustomerNotificationSeen(id);
+            const card=customerButton.closest('[data-notification-id]');
+            card?.classList.remove('notification-unread');
+            customerButton.remove();
+            card?.querySelector('.notification-new')?.replaceWith(Object.assign(document.createElement('span'),{className:'notification-read-label',textContent:'تمت القراءة'}));
+            refreshNotifications();
+            return;
+        }
+
+        const openedAnnouncement=e.target.closest('[data-open-announcement]');
+        if(openedAnnouncement){
+            markAnnouncementSeen(openedAnnouncement.dataset.openAnnouncement);
+            refreshNotifications();
+        }
+        const openedCustomer=e.target.closest('[data-open-customer-notification]');
+        if(openedCustomer){
+            markCustomerNotificationSeen(openedCustomer.dataset.openCustomerNotification);
+            refreshNotifications();
+        }
+    });
+
+    refreshNotifications();
+}
+
+async function refreshNotifications(){
+    if(!profile)return;
+
+    try{
+        const [{data,error},announcements]=await Promise.all([
+            db.rpc('get_customer_notifications_v10',{p_customer_token:getToken()}),
+            fetchStoreAnnouncements()
+        ]);
+
+        if(error)console.warn('Customer notifications unavailable',error);
+        const rows=Array.isArray(data)?data:(data?[data]:[]);
+        const seenAnnouncements=getSeenAnnouncements();
+        const seenCustomer=getSeenCustomerNotifications();
+        const unreadAnnouncements=announcements.filter(n=>!seenAnnouncements.has(String(n.id))).length;
+        const unreadCustomer=rows.filter(n=>{
+            const id=String(n.id??n.notification_id??`${n.created_at||''}-${n.tracking_order_id||''}`);
+            return n.is_read!==true&&!seenCustomer.has(id);
+        }).length;
+        const count=unreadAnnouncements+unreadCustomer;
+        const badge=$('#notificationBadge');
+
+        if(badge){
+            badge.textContent=count;
+            badge.classList.toggle('hidden',!count);
+        }
+    }catch(e){
+        console.warn('Notification refresh failed',e);
+    }
+}
+async function route(){
+    const accessOk=await checkAccess();
+    if(!accessOk)return;
+
+    const [page,id,token]=location.hash.replace(/^#/,'').split('/');
+
+    if(page&&!['accounts','girls','boys','account'].includes(page))pendingPaymentMethod=null;
+
+    if(['accounts','girls','boys','services','account','offer'].includes(page)&&!profile){
+        pendingDestination=location.hash;
+        showRegister();
+        return;
+    }
+
+    if(!page||page==='home'){
+        $('#app').innerHTML=$('#app').dataset.home||$('#app').innerHTML;
+        await loadHome();
+        return;
+    }
+
+    if(page==='accounts'){
+        loadAccountCategories();
+        return;
+    }
+
+    if(page==='girls'||page==='boys')return loadCategory(page);
+    if(page==='services')return loadServices(id||null);
+    if(page==='notifications')return loadNotifications();
+    if(page==='account')return loadAccount(id);
+    if(page==='offer')return loadOffer(id);
+    if(page==='track')return loadTracking(id,token);
+    if(page==='service-track')return loadTracking(id,token,true);
+}
 
 // Ask customers to save their name before opening account or payment actions.
 document.addEventListener('click',e=>{
-  const link=e.target.closest('a[href^="#"]');
-  if(!link)return;
-  const href=link.getAttribute('href');
-  const gated=['#accounts','#girls','#boys','#payment','#services','#services/diamonds','#services/membership'];
-  if(gated.includes(href)&&!profile){
-    e.preventDefault();e.stopPropagation();pendingDestination=href;showRegister();
-  }
+    const paymentCard=e.target.closest('[data-payment-method]');
+    if(paymentCard){
+        pendingPaymentMethod=paymentCard.dataset.paymentMethod;
+        if(!profile){
+            e.preventDefault();
+            e.stopPropagation();
+            pendingDestination='#accounts';
+            showRegister();
+        }
+        return;
+    }
+
+    const link=e.target.closest('a[href^="#"]');
+    if(!link)return;
+
+    const href=link.getAttribute('href');
+    const gated=['#accounts','#girls','#boys','#payment','#services','#services/diamonds','#services/membership'];
+
+    if(gated.includes(href)&&!profile){
+        e.preventDefault();
+        e.stopPropagation();
+        pendingDestination=href;
+        showRegister();
+    }
 });
 
 // Restore theme, menu, RedotPay information, and notification badge interactions.
-const themeToggle=$('#themeToggle');if(themeToggle){const savedTheme=localStorage.getItem('rima_theme_v1');if(savedTheme==='dark')document.body.classList.add('dark-mode');themeToggle.textContent=document.body.classList.contains('dark-mode')?'☀️':'🌙';themeToggle.onclick=()=>{document.body.classList.toggle('dark-mode');const dark=document.body.classList.contains('dark-mode');localStorage.setItem('rima_theme_v1',dark?'dark':'light');themeToggle.textContent=dark?'☀️':'🌙'}}
-const menuButton=$('#menuButton');if(menuButton)menuButton.onclick=()=>$('#navLinks')?.classList.toggle('active');document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>$('#navLinks')?.classList.remove('active')));
-const redot=$('#redotpayCard');if(redot)redot.onclick=()=>openModal('<h2>💳 RedotPay</h2><p class="muted">طريقة الدفع هذه غير متاحة حالياً. المرجو اختيار Orange المغرب أو Inwi المغرب عند إتمام الطلب.</p><button class="primary-button" id="redotOk">حسناً</button>');document.addEventListener('click',e=>{if(e.target.id==='redotOk')closeModal()});
-const notificationBtn=$('#notificationBtn');if(notificationBtn)notificationBtn.addEventListener('click',()=>{if(!profile){showRegister();return}});
+const themeToggle=$('#themeToggle');
+
+if(themeToggle){
+    const savedTheme=localStorage.getItem('rima_theme_v1');
+
+    if(savedTheme==='dark')document.body.classList.add('dark-mode');
+
+    themeToggle.textContent=document.body.classList.contains('dark-mode')?'☀️':'🌙';
+
+    themeToggle.onclick=()=>{
+        document.body.classList.toggle('dark-mode');
+        const dark=document.body.classList.contains('dark-mode');
+
+        localStorage.setItem('rima_theme_v1',dark?'dark':'light');
+        themeToggle.textContent=dark?'☀️':'🌙';
+    };
+}
+
+const menuButton=$('#menuButton');
+
+if(menuButton){
+    menuButton.onclick=()=>$('#navLinks')?.classList.toggle('active');
+}
+
+document.querySelectorAll('#navLinks a').forEach(a=>
+    a.addEventListener('click',()=>$('#navLinks')?.classList.remove('active'))
+);
+
+const redot=$('#redotpayCard');
+
+if(redot){
+    redot.onclick=()=>openModal(`
+        <h2>💳 RedotPay</h2>
+        <p class="muted">طريقة الدفع هذه غير متاحة حالياً. المرجو اختيار Orange المغرب أو Inwi المغرب عند إتمام الطلب.</p>
+        <button class="primary-button" id="redotOk">حسناً</button>
+    `);
+}
+
+document.addEventListener('click',e=>{
+    if(e.target.id==='redotOk')closeModal();
+});
+
+const notificationBtn=$('#notificationBtn');
+
+if(notificationBtn){
+    notificationBtn.addEventListener('click',()=>{
+        if(!profile){
+            showRegister();
+            return;
+        }
+    });
+}
 
 // Reveal the original homepage sections on scroll.
-if('IntersectionObserver' in window){const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');revealObserver.unobserve(entry.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el))}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('show'));
+if('IntersectionObserver' in window){
+    const revealObserver=new IntersectionObserver(
+        entries=>entries.forEach(entry=>{
+            if(entry.isIntersecting){
+                entry.target.classList.add('show');
+                revealObserver.unobserve(entry.target);
+            }
+        }),
+        {threshold:.08}
+    );
+
+    document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+}else{
+    document.querySelectorAll('.reveal').forEach(el=>el.classList.add('show'));
+}
 
 // Preserve the landing markup for hash navigation.
-const initialMarkup=$('#app').innerHTML;$('#app').dataset.home=initialMarkup;
-document.addEventListener('click',e=>{const a=e.target.closest('[data-account]');if(a)location.hash=`account/${a.dataset.account}`;const o=e.target.closest('[data-offer]');if(o)location.hash=`offer/${o.dataset.offer}`});
+const initialMarkup=$('#app').innerHTML;
+$('#app').dataset.home=initialMarkup;
+
+document.addEventListener('click',e=>{
+    const a=e.target.closest('[data-account]');
+    if(a)location.hash=`account/${a.dataset.account}`;
+
+    const o=e.target.closest('[data-offer]');
+    if(o)location.hash=`offer/${o.dataset.offer}`;
+});
+
 window.addEventListener('hashchange',route);
+
 Promise.all([
     loadAppearance(),
     (async()=>{
@@ -341,21 +1368,36 @@ Promise.all([
                 p_customer_token:getToken(),
                 p_device_id:deviceId
             });
+
             if(linked.error)console.warn('Could not link saved browser marker',linked.error);
         }
+
         return checkAccess();
     })()
 ]).then(([,accessOk])=>{
     if(!accessOk)return;
+
     if(location.hash)route();
     else loadHome();
 }).catch(error=>{
     console.error('Store initialization failed:',error);
     checkAccess();
 });
+
 refreshNotifications().catch(error=>console.warn('Initial notification refresh failed:',error));
+
 setInterval(()=>{
     refreshNotifications().catch(error=>console.warn('Notification refresh failed:',error));
 },45000);
 
-document.addEventListener('click',async e=>{const b=e.target.closest('#copyOrderCode');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.code);toast('تم نسخ الرمز')}catch(_){toast('تعذر النسخ؛ يمكنك تحديد الرمز ونسخه يدوياً')}});
+document.addEventListener('click',async e=>{
+    const b=e.target.closest('#copyOrderCode');
+    if(!b)return;
+
+    try{
+        await navigator.clipboard.writeText(b.dataset.code);
+        toast('تم نسخ الرمز');
+    }catch(_){
+        toast('تعذر النسخ؛ يمكنك تحديد الرمز ونسخه يدوياً');
+    }
+});
