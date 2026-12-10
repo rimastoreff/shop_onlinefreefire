@@ -96,6 +96,30 @@ $('#modal')?.addEventListener('click',event=>{
 
 function getToken(){return profile?.token||''}
 
+// Send a page-view record to Supabase. Anonymous visits are linked to the
+// saved customer profile later through the same browser device marker.
+let lastTrackedVisit='';
+async function trackSiteVisit(){
+    if(!db||!deviceId)return;
+    const parts=(location.hash||'#home').slice(1).split('?')[0].split('/');
+    const pagePath=(parts[0]==='track'||parts[0]==='service-track'
+        ?[parts[0],parts[1]||''].join('/')
+        :(parts[0]||'home')+(parts[1]?'/'+parts[1]:'' )).slice(0,300);
+    const visitKey=pagePath+'|'+(profile?.token||'anonymous');
+    if(visitKey===lastTrackedVisit)return;
+    lastTrackedVisit=visitKey;
+    try{
+        const {error}=await db.rpc('record_store_site_visit_v1',{
+            p_customer_token:getToken(),
+            p_device_id:deviceId,
+            p_page_path:pagePath
+        });
+        if(error)console.warn('Site visit was not recorded:',error.message);
+    }catch(error){
+        console.warn('Site visit tracking unavailable:',error);
+    }
+}
+
 async function checkAccess(){
     const app=$('#app');
     const banner=$('#banner');
@@ -240,6 +264,8 @@ async function register(e){
 
         profile={name,token};
         safeStorage.setItem(profileKey,JSON.stringify(profile));
+        lastTrackedVisit='';
+        await trackSiteVisit();
         closeModal();
         toast('تم حفظ اسمك بنجاح');
 
@@ -1235,6 +1261,7 @@ async function refreshNotifications(){
 async function route(){
     const accessOk=await checkAccess();
     if(!accessOk)return;
+    await trackSiteVisit();
 
     const [page,id,token]=location.hash.replace(/^#/,'').split('/');
 
@@ -1399,7 +1426,7 @@ Promise.all([
     if(!accessOk)return;
 
     if(location.hash)route();
-    else loadHome();
+    else { await trackSiteVisit(); loadHome(); }
 }).catch(error=>{
     console.error('Store initialization failed:',error);
     checkAccess();
