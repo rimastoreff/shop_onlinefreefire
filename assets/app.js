@@ -1422,7 +1422,7 @@ Promise.all([
 
         return checkAccess();
     })()
-]).then(([,accessOk])=>{
+]).then(async ([,accessOk])=>{
     if(!accessOk)return;
 
     if(location.hash)route();
