@@ -1424,52 +1424,18 @@ textarea {
 }
 
 
-/* Site-wide background image managed from the private Admin panel. */
-:root {
-    --site-background-image: none;
-    --site-background-overlay: rgba(250, 246, 249, .42);
-}
-body.dark-mode {
-    --site-background-overlay: rgba(23, 21, 27, .55);
-}
-body {
-    position: relative;
-    isolation: isolate;
-}
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image: linear-gradient(var(--site-background-overlay), var(--site-background-overlay)), var(--site-background-image);
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
-}
-body.has-site-background-image .hero {
-    background:
-        radial-gradient(ellipse at 12% 15%, rgba(233,160,197,.10), transparent 35%),
-        radial-gradient(ellipse at 88% 80%, rgba(165,139,209,.10), transparent 38%),
-        transparent;
-}
-body.has-site-background-image.dark-mode .hero,
-body.dark-mode.has-site-background-image .hero {
-    background:
-        radial-gradient(ellipse at 12% 15%, rgba(217,149,186,.10), transparent 35%),
-        radial-gradient(ellipse at 88% 80%, rgba(165,139,209,.09), transparent 38%),
-        transparent;
-}
-body.has-site-background-image .accounts-section,
-body.has-site-background-image .payment-section,
-body.has-site-background-image .full-screen-state {
-    background: transparent;
-}
-
-/* FIX: keep homepage content visible immediately during refresh */
-.reveal,
-.reveal.show {
-    opacity: 1 !important;
-    visibility: visible !important;
-    transform: none !important;
-}
+/* V14.6.9 — unified notifications, newest first, explicit read state */
+.notification-tabs{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 22px}
+.notification-tab{border:1px solid var(--border);background:var(--white);color:var(--text);border-radius:999px;padding:9px 16px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:.18s ease}
+.notification-tab.active{background:var(--purple-dark,#76508e);border-color:var(--purple-dark,#76508e);color:#fff}
+.notification-card{margin:0 0 13px;padding:18px;border-radius:18px}
+.notification-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.notification-kind{font-size:12px;font-weight:900;color:var(--purple-dark,#76508e)}
+.notification-new{display:inline-flex;align-items:center;background:#d92f45;color:#fff;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:900}
+.notification-read-label{display:inline-flex;align-items:center;background:#e9f5ed;color:#267445;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:800}
+.notification-unread{border-right:4px solid #d92f45;background:linear-gradient(110deg,#fff,#fff8fa)}
+.notification-date{display:block;margin-top:10px}
+.notification-mark-read{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;border:1px solid var(--border);border-radius:10px;padding:7px 12px;background:var(--white);color:var(--purple-dark,#76508e);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.notification-mark-read:hover{background:#f7effa}
+.payment-unavailable-note{margin:10px 0;border:1px solid #e8c7d0;background:#fff6f8;color:#9b4057}
+@media(prefers-reduced-motion:no-preference){.notification-card{transition:transform .18s ease,box-shadow .18s ease}.notification-card:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(100,65,115,.08)}}
