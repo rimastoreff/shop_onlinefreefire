@@ -496,7 +496,7 @@ async function loadServices(kind=null){
                 <a class="back-link" href="#home">← الرئيسية</a>
                 <div class="section-heading">
                     <div class="section-tag">RIMA STORE FF · PAYMENT</div>
-                    <h1>اختر طريقة الدفع المناسبة</h1>
+                    <h1>طرق الدفع المتاحة</h1>
                     <p>الجواهر والعضويات متوفرة هنا. اختر الخدمة التي تريدها ثم حدّد العرض المناسب وأكمل طلبك مباشرة.</p>
                 </div>
                 <div class="payment-hub-grid">
@@ -505,14 +505,14 @@ async function loadServices(kind=null){
                         <span class="payment-hub-kicker">DIAMONDS</span>
                         <h2>شحن الجواهر</h2>
                         <p>اكتشف عروض الجواهر المتوفرة واختر الكمية المناسبة.</p>
-                        <span class="payment-hub-action">عرض العروض والدفع <span aria-hidden="true">←</span></span>
+                        <span class="payment-hub-action">عرض العروض وإتمام الطلب <span aria-hidden="true">←</span></span>
                     </a>
                     <a class="payment-hub-card membership-hub-card" href="#services/membership">
                         <span class="payment-hub-icon" aria-hidden="true">♛</span>
                         <span class="payment-hub-kicker">MEMBERSHIPS</span>
                         <h2>العضويات</h2>
                         <p>تصفّح العضويات الأسبوعية والشهرية واختر العرض المناسب.</p>
-                        <span class="payment-hub-action">عرض العضويات والدفع <span aria-hidden="true">←</span></span>
+                        <span class="payment-hub-action">عرض العضويات وإتمام الطلب <span aria-hidden="true">←</span></span>
                     </a>
                 </div>
                 <div class="payment-hub-footer">
@@ -530,7 +530,7 @@ async function loadServices(kind=null){
 
     $('#app').innerHTML=`
         <section class="container service-list-page" style="padding:35px 0">
-            <a class="back-link" href="#services">← العودة إلى الدفع</a>
+            <a class="back-link" href="#services">← العودة إلى طرق الدفع</a>
             <div class="section-heading">
                 <div class="section-tag">STORE OFFERS</div>
                 <h1>${kind==='membership'?'العضويات المتوفرة':'عروض شحن الجواهر'}</h1>
