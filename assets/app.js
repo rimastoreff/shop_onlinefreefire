@@ -483,8 +483,7 @@ async function loadCategory(category){
         console.error(err);
         $('#categoryCards').innerHTML='<p class="muted">تعذر تحميل الحسابات. تحقق من الاتصال وحاول مجدداً.</p>';
     }finally{
-        const wait=Math.max(0,1500-(Date.now()-started));
-        setTimeout(hideStoreLoading,wait);
+        hideStoreLoading();
     }
 }
 
@@ -1320,7 +1319,9 @@ async function refreshNotifications(){
 async function route(){
     const accessOk=await checkAccess();
     if(!accessOk)return;
-    await trackSiteVisit();
+
+    // Record analytics in the background so navigation is not delayed by it.
+    trackSiteVisit().catch(error=>console.warn('Visit tracking failed:',error));
 
     const [page,id,token]=location.hash.replace(/^#/,'').split('/');
 
