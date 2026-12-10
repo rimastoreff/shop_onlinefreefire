@@ -137,17 +137,19 @@ async function checkAccess(){
         return true;
 
     }catch(error){
-        console.error('Access verification failed:',error);
-        document.body.classList.add('access-blocked');
+        // A temporary network/API failure must never erase the public homepage.
+        // Keep the public landing page visible; protected routes retry access checks.
+        console.warn('Temporary access verification failure; keeping the public page visible:',error);
+        document.body.classList.remove('access-blocked');
         app.classList.remove('hidden');
-        app.innerHTML=`
-            <section class="full-screen-state maintenance-state" role="alert">
-                <div class="state-symbol">⚠️</div>
-                <h1>تعذر التحقق من الدخول</h1>
-                <p>لم نتمكن من التحقق من صلاحية الدخول. تحقق من الاتصال ثم أعد المحاولة.</p>
-                <button class="primary-button" type="button" onclick="location.reload()">إعادة المحاولة ↻</button>
-            </section>
-        `;
+        if(banner){
+            banner.innerHTML=`
+                <div class="access-retry-notice" role="status">
+                    تعذر الاتصال مؤقتاً. الصفحة الرئيسية ما زالت متاحة؛ أعد المحاولة بعد قليل.
+                    <button type="button" onclick="location.reload()">إعادة المحاولة</button>
+                </div>
+            `;
+        }
         return false;
     }
 }
