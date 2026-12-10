@@ -1735,3 +1735,63 @@ a,button,[role="button"],input[type="submit"]{
         transition:none!important;
     }
 }
+
+
+/* V15.2 — standout special-offer discount badge */
+.discount-ribbon{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    width:max-content;
+    max-width:100%;
+    margin:11px 0 5px;
+    padding:8px 13px 8px 15px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.72);
+    border-radius:999px;
+    color:#fff;
+    background:linear-gradient(105deg,#ef6b8d 0%,#e64d78 48%,#b64bc2 100%);
+    box-shadow:0 7px 18px rgba(211,75,133,.24),inset 0 1px 0 rgba(255,255,255,.28);
+    font-size:12px;
+    font-weight:900;
+    letter-spacing:.1px;
+    isolation:isolate;
+}
+.discount-ribbon:before{
+    content:"";
+    position:absolute;
+    z-index:-1;
+    top:-60%;
+    left:-35%;
+    width:28%;
+    height:220%;
+    transform:rotate(24deg);
+    background:rgba(255,255,255,.2);
+    pointer-events:none;
+}
+.discount-ribbon-icon{
+    display:grid;
+    place-items:center;
+    width:19px;
+    height:19px;
+    border-radius:50%;
+    color:#bd3972;
+    background:#fff;
+    font-size:12px;
+}
+.discount-ribbon strong{
+    padding:3px 8px;
+    border-radius:999px;
+    color:#a43c76;
+    background:#fff3fa;
+    font-size:11px;
+    font-weight:1000;
+}
+@media(prefers-reduced-motion:no-preference){
+    .discount-ribbon{animation:discountPop .32s ease-out both}
+}
+@keyframes discountPop{
+    from{opacity:0;transform:translateY(5px) scale(.96)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+}
