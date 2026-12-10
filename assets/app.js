@@ -183,14 +183,10 @@ async function checkAccess(){
         console.warn('Temporary access verification failure; keeping the public page visible:',error);
         document.body.classList.remove('access-blocked');
         app.classList.remove('hidden');
-        if(banner){
-            banner.innerHTML=`
-                <div class="access-retry-notice" role="status">
-                    تعذر الاتصال مؤقتاً. الصفحة الرئيسية ما زالت متاحة؛ أعد المحاولة بعد قليل.
-                    <button type="button" onclick="location.reload()">إعادة المحاولة</button>
-                </div>
-            `;
-        }
+        // Do not display a technical connection banner over the storefront.
+        // Keep the public homepage visible; restricted routes remain protected
+        // because route() checks access again before loading customer data.
+        if(banner)banner.innerHTML='';
         return false;
     }
 }
@@ -218,17 +214,31 @@ async function loadAppearance(){
 
 function showRegister(){
     openModal(`
-        <h2>حفظ اسمك في المتجر</h2>
-        <p class="muted">اكتب اسمك مرة واحدة واضغط حفظ. سنحتفظ به على هذا الجهاز لاستعماله في طلباتك القادمة.</p>
-        <form id="registerForm">
-            <div class="field">
-                <label>اسمك في المتجر</label>
-                <input name="name" minlength="3" maxlength="24" autocomplete="nickname" required>
-            </div>
-            <button class="btn" type="submit">حفظ الاسم والمتابعة</button>
-        </form>
+        <section class="register-panel" dir="rtl">
+            <div class="register-decoration" aria-hidden="true">✦</div>
+            <div class="register-icon" aria-hidden="true">♡</div>
+            <span class="register-kicker">RIMA STORE FF · WELCOME</span>
+            <h2>مرحبا بك في متجرنا</h2>
+            <p class="register-description">اختَر اسماً يظهر معنا في طلباتك، واحتفظ به لتجربة تسوق أسهل في كل زيارة.</p>
+            <form id="registerForm" class="register-form">
+                <div class="register-field">
+                    <label for="storeCustomerName">الاسم داخل المتجر</label>
+                    <div class="register-input-wrap">
+                        <span aria-hidden="true">✧</span>
+                        <input id="storeCustomerName" name="name" minlength="3" maxlength="24"
+                            autocomplete="nickname" placeholder="اكتب اسمك هنا..." required>
+                    </div>
+                    <small>من 3 إلى 24 حرفاً أو رقماً</small>
+                </div>
+                <button class="register-submit" type="submit">
+                    <span>حفظ ومتابعة</span><span aria-hidden="true">♡</span>
+                </button>
+                <p class="register-privacy">🔒 سيتم حفظ الاسم على هذا الجهاز فقط.</p>
+            </form>
+        </section>
     `);
     $('#registerForm').onsubmit=register;
+    $('#storeCustomerName')?.focus();
 }
 
 async function register(e){
