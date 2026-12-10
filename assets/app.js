@@ -491,22 +491,54 @@ async function loadCategory(category){
 async function loadServices(kind=null){
     $('#app').classList.remove('hidden');
 
+    if(!kind){
+        $('#app').innerHTML=`
+            <section class="container payment-hub-page">
+                <a class="back-link" href="#home">← الرئيسية</a>
+                <div class="section-heading">
+                    <div class="section-tag">RIMA STORE FF · PAYMENT</div>
+                    <h1>اختر طريقة الدفع المناسبة</h1>
+                    <p>الجواهر والعضويات متوفرة هنا. اختر الخدمة التي تريدها ثم حدّد العرض المناسب وأكمل طلبك مباشرة.</p>
+                </div>
+                <div class="payment-hub-grid">
+                    <a class="payment-hub-card diamonds-hub-card" href="#services/diamonds">
+                        <span class="payment-hub-icon" aria-hidden="true">◆</span>
+                        <span class="payment-hub-kicker">DIAMONDS</span>
+                        <h2>شحن الجواهر</h2>
+                        <p>اكتشف عروض الجواهر المتوفرة واختر الكمية المناسبة.</p>
+                        <span class="payment-hub-action">عرض العروض والدفع <span aria-hidden="true">←</span></span>
+                    </a>
+                    <a class="payment-hub-card membership-hub-card" href="#services/membership">
+                        <span class="payment-hub-icon" aria-hidden="true">♛</span>
+                        <span class="payment-hub-kicker">MEMBERSHIPS</span>
+                        <h2>العضويات</h2>
+                        <p>تصفّح العضويات الأسبوعية والشهرية واختر العرض المناسب.</p>
+                        <span class="payment-hub-action">عرض العضويات والدفع <span aria-hidden="true">←</span></span>
+                    </a>
+                </div>
+                <div class="payment-hub-footer">
+                    <span>تبحث عن حساب فري فاير؟</span>
+                    <a href="#accounts">شراء حساب بشكل أسرع <span aria-hidden="true">←</span></a>
+                </div>
+            </section>
+        `;
+        return;
+    }
+
     const guidance=kind==='diamonds'
-        ?'بعد اختيار الحساب واختيار الدفع بالجواهر، تختلف الكمية حسب نوع الحساب. استعمل معرّف اللاعب الذي يظهر لك، انسخه وأكمل الشحن، ثم أرسل صورة إثبات الشحن.'
-        :kind==='membership'
-            ?'بعد اختيار الحساب واختيار الدفع بالعضوية، اختر العضوية المناسبة حسب الحساب. استعمل معرّف اللاعب الذي يظهر لك، ثم أرسل صورة إثبات الشحن.'
-            :'';
+        ?'ستجد هنا عروض شحن الجواهر المتوفرة. اختر العرض المناسب ثم اضغط على الطلب لإكمال عملية الدفع.'
+        :'ستجد هنا العضويات المتوفرة. اختر العضوية المناسبة ثم اضغط على الطلب لإكمال عملية الدفع.';
 
     $('#app').innerHTML=`
-        <section class="container" style="padding:35px 0">
-            <a href="#home">← الرئيسية</a>
+        <section class="container service-list-page" style="padding:35px 0">
+            <a class="back-link" href="#services">← العودة إلى الدفع</a>
             <div class="section-heading">
                 <div class="section-tag">STORE OFFERS</div>
-                <h1>${kind==='membership'?'العضويات':kind==='diamonds'?'شحن الجواهر':'الجواهر والعضويات والخدمات ✨'}</h1>
-                <p>اختَر العرض المناسب واطّلع على تفاصيله قبل الطلب.</p>
+                <h1>${kind==='membership'?'العضويات المتوفرة':'عروض شحن الجواهر'}</h1>
+                <p>اختر العرض الذي يناسبك، ثم أكمل طلبك مباشرة.</p>
             </div>
-            ${guidance?`<div class="notice service-guidance">${esc(guidance)}</div>`:''}
-            <div id="serviceCards" class="dynamic-offer-grid">جاري التحميل...</div>
+            <div class="notice service-guidance">${esc(guidance)}</div>
+            <div id="serviceCards" class="dynamic-offer-grid">جاري تحميل العروض...</div>
         </section>
     `;
 
@@ -516,7 +548,7 @@ async function loadServices(kind=null){
         .order('sort_order')
         .order('created_at',{ascending:false});
 
-    if(kind)q=q.eq('offer_type',kind);
+    q=q.eq('offer_type',kind);
 
     const {data,error}=await q;
 
