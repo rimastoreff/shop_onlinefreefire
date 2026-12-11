@@ -6035,12 +6035,14 @@ body.dark-mode .rima-notice-card.order-rejected{border-right-color:#dc7b85!impor
 
 /* RIMA STORE — elegant customer reservation flow */
 .reserve-account-button{
-  min-height:48px;padding:12px 20px;border:1px solid rgba(215,180,107,.55);
-  border-radius:15px;background:linear-gradient(112deg,#9475c8 0%,#b18acb 58%,#d5b16a 100%);
-  color:#fff;font-weight:900;box-shadow:0 9px 22px rgba(126,91,165,.2);
+  min-height:48px;padding:12px 20px;border:1px solid #b88a32;
+  border-radius:15px;background:linear-gradient(135deg,#fff1bd 0%,#e7c36d 42%,#c89535 100%);
+  color:#4b3510;font-weight:950;box-shadow:0 8px 20px rgba(184,138,50,.24),inset 0 1px 0 rgba(255,255,255,.75);
+  text-shadow:0 1px 0 rgba(255,255,255,.35);
   transition:transform .2s ease,filter .2s ease,box-shadow .2s ease
 }
-.reserve-account-button:hover{filter:brightness(1.04);box-shadow:0 12px 26px rgba(126,91,165,.25)}
+.reserve-account-button:hover{filter:brightness(1.05);box-shadow:0 11px 25px rgba(184,138,50,.32),inset 0 1px 0 rgba(255,255,255,.8)}
+.reserve-account-button:focus-visible{outline:3px solid rgba(201,157,65,.35);outline-offset:3px}
 .reserve-account-button:active{transform:scale(.98)}
 .reservation-available{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(110deg,#f5e9c9,#eee4fb);color:#735a9a;border:1px solid #e8d7a8}
 .rima-reservations-entry{
