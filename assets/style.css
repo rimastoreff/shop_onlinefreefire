@@ -6217,3 +6217,66 @@ body.dark-mode .rima-reservations-top>span:first-child{color:#ffdf91}
 @media(max-width:360px){
     .rima-reservations-top{font-size:12px;padding:8px 10px;gap:6px}
 }
+
+
+/* V21.0 — compact, balanced top utility bar on desktop and mobile */
+.navbar>.container:first-child{
+  width:min(1160px,92%)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  flex-wrap:nowrap!important;
+  gap:8px!important;
+  padding:6px 0 5px!important;
+}
+.navbar>.container:first-child>button,
+.navbar>.container:first-child>#helpBtn{
+  min-height:34px!important;
+  height:34px!important;
+  padding:5px 11px!important;
+  border-radius:11px!important;
+  font-size:10px!important;
+  line-height:1.2!important;
+  white-space:nowrap!important;
+}
+.navbar>.container:first-child>.rima-reservations-top{
+  min-height:34px!important;
+  height:34px!important;
+  flex:0 0 auto!important;
+  gap:6px!important;
+  padding:5px 12px!important;
+  border-radius:11px!important;
+  font-size:11px!important;
+  line-height:1.2!important;
+  box-shadow:0 3px 10px rgba(170,126,43,.10)!important;
+}
+.navbar>.container:first-child>.rima-reservations-top>span:first-child{
+  font-size:13px!important;
+}
+@media(max-width:600px){
+  .navbar>.container:first-child{
+    width:92%!important;
+    justify-content:center!important;
+    gap:6px!important;
+    padding:6px 0 4px!important;
+  }
+  .navbar>.container:first-child>button,
+  .navbar>.container:first-child>#helpBtn{
+    min-height:32px!important;
+    height:32px!important;
+    padding:4px 9px!important;
+    font-size:9px!important;
+  }
+  .navbar>.container:first-child>.rima-reservations-top{
+    min-height:32px!important;
+    height:32px!important;
+    padding:4px 10px!important;
+    font-size:10px!important;
+  }
+}
+@media(max-width:360px){
+  .navbar>.container:first-child{gap:4px!important}
+  .navbar>.container:first-child>button,
+  .navbar>.container:first-child>#helpBtn{padding:4px 7px!important;font-size:8px!important}
+  .navbar>.container:first-child>.rima-reservations-top{padding:4px 8px!important;font-size:9px!important}
+}
