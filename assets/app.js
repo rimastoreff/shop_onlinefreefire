@@ -308,6 +308,50 @@ function openPurchasePage(html){
     page.querySelector('.account-purchase-brand').onclick=closePurchasePage;
     page.querySelector('.account-purchase-content').scrollTop=0;
 }
+function showReservationProofConfirm(){
+    return new Promise(resolve=>{
+        const previous=document.getElementById('rimaProofConfirmOverlay');
+        if(previous)previous.remove();
+        const overlay=document.createElement('div');
+        overlay.id='rimaProofConfirmOverlay';
+        overlay.className='rima-proof-confirm-overlay';
+        overlay.setAttribute('role','presentation');
+        overlay.innerHTML=`
+            <section class="rima-proof-confirm-card" dir="rtl" role="dialog" aria-modal="true" aria-labelledby="rimaProofConfirmTitle" aria-describedby="rimaProofConfirmMessage">
+                <div class="rima-proof-confirm-glow" aria-hidden="true"></div>
+                <div class="rima-proof-confirm-icon" aria-hidden="true"><span>✦</span><b>!</b></div>
+                <span class="rima-proof-confirm-brand">RIMA STORE FF</span>
+                <h2 id="rimaProofConfirmTitle">لم تُرفق صورة إثبات التعبئة</h2>
+                <p id="rimaProofConfirmMessage">يمكنك إرسال طلب الحجز بدون صورة، لكن قد تستغرق مراجعته وقتاً أطول. هل تريد المتابعة؟</p>
+                <div class="rima-proof-confirm-note"><span>ⓘ</span> يمكنك إرفاق الصورة في طلبك قبل الإرسال إذا رغبت.</div>
+                <div class="rima-proof-confirm-actions">
+                    <button type="button" class="rima-proof-confirm-yes" data-proof-confirm="yes">حسناً <span>✓</span></button>
+                    <button type="button" class="rima-proof-confirm-no" data-proof-confirm="no">إلغاء</button>
+                </div>
+                <span class="rima-proof-confirm-footer">شكراً لثقتك بنا <i>✧</i></span>
+            </section>`;
+        document.body.appendChild(overlay);
+        document.body.classList.add('rima-proof-confirm-open');
+        const finish=value=>{
+            overlay.classList.add('is-closing');
+            document.body.classList.remove('rima-proof-confirm-open');
+            setTimeout(()=>overlay.remove(),150);
+            resolve(value);
+        };
+        overlay.querySelector('[data-proof-confirm="yes"]').addEventListener('click',()=>finish(true));
+        overlay.querySelector('[data-proof-confirm="no"]').addEventListener('click',()=>finish(false));
+        overlay.addEventListener('click',event=>{if(event.target===overlay)finish(false)});
+        const onKey=event=>{
+            if(event.key==='Escape'){
+                document.removeEventListener('keydown',onKey);
+                finish(false);
+            }
+        };
+        document.addEventListener('keydown',onKey);
+        overlay.querySelector('[data-proof-confirm="yes"]').focus();
+    });
+}
+
 function openModal(html){
     closePurchasePage();
     const modal=$('#modal');
@@ -1192,7 +1236,7 @@ function showAccountReservation(a){
         }
         if(!file){
             $('#reservationProofError').classList.add('visible');
-            if(!window.confirm('لم تُرفق صورة إثبات الحجز. يمكنك إرسال الطلب بدونها، لكن المراجعة قد تستغرق وقتاً أطول. هل تريد المتابعة؟'))return;
+            if(!await showReservationProofConfirm())return;
         }
         if(file&&(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>8*1024*1024)){
             toast('الصورة يجب أن تكون JPG أو PNG أو WEBP وأقل من 8MB');return;
