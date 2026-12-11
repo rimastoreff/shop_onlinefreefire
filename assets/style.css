@@ -6342,3 +6342,15 @@ body.dark-mode .rima-reservations-top>span:first-child{color:#ffdf91}
 }
 body.dark-mode .navbar{box-shadow:0 8px 28px rgba(0,0,0,.2)}
 body.dark-mode .nav-links{box-shadow:0 20px 55px rgba(0,0,0,.42)}
+
+
+/* V21.3 — clear reservation availability status on account details */
+.account-action-buttons .rima-reservation-unavailable{display:flex;align-items:center;justify-content:center;gap:11px;flex:1 1 100%;width:100%;min-height:62px;box-sizing:border-box;padding:12px 16px;border:1px solid #e7d8f0;border-radius:16px;background:linear-gradient(115deg,#fbf6ff 0%,#fff8fb 100%);color:#60466e;text-align:right}
+.rima-reservation-unavailable-icon{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:11px;background:#eee3f7;color:#8a63a0;font-size:19px;font-weight:900}
+.rima-reservation-unavailable>span:last-child{display:grid;gap:3px}
+.rima-reservation-unavailable strong{font-size:13px;font-weight:900;line-height:1.7}
+.rima-reservation-unavailable small{font-size:11px;line-height:1.6;color:#887791}
+body.dark-mode .account-action-buttons .rima-reservation-unavailable{background:linear-gradient(115deg,#30243a,#382936);border-color:#5b4565;color:#f1e5f5}
+body.dark-mode .rima-reservation-unavailable-icon{background:#493653;color:#e4c9f2}
+body.dark-mode .rima-reservation-unavailable small{color:#cdbbd4}
+@media(max-width:600px){.account-action-buttons .rima-reservation-unavailable{min-height:58px;padding:10px 12px}.rima-reservation-unavailable strong{font-size:12px}}
