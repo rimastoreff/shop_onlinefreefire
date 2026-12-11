@@ -53,13 +53,13 @@ function toast(msg){
     window.toastTimer=setTimeout(()=>{t.style.display='none'},3500);
 }
 
-function showWelcome(name,isFirstVisit=false){
+function showWelcome(name,isFirstVisit=false,gender=''){
     const previous=$('#rimaWelcomeToast');
     if(previous)previous.remove();
     clearTimeout(window.rimaWelcomeTimer);
     const safeName=String(name||'').trim().slice(0,24)||'زائرنا';
-    const title=isFirstVisit?`مرحباً بك، ${safeName} ✨`:`مرحباً بعودتك، ${safeName} ✨`;
-    const subtitle=isFirstVisit?'أهلاً بك في RIMA STORE FF':'سعداء بزيارتك من جديد';
+    const title=isFirstVisit?`مرحباً، ${safeName} ✨`:(gender==='girl'?'مرحباً بعودتك يا حبيبتي 🎀':'مرحباً بعودتك يا أسطورة ⚡');
+    const subtitle=isFirstVisit?'أهلاً بك في RIMA STORE FF':'سعداء بعودتك إلى RIMA STORE FF';
     const el=document.createElement('section');
     el.id='rimaWelcomeToast';el.className='rima-welcome-toast';
     el.setAttribute('role','status');el.setAttribute('aria-live','polite');el.setAttribute('dir','rtl');
@@ -83,6 +83,48 @@ function showWelcome(name,isFirstVisit=false){
     };
     el.querySelector('.rima-welcome-close').addEventListener('click',close);
     window.rimaWelcomeTimer=setTimeout(close,2000);
+}
+
+function welcomeSessionKey(){
+    return 'rima_welcome_shown_' + String(profile?.token||'guest');
+}
+function hasShownWelcomeThisSession(){
+    try{return sessionStorage.getItem(welcomeSessionKey())==='1'}catch(_){return false}
+}
+function markWelcomeShownThisSession(){
+    try{sessionStorage.setItem(welcomeSessionKey(),'1')}catch(_){}
+}
+async function ensureProfileGender(){
+    if(!profile||['boy','girl'].includes(profile.gender))return;
+    await new Promise(resolve=>{
+        openModal(`
+            <section class="register-panel" dir="rtl">
+                <div class="register-icon" aria-hidden="true"><span>R</span></div>
+                <span class="register-kicker">RIMA STORE FF</span>
+                <h2>اختيار بسيط قبل المتابعة</h2>
+                <p class="register-description">اختَر ولد أو بنت مرة واحدة فقط حتى نرحّب بك بالطريقة المناسبة.</p>
+                <form id="genderForm" class="register-form">
+                    <div class="register-field register-gender-field">
+                        <label>اختَر الجنس (إجباري)</label>
+                        <div class="register-gender-options">
+                            <label class="register-gender-option"><input type="radio" name="gender" value="boy" required><span>ولد ⚡</span></label>
+                            <label class="register-gender-option"><input type="radio" name="gender" value="girl" required><span>بنت 🎀</span></label>
+                        </div>
+                    </div>
+                    <button class="register-submit" type="submit"><span>حفظ ومتابعة</span><span>✦</span></button>
+                </form>
+            </section>
+        `);
+        $('#genderForm').onsubmit=e=>{
+            e.preventDefault();
+            const gender=e.currentTarget.elements.namedItem('gender')?.value;
+            if(!['boy','girl'].includes(gender))return;
+            profile={...profile,gender};
+            safeStorage.setItem(profileKey,JSON.stringify(profile));
+            closeModal();
+            resolve();
+        };
+    });
 }
 
 function showStoreLoading(message='جاري تحميل الحسابات...'){
@@ -262,6 +304,13 @@ function showRegister(){
                     </div>
                     <small>من 3 إلى 24 حرفاً أو رقماً</small>
                 </div>
+                <div class="register-field register-gender-field">
+                    <label>اختَر الجنس (إجباري)</label>
+                    <div class="register-gender-options">
+                        <label class="register-gender-option"><input type="radio" name="gender" value="boy" required><span>ولد ⚡</span></label>
+                        <label class="register-gender-option"><input type="radio" name="gender" value="girl" required><span>بنت 🎀</span></label>
+                    </div>
+                </div>
                 <button class="register-submit" type="submit">
                     <span>حفظ ومتابعة</span><span class="register-submit-mark" aria-hidden="true">✦</span>
                 </button>
@@ -276,6 +325,11 @@ function showRegister(){
 async function register(e){
     e.preventDefault();
     const name=e.currentTarget.elements.namedItem('name').value.trim();
+    const gender=e.currentTarget.elements.namedItem('gender')?.value||'';
+    if(!['boy','girl'].includes(gender)){
+        toast('اختَر ولد أو بنت للمتابعة.');
+        return;
+    }
 
     if(name.length<3||name.length>24||!/[\p{L}]/u.test(name)||/[^\p{L}\p{N} _'-]/u.test(name)){
         toast('الاسم يجب أن يحتوي على حروف وأرقام فقط.');
@@ -304,7 +358,7 @@ async function register(e){
             return;
         }
 
-        profile={name,token};
+        profile={name,token,gender};
         safeStorage.setItem(profileKey,JSON.stringify(profile));
         lastTrackedVisit='';
         await trackSiteVisit();
@@ -322,7 +376,8 @@ async function register(e){
             await new Promise(resolve=>setTimeout(resolve,1450));
         }
         closeModal();
-        showWelcome(name, true);
+        markWelcomeShownThisSession();
+        showWelcome(name, true, gender);
 
         const accessOk=await checkAccess();
         if(!accessOk)return;
@@ -353,7 +408,7 @@ $('#profileBtn').onclick=()=>{
 
     openModal(`
         <h2>حسابي</h2>
-        <div class="notice">اسم المتجر: <b>${esc(profile.name)}</b></div>
+        <div class="notice">اسم المتجر: <b>${esc(profile.name)}</b><br>الاختيار: <b>${profile.gender==='girl'?'بنت 🎀':'ولد ⚡'}</b></div>
         <p class="muted">احتفظ بهذا المتصفح حتى تتمكن من متابعة طلباتك.</p>
         <button id="logout" class="btn ghost">تسجيل الخروج من هذا الجهاز</button>
     `);
@@ -1517,7 +1572,13 @@ Promise.all([
 ]).then(async ([,accessOk])=>{
     if(!accessOk)return;
 
-    if(profile?.name)showWelcome(profile.name,false);
+    if(profile?.name){
+        await ensureProfileGender();
+        if(!hasShownWelcomeThisSession()){
+            markWelcomeShownThisSession();
+            showWelcome(profile.name,false,profile.gender);
+        }
+    }
     if(location.hash)route();
     else { await trackSiteVisit(); loadHome(); }
 }).catch(error=>{
