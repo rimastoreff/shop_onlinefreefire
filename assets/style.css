@@ -5265,3 +5265,20 @@ body.purchase-page-open{overflow:hidden!important}
 @media(prefers-reduced-motion:reduce){
  .account-purchase-content #accountOrder .purchase-choice.player-id-anchor::after{animation:none}
 }
+
+
+/* Fixed side scroll hint; it disappears when the next required section is visible. */
+.account-purchase-content #accountOrder .purchase-choice.player-id-anchor::after{content:none!important;display:none!important}
+.rima-purchase-scroll-cue{
+ position:fixed;z-index:100020;top:50%;right:max(12px,calc((100vw - 760px)/2 - 42px));
+ display:grid;place-items:center;width:34px;height:42px;border-radius:18px;
+ color:#80618d;background:rgba(248,241,250,.96);border:1px solid #dfcfe5;
+ box-shadow:0 5px 18px rgba(65,43,73,.14);font:900 22px/1 Arial,sans-serif;
+ opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-35%);
+ transition:opacity .22s ease,visibility .22s ease,transform .22s ease;
+ animation:rimaPurchaseSideCue 1.15s ease-in-out infinite;
+}
+.rima-purchase-scroll-cue.is-visible{opacity:1;visibility:visible;transform:translateY(-50%)}
+@keyframes rimaPurchaseSideCue{0%,100%{margin-top:-3px}50%{margin-top:4px}}
+@media(max-width:820px){.rima-purchase-scroll-cue{right:8px;width:29px;height:38px}}
+@media(prefers-reduced-motion:reduce){.rima-purchase-scroll-cue{animation:none;transition:none}}
