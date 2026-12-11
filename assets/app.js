@@ -949,7 +949,7 @@ function showAccountPurchase(a){
     }
     const playerId=String(a.player_id||a.target_player_id||'1455230212');
     openPurchasePage(
-        '<div class="purchase-modal-head rima-purchase-heading"><div class="rima-heading-main"><h2>اختر طريقة الشراء</h2><button type="button" class="rima-scroll-hint" id="rimaScrollToMethods"><span>↓</span> إنزل للأسفل لإتمام العملية</button></div><div id="rimaAutoScrollNotice" class="rima-auto-scroll-notice hidden" role="status" aria-live="polite"><span class="rima-auto-scroll-arrow">↓</span><span><b>تم اختيار طريقة الدفع</b><small>نكملو معاك الطلب… انتقل للتفاصيل بالأسفل</small></span></div></div>'
+        '<div class="purchase-modal-head rima-purchase-heading"><div class="rima-heading-main"><h2 id="rimaPurchaseHeading">اختر طريقة الشراء</h2><button type="button" class="rima-scroll-hint" id="rimaScrollToMethods"><span>↓</span> إنزل للأسفل لإتمام العملية</button></div><div id="rimaAutoScrollNotice" class="rima-auto-scroll-notice hidden" role="status" aria-live="polite"><span class="rima-auto-scroll-arrow">↓</span><b>تم الاختيار · أكمل بالأسفل</b></div></div>'
         +'<form id="accountOrder" aria-label="نموذج شراء الحساب" data-player-id="'+esc(playerId)+'">'
         +'<section id="purchaseMethodStep" class="purchase-block rima-method-step"><p class="purchase-mini-hint">اختَر الطريقة المناسبة للمتابعة.</p><div class="purchase-choice-grid rima-method-grid">'+(choices||'<p class="muted">لا توجد طرق شراء مفعّلة لهذا الحساب حالياً.</p>')+'</div>'
         +(!choices?'<div class="notice">يمكنك الرجوع واختيار حساب آخر.</div>':'')+'</section>'
@@ -987,14 +987,19 @@ function showAccountPurchase(a){
             +'<span>المبلغ: <b>'+(price>0?money(price,currency):'حسب الاتفاق')+'</b></span></div>';
         $('#rimaQuantitySummary').textContent=quantityLabel?'الكمية المطلوبة: '+quantityLabel:'';
         methodStep.classList.add('hidden');detailsStep.classList.remove('hidden');
+        $('#rimaPurchaseHeading').textContent='أكمل طلبك';
+        $('#rimaScrollToMethods').classList.add('hidden');
         const autoScrollNotice=$('#rimaAutoScrollNotice');
         autoScrollNotice.classList.remove('hidden','rima-auto-scroll-active');
         autoScrollNotice.setAttribute('aria-hidden','false');
         requestAnimationFrame(()=>{
-            autoScrollNotice.classList.add('rima-auto-scroll-active');
-            setTimeout(()=>{
-                detailsStep.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-            },260);
+            requestAnimationFrame(()=>{
+                autoScrollNotice.classList.add('rima-auto-scroll-active');
+                setTimeout(()=>{
+                    const contactBlock=$('.rima-details-top');
+                    if(contactBlock)contactBlock.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+                },220);
+            });
         });
         playerArea.classList.toggle('hidden',!needsPlayer);rechargeArea.classList.toggle('hidden',!needsRecharge);proofArea.classList.toggle('hidden',!needsPlayer);
         if(needsRecharge){
@@ -1010,9 +1015,12 @@ function showAccountPurchase(a){
     if(pendingPaymentMethod)updateSelectedMethod();
     $('#changePurchaseMethod').onclick=()=>{
         detailsStep.classList.add('hidden');methodStep.classList.remove('hidden');
+        $('#rimaPurchaseHeading').textContent='اختر طريقة الشراء';
+        $('#rimaScrollToMethods').classList.remove('hidden');
         const notice=$('#rimaAutoScrollNotice');
         notice.classList.remove('rima-auto-scroll-active');notice.classList.add('hidden');
-        $('#rimaAutoScrollNotice').setAttribute('aria-hidden','true');
+        notice.setAttribute('aria-hidden','true');
+        methodStep.scrollIntoView({behavior:'smooth',block:'start'});
     };
     $('#addRecharge').onclick=()=>{
         if($('#rechargeRows').children.length>=10){toast('الحد الأقصى 10 أكواد');return;}
