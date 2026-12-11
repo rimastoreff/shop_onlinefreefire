@@ -7082,3 +7082,55 @@ body.dark-mode .nav-center-actions>.rima-kiss-inline-button>.rima-header-sparkle
   fill:rgba(207,168,231,.18)!important;
   stroke:#d8b4ed!important;
 }
+
+
+/* V21.16 — standalone, larger and brighter purple sparkle */
+.nav-center-actions>.rima-kiss-inline-button{
+  width:42px!important;min-width:42px!important;flex-basis:42px!important;
+  height:42px!important;min-height:42px!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+  display:grid!important;
+  place-items:center!important;
+}
+.nav-center-actions>.rima-kiss-inline-button>.rima-header-sparkle{
+  width:32px!important;height:32px!important;
+  fill:rgba(181,119,218,.30)!important;
+  stroke:#8139ad!important;
+  stroke-width:1.8!important;
+  filter:drop-shadow(0 1px 2px rgba(111,49,151,.25))!important;
+  transform:translate(3px,-1px)!important;
+}
+.nav-center-actions>.rima-kiss-inline-button:active .rima-header-sparkle{
+  transform:translate(3px,-1px) scale(.92)!important;
+}
+body.dark-mode .nav-center-actions>.rima-kiss-inline-button{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+body.dark-mode .nav-center-actions>.rima-kiss-inline-button>.rima-header-sparkle{
+  fill:rgba(214,168,244,.28)!important;
+  stroke:#d8a1f5!important;
+  filter:drop-shadow(0 1px 3px rgba(210,158,245,.25))!important;
+}
+@media(max-width:760px){
+  .nav-center-actions>.rima-kiss-inline-button{
+    width:38px!important;min-width:38px!important;flex-basis:38px!important;
+    height:38px!important;min-height:38px!important;
+  }
+  .nav-center-actions>.rima-kiss-inline-button>.rima-header-sparkle{
+    width:29px!important;height:29px!important;
+  }
+}
+@media(max-width:390px){
+  .nav-center-actions>.rima-kiss-inline-button{
+    width:36px!important;min-width:36px!important;flex-basis:36px!important;
+    height:36px!important;min-height:36px!important;
+  }
+  .nav-center-actions>.rima-kiss-inline-button>.rima-header-sparkle{
+    width:27px!important;height:27px!important;
+  }
+}
