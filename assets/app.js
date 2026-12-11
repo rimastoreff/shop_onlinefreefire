@@ -669,36 +669,7 @@ async function loadServices(kind=null){
     $('#app').classList.remove('hidden');
 
     if(!kind){
-        $('#app').innerHTML=`
-            <section class="container payment-hub-page">
-                <a class="back-link" href="#home">← الرئيسية</a>
-                <div class="section-heading">
-                    <div class="section-tag">RIMA STORE FF · PAYMENT</div>
-                    <h1>طرق الدفع المتاحة</h1>
-                    <p>الجواهر والعضويات متوفرة هنا. اختر الخدمة التي تريدها ثم حدّد العرض المناسب وأكمل طلبك مباشرة.</p>
-                </div>
-                <div class="payment-hub-grid">
-                    <a class="payment-hub-card diamonds-hub-card" href="#services/diamonds">
-                        <span class="payment-hub-icon" aria-hidden="true">◆</span>
-                        <span class="payment-hub-kicker">DIAMONDS</span>
-                        <h2>شحن الجواهر</h2>
-                        <p>اكتشف عروض الجواهر المتوفرة واختر الكمية المناسبة.</p>
-                        <span class="payment-hub-action">عرض العروض وإتمام الطلب <span aria-hidden="true">←</span></span>
-                    </a>
-                    <a class="payment-hub-card membership-hub-card" href="#services/membership">
-                        <span class="payment-hub-icon" aria-hidden="true">♛</span>
-                        <span class="payment-hub-kicker">MEMBERSHIPS</span>
-                        <h2>العضويات</h2>
-                        <p>تصفّح العضويات الأسبوعية والشهرية واختر العرض المناسب.</p>
-                        <span class="payment-hub-action">عرض العضويات وإتمام الطلب <span aria-hidden="true">←</span></span>
-                    </a>
-                </div>
-                <div class="payment-hub-footer">
-                    <span>تبحث عن حساب فري فاير؟</span>
-                    <a href="#accounts">شراء حساب بشكل أسرع <span aria-hidden="true">←</span></a>
-                </div>
-            </section>
-        `;
+        document.querySelector('#payment')?.scrollIntoView({behavior:'smooth',block:'start'});
         return;
     }
 
@@ -1538,7 +1509,7 @@ async function route(){
 
     if(page&&!['accounts','girls','boys','account'].includes(page))pendingPaymentMethod=null;
 
-    if(['accounts','girls','boys','services','account','offer'].includes(page)&&!profile){
+    if((['accounts','girls','boys','account','offer'].includes(page)||(page==='services'&&id))&&!profile){
         pendingDestination=location.hash;
         showRegister();
         return;
@@ -1556,7 +1527,11 @@ async function route(){
     }
 
     if(page==='girls'||page==='boys')return loadCategory(page);
-    if(page==='services')return loadServices(id||null);
+    if(page==='services'&&!id){
+        document.querySelector('#payment')?.scrollIntoView({behavior:'smooth',block:'start'});
+        return;
+    }
+    if(page==='services')return loadServices(id);
     if(page==='notifications')return loadNotifications();
     if(page==='account')return loadAccount(id);
     if(page==='offer')return loadOffer(id);
