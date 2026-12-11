@@ -1041,8 +1041,9 @@ function showAccountReservation(a){
         if(amount<=0)continue;
         const label=key==='diamonds'?'💎 الجواهر':key==='orange'?'🍊 Orange':'🟣 Inwi';
         const unit=key==='diamonds'?'جوهرة':'DH';
+        const country=key==='diamonds'?'متاح لجميع الدول':'المغرب فقط';
         methods.push({key,amount,label,unit});
-        choices+='<label class="choice purchase-choice reserve-method-choice"><input type="radio" name="reservationMethod" value="'+key+'" required><span><b>'+label+'</b><small>قيمة الحجز: '+amount.toLocaleString('fr-MA')+' '+unit+'</small></span></label>';
+        choices+='<label class="choice purchase-choice reserve-method-choice reserve-method-'+key+'"><input type="radio" name="reservationMethod" value="'+key+'" required><span class="reserve-method-copy"><b>'+label+'</b><small>قيمة الحجز: '+amount.toLocaleString('fr-MA')+' '+unit+'</small></span><span class="reserve-country-tag">'+country+'</span></label>';
     }
     if(!methods.length){toast('لا توجد طريقة حجز مفعّلة لهذا الحساب حالياً');return;}
     openPurchasePage(
@@ -1054,14 +1055,15 @@ function showAccountReservation(a){
         '<div class="purchase-choice-grid rima-method-grid">'+choices+'</div></section>'+
         '<section id="reservationDetailsStep" class="purchase-block hidden">'+
         '<button type="button" id="reservationBack" class="rima-back-arrow" aria-label="الرجوع">←</button>'+
-        '<div class="reserve-player-card"><small>معرّف الحساب داخل اللعبة</small><strong dir="ltr">'+esc(playerId)+'</strong></div>'+
+        '<div class="reserve-player-card reserve-player-card-copy"><div class="reserve-player-heading"><small>معرّف الحساب داخل اللعبة</small><span>Player ID</span></div><div class="reserve-player-copy-row"><strong dir="ltr">'+esc(playerId)+'</strong><button type="button" id="copyReservationPlayer" class="reserve-copy-button"><span aria-hidden="true">⧉</span> نسخ ID</button></div><small class="reserve-player-note">اضغط على «نسخ ID» لنسخ المعرّف بسهولة.</small></div>'+
         '<div id="reservationSelectedSummary" class="rima-selected-summary"></div>'+
-        '<div class="field proof-field"><label class="proof-field-title">صورة إثبات الحجز <b class="required-star">*</b></label>'+
-        '<label class="proof-upload-card" for="reservationProofInput"><span class="proof-upload-icon" aria-hidden="true">↥</span>'+
-        '<span class="proof-upload-copy"><strong id="reservationProofName">أرفق صورة إثبات الحجز</strong><small>JPG أو PNG أو WEBP · حتى 8MB</small></span>'+
-        '<span class="proof-upload-action">اختيار صورة</span><input id="reservationProofInput" class="proof-file-input" type="file" accept="image/jpeg,image/png,image/webp" required></label>'+
-        '<p class="proof-hint">أرفق صورة واضحة لإثبات الحجز حتى تتمكن الإدارة من مراجعة طلبك.</p></div>'+
-        '<div class="notice purchase-review-note">سيبقى الحساب ظاهراً كالمعتاد إلى أن تراجع الإدارة طلب الحجز وتقبله.</div>'+
+        '<div class="field proof-field reserve-proof-field"><label class="proof-field-title">صورة إثبات الحجز <b class="required-star">*</b></label>'+
+        '<label class="proof-upload-card reserve-proof-upload" for="reservationProofInput"><span class="proof-upload-icon" aria-hidden="true">↥</span>'+
+        '<span class="proof-upload-copy"><strong id="reservationProofName">اضغط هنا لاختيار صورة الإثبات</strong><small>صورة واضحة · JPG أو PNG أو WEBP · حتى 8MB</small></span>'+
+        '<span class="proof-upload-action">اختيار صورة</span><input id="reservationProofInput" class="proof-file-input" type="file" accept="image/jpeg,image/png,image/webp"></label>'+
+        '<div id="reservationProofPreview" class="reserve-proof-preview hidden"></div><p id="reservationProofError" class="reserve-proof-error" role="alert">⚠️ يجب إرفاق صورة إثبات الحجز قبل إرسال الطلب.</p>'+
+        '<p class="proof-hint">تأكد من أن الصورة واضحة وتُظهر إثبات عملية الحجز.</p></div>'+
+        '<div class="notice purchase-review-note">لن يتم إرسال طلب الحجز إلا بعد إرفاق صورة الإثبات. سيبقى الحساب ظاهراً إلى أن تراجع الإدارة الطلب.</div>'+
         '<div class="purchase-footer"><button class="primary-button purchase-submit" type="submit">تأكيد طلب الحجز ✦</button></div></section></form>'
     );
     const form=$('#accountReservationForm');
@@ -1087,10 +1089,31 @@ function showAccountReservation(a){
         methodStep.classList.remove('hidden');
         $('#reservationHeading').textContent='اختر طريقة الحجز';
     };
+    $('#copyReservationPlayer').onclick=async()=>{
+        const button=$('#copyReservationPlayer');
+        try{
+            if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(playerId);
+            else{
+                const temp=document.createElement('textarea');temp.value=playerId;temp.setAttribute('readonly','');
+                temp.style.position='fixed';temp.style.opacity='0';document.body.appendChild(temp);temp.select();
+                const copied=document.execCommand('copy');temp.remove();if(!copied)throw new Error('Copy failed');
+            }
+            button.innerHTML='<span aria-hidden="true">✓</span> تم النسخ';button.classList.add('copied');toast('تم نسخ معرّف اللاعب بنجاح');
+        }catch(error){toast('تعذر النسخ تلقائياً، يمكنك نسخ المعرّف يدوياً');}
+    };
     $('#reservationProofInput').addEventListener('change',event=>{
         const file=event.currentTarget.files?.[0];
-        $('#reservationProofName').textContent=file?file.name:'أرفق صورة إثبات الحجز';
-        event.currentTarget.closest('.proof-upload-card')?.classList.toggle('has-file',!!file);
+        const name=$('#reservationProofName'),card=event.currentTarget.closest('.proof-upload-card');
+        const error=$('#reservationProofError'),preview=$('#reservationProofPreview');
+        if(name)name.textContent=file?file.name:'اضغط هنا لاختيار صورة الإثبات';
+        if(card)card.classList.toggle('has-file',!!file);
+        error.classList.remove('visible');
+        preview.innerHTML='';
+        preview.classList.add('hidden');
+        if(file&&['image/jpeg','image/png','image/webp'].includes(file.type)&&file.size<=8*1024*1024){
+            const image=document.createElement('img');image.alt='معاينة صورة إثبات الحجز';image.src=URL.createObjectURL(file);
+            preview.appendChild(image);preview.classList.remove('hidden');
+        }
     });
     form.onsubmit=async event=>{
         event.preventDefault();
@@ -1099,7 +1122,13 @@ function showAccountReservation(a){
         const selected=form.querySelector('[name="reservationMethod"]:checked')?.value;
         const file=$('#reservationProofInput').files?.[0];
         if(!selected){toast('اختر طريقة الحجز أولاً');return;}
-        if(!file){toast('أرفق صورة إثبات الحجز أولاً');return;}
+        if(!file){
+            $('#reservationProofError').classList.add('visible');
+            $('#reservationProofInput').closest('.proof-upload-card').classList.add('proof-missing');
+            toast('لم تُرفق صورة الإثبات. أضف الصورة قبل تأكيد الطلب.');
+            $('#reservationProofInput').focus();
+            return;
+        }
         if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>8*1024*1024){
             toast('الصورة يجب أن تكون JPG أو PNG أو WEBP وأقل من 8MB');return;
         }
@@ -1135,7 +1164,6 @@ function showAccountReservation(a){
         }
     };
 }
-
 function rechargeRow(index,network='orange'){
     const amounts=network==='inwi'?[5,10,20,30,50,100]:[5,10,20,50,100];
 
