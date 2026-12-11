@@ -6195,3 +6195,25 @@ body.dark-mode .reserve-proof-field .reserve-proof-error{background:#3c3325;bord
 .reserve-recharge-details input[dir="ltr"]{text-align:left;letter-spacing:1px}
 body.dark-mode .reserve-recharge-details{background:linear-gradient(140deg,#292232,#30263b);border-color:#51415f}
 body.dark-mode .reserve-recharge-details input,body.dark-mode .reserve-recharge-details select{background:#211b2a;color:#f4eafa;border-color:#594968}
+
+
+/* Customer reservations shortcut: prominent and always visible on phones */
+.rima-reservations-top{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:42px;padding:9px 18px;border:1px solid #d9bd78;border-radius:999px;
+    background:linear-gradient(115deg,#fff8e6,#f7e9c5);color:#76551d!important;
+    box-shadow:0 4px 13px rgba(170,126,43,.13);font:800 13px Cairo,sans-serif;
+    white-space:nowrap;transition:transform .2s,box-shadow .2s;
+}
+.rima-reservations-top>span:first-child{font-size:17px;color:#9b742d}
+.rima-reservations-top:hover{transform:translateY(-1px);box-shadow:0 7px 17px rgba(170,126,43,.2)}
+body.dark-mode .rima-reservations-top{background:linear-gradient(115deg,#58451f,#79602a 50%,#9b7935);border-color:#b28d48;color:#fff2ce!important}
+body.dark-mode .rima-reservations-top>span:first-child{color:#ffdf91}
+@media(max-width:600px){
+    .navbar>.container:first-child{width:94%;justify-content:center!important;gap:7px!important;flex-wrap:wrap;padding:9px 0 5px!important}
+    .rima-reservations-top{min-height:44px;padding:9px 15px;font-size:13px;flex:1 1 auto}
+    .navbar>.container:first-child>button{min-height:40px;padding:8px 11px!important;font-size:11px!important}
+}
+@media(max-width:360px){
+    .rima-reservations-top{font-size:12px;padding:8px 10px;gap:6px}
+}
