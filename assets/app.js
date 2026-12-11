@@ -1083,7 +1083,7 @@ function showAccountReservation(a){
     if(!methods.length){toast('لا توجد طريقة حجز مفعّلة لهذا الحساب حالياً');return;}
     openPurchasePage(
         '<div class="purchase-modal-head rima-purchase-heading"><div class="rima-heading-main"><h2 id="reservationHeading">اختر طريقة الحجز</h2></div></div>'+
-        '<form id="accountReservationForm" aria-label="نموذج حجز الحساب">'+
+        '<form id="accountReservationForm" class="rima-reservation-luxury-flow" aria-label="نموذج حجز الحساب">'+
         '<section id="reservationMethodStep" class="purchase-block">'+
         '<div class="reserve-account-summary"><span>الحساب المطلوب</span><strong>'+esc(a.title)+'</strong></div>'+
         '<p class="purchase-mini-hint">اختر طريقة الحجز التي تناسبك. العضويات غير متاحة ضمن الحجز.</p>'+
