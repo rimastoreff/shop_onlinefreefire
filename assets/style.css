@@ -6877,3 +6877,74 @@ body.dark-mode .nav-right-actions>#notificationBtn .rima-lux-bell{
   .nav-center-actions>#reservationTopBtn,
   .nav-center-actions>#reservationTopBtn::after{animation:none!important}
 }
+
+
+/* V21.10 — clean ruby reservation button and clearer reviewed reservation cards */
+.nav-center-actions>#reservationTopBtn{
+  border:1px solid #d94b61!important;
+  background:linear-gradient(115deg,#fff0f1 0%,#ffe0e5 48%,#fff5f4 100%)!important;
+  background-size:220% 100%!important;
+  color:#a91f3b!important;
+  box-shadow:0 4px 14px rgba(190,42,70,.16),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  animation:rimaRedWave 5s ease-in-out infinite!important;
+}
+.nav-center-actions>#reservationTopBtn .reservation-star{color:#d94b61!important}
+@keyframes rimaRedWave{
+  0%,100%{background-position:0% 50%;box-shadow:0 3px 12px rgba(190,42,70,.12)}
+  50%{background-position:100% 50%;box-shadow:0 4px 17px rgba(190,42,70,.23)}
+}
+.nav-center-actions>.rima-kiss-inline-button{
+  width:34px!important;min-width:34px!important;flex-basis:34px!important;
+  height:34px!important;font-size:21px!important;border-radius:10px!important;
+}
+body.dark-mode .nav-center-actions>#reservationTopBtn{
+  background:linear-gradient(115deg,#542432,#713044,#3f2a3a)!important;
+  background-size:220% 100%!important;color:#ffe2e7!important;border-color:#d65a70!important;
+}
+body.dark-mode .nav-center-actions>#reservationTopBtn .reservation-star{color:#ff9baa!important}
+@media(max-width:760px){
+  .nav-center-actions>.rima-kiss-inline-button{
+    width:31px!important;min-width:31px!important;flex-basis:31px!important;
+    height:31px!important;font-size:19px!important;
+  }
+}
+@media(max-width:390px){
+  .nav-center-actions>.rima-kiss-inline-button{
+    width:29px!important;min-width:29px!important;flex-basis:29px!important;
+    height:29px!important;font-size:18px!important;
+  }
+}
+.rima-customer-reservation-card .rima-reservation-status{font-weight:900}
+.rima-customer-reservation-card.is-accepted .rima-reservation-status{
+  background:#e8f7ee!important;color:#237448!important;border:1px solid #bfe5cc!important
+}
+.rima-customer-reservation-card.is-rejected .rima-reservation-status{
+  background:#fff0f1!important;color:#b4233c!important;border:1px solid #f1c3ca!important
+}
+.rima-reservation-account-image{
+  display:block;width:100%;max-height:230px;object-fit:cover;
+  margin:14px 0 10px;border-radius:15px;border:1px solid #eadfea
+}
+.rima-reservation-description{
+  margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.9;white-space:pre-wrap
+}
+.rima-reservation-features{
+  margin:10px 0;padding:11px 13px;border:1px solid #e8dff0;border-radius:13px;
+  background:rgba(248,243,251,.8)
+}
+.rima-reservation-features small{display:block;margin-bottom:5px;color:#8d7b9d;font-size:10px}
+.rima-reservation-features strong{color:#58476b;font-size:12px;line-height:1.8}
+.rima-reservation-owner-message.is-accepted{
+  background:linear-gradient(110deg,#edf8f1,#f5f0fb)!important;color:#34734d!important
+}
+.rima-reservation-owner-message.is-rejected{
+  background:linear-gradient(110deg,#fff0f1,#fff7f4)!important;color:#a92d43!important
+}
+body.dark-mode .rima-customer-reservation-card.is-rejected .rima-reservation-status{
+  background:#492b35!important;color:#ffb8c2!important;border-color:#75404e!important
+}
+body.dark-mode .rima-reservation-features{background:#30283a!important;border-color:#51445d!important}
+body.dark-mode .rima-reservation-features strong{color:#e7d8f3!important}
+@media(prefers-reduced-motion:reduce){
+  .nav-center-actions>#reservationTopBtn{animation:none!important}
+}
