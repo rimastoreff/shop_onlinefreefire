@@ -989,6 +989,7 @@ function showAccountPurchase(a){
         methodStep.classList.add('hidden');detailsStep.classList.remove('hidden');
         const autoScrollNotice=$('#rimaAutoScrollNotice');
         autoScrollNotice.classList.remove('hidden','rima-auto-scroll-active');
+        autoScrollNotice.setAttribute('aria-hidden','false');
         requestAnimationFrame(()=>{
             autoScrollNotice.classList.add('rima-auto-scroll-active');
             setTimeout(()=>{
