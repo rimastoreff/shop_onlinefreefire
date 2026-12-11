@@ -1110,6 +1110,7 @@ function showAccountReservation(a){
         if(!method)return;
         methodStep.classList.add('hidden');
         detailsStep.classList.remove('hidden');
+        setTimeout(()=>detailsStep.scrollIntoView({behavior:'smooth',block:'start'}),120);
         $('#reservationHeading').textContent='تأكيد تفاصيل الحجز';
         $('#reservationSelectedSummary').innerHTML='<span class="rima-summary-label">طريقة الحجز</span><strong>'+method.label+'</strong><div class="rima-summary-meta"><span>'+(method.key==='diamonds'?'قيمة الحجز: <b>'+method.amount.toLocaleString('fr-MA')+' '+method.unit+'</b>':'حدد قيمة التعبئة من الخانة أسفله')+'</span></div>';
         const playerCard=$('#reservationPlayerCard');
@@ -1137,6 +1138,7 @@ function showAccountReservation(a){
     $('#reservationBack').onclick=()=>{
         detailsStep.classList.add('hidden');
         methodStep.classList.remove('hidden');
+        setTimeout(()=>methodStep.scrollIntoView({behavior:'smooth',block:'start'}),80);
         $('#reservationHeading').textContent='اختر طريقة الحجز';
     };
     $('#copyReservationPlayer').onclick=async()=>{
