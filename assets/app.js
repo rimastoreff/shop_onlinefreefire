@@ -666,16 +666,17 @@ async function register(e){
 
 $('#profileBtn').onclick=()=>{
     if(!profile){showRegister();return;}
-    openModal('<h2>حسابي</h2>'+
-        '<div class="notice">اسم المتجر: <b>'+esc(profile.name)+'</b><br>الاختيار: <b>'+(profile.gender==='girl'?'بنت 🎀':'ولد ⚡')+'</b></div>'+
-        '<p class="muted">تفاصيل الحجز تبقى مرتبطة بحساب المتجر، ويُخفى الحساب على نفس المتصفح الذي أرسل منه الطلب.</p>'+
-        '<button id="openMyReservations" class="btn ghost" type="button">✦ حساباتي المحجوزة</button>'+
-        '<button id="logout" class="btn ghost" type="button">تسجيل الخروج من هذا الجهاز</button>');
-    $('#openMyReservations').onclick=()=>{closeModal();location.hash='#reservations';};
+    openModal('<section class="rima-account-panel" dir="rtl">'+
+        '<div class="rima-account-panel-mark">R</div>'+
+        '<span class="rima-account-panel-kicker">RIMA STORE FF</span>'+
+        '<h2>حسابي</h2>'+
+        '<div class="rima-account-panel-info"><small>اسم الحساب</small><strong>'+esc(profile.name)+'</strong><small>القسم</small><strong>'+(profile.gender==='girl'?'حسابات البنات 🎀':'حسابات الشباب ⚡')+'</strong></div>'+
+        '<button id="logout" class="btn ghost rima-device-logout" type="button"><span aria-hidden="true">↪</span> تسجيل الخروج من الجهاز</button>'+
+        '</section>');
     $('#logout').onclick=()=>{
         openModal('<section class="rima-logout-confirm" dir="rtl"><div class="rima-logout-icon">↪</div>'+
             '<h2>هل أنت متأكد من تسجيل الخروج؟</h2>'+
-            '<p>سيتم تسجيل الخروج من حساب المتجر على هذا الجهاز، لكن الحجوزات المقبولة ستبقى محفوظة لهذا الجهاز.</p>'+
+            '<p>سيتم تسجيل الخروج من حساب المتجر على هذا الجهاز.</p>'+
             '<div class="actions"><button id="cancelLogout" class="btn" type="button">إلغاء</button>'+
             '<button id="confirmLogout" class="btn danger" type="button">نعم، تسجيل الخروج</button></div></section>');
         $('#cancelLogout').onclick=closeModal;
@@ -755,7 +756,7 @@ function loadAccountCategories(){
                 <h1>اختَر قسم الحسابات</h1>
                 <p>اختَر القسم المناسب لمشاهدة الحسابات المتوفرة.</p>
             </div>
-            <a class="rima-reservations-entry" href="#reservations"><span>✦</span><strong>حساباتي المحجوزة</strong><small>تابع الحسابات التي تمت الموافقة على حجزها</small><b>عرض الحجوزات ←</b></a>
+            
             <div class="gender-choice-grid">
                 <a class="gender-choice-card girls-choice" href="#girls" data-category-target="girls" aria-label="فتح قسم حسابات البنات">
                     <span class="gender-choice-icon" aria-hidden="true">
