@@ -2297,3 +2297,67 @@ a,button,[role="button"],input[type="submit"]{
  #accountOrder .purchase-choice span b{font-size:13px}
  #accountOrder .purchase-choice:has(input:checked):after{font-size:9px;padding:4px 6px}
 }
+
+
+/* V16.2 — clearer player ID and proof upload */
+#accountOrder .player-id-panel{
+  display:block;margin:15px 0;padding:16px;border:1px solid #d9c9e7;border-radius:20px;
+  background:radial-gradient(circle at 95% 0,rgba(211,185,232,.28),transparent 42%),linear-gradient(135deg,#fbf8ff,#f3effb);
+  color:#46344f;box-shadow:0 8px 22px rgba(85,57,105,.07)
+}
+#accountOrder .player-id-heading{display:flex;align-items:center;gap:11px;margin-bottom:13px}
+#accountOrder .player-id-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:#fff;border:1px solid #e8dcef;font-size:22px;box-shadow:0 4px 12px rgba(77,53,93,.06)}
+#accountOrder .player-id-heading>span:last-child{display:flex;flex-direction:column;gap:3px}
+#accountOrder .player-id-heading b{font-size:15px;font-weight:950;color:#45324f}
+#accountOrder .player-id-heading small{font-size:11px;color:#887891}
+#accountOrder .player-id-panel .player-copy-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;
+  border:1px solid #e4d9ed;border-radius:15px;background:#fff
+}
+#accountOrder .player-copy-row strong{
+  display:block;min-width:0;direction:ltr;text-align:left;unicode-bidi:isolate;
+  font-family:ui-monospace,Consolas,monospace;font-size:clamp(20px,4vw,27px);
+  font-weight:950;letter-spacing:1.5px;color:#34233f;overflow-wrap:anywhere
+}
+#accountOrder #copyPlayer{
+  flex:0 0 auto;min-height:42px;padding:9px 14px;border:0;border-radius:12px;
+  background:linear-gradient(120deg,#9670ad,#7864a9);color:#fff;font-size:12px;font-weight:950;
+  box-shadow:0 6px 14px rgba(117,83,147,.2);cursor:pointer;transition:transform .18s,filter .18s
+}
+#accountOrder #copyPlayer:hover{transform:translateY(-1px);filter:brightness(1.07)}
+#accountOrder #copyPlayer.copied{background:linear-gradient(120deg,#398b68,#287b61)}
+#accountOrder .player-id-panel>p{margin:11px 2px 0;color:#796c83;font-size:12px;line-height:1.8}
+#accountOrder .proof-field{margin:16px 0}
+#accountOrder .proof-field-title{display:block;margin:0 0 9px;color:#4b3a55;font-size:14px;font-weight:950}
+#accountOrder .proof-upload-card{
+  position:relative;display:flex;align-items:center;gap:12px;min-height:82px;padding:13px;
+  border:1.5px dashed #cbb5d8;border-radius:18px;background:linear-gradient(120deg,#fff,#faf6fd);
+  cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s
+}
+#accountOrder .proof-upload-card:hover,#accountOrder .proof-upload-card:focus-within{
+  border-color:#9d78b3;background:#fbf6ff;box-shadow:0 0 0 3px rgba(157,120,179,.1)
+}
+#accountOrder .proof-upload-icon{
+  flex:0 0 45px;width:45px;height:45px;display:grid;place-items:center;border-radius:14px;
+  background:#f1e8f7;color:#815b9a;font-size:26px;font-weight:800
+}
+#accountOrder .proof-upload-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+#accountOrder .proof-upload-copy strong{overflow:hidden;color:#4a3854;font-size:13px;font-weight:900;text-overflow:ellipsis;white-space:nowrap}
+#accountOrder .proof-upload-copy small{color:#93859b;font-size:10px}
+#accountOrder .proof-upload-action{
+  flex:0 0 auto;padding:9px 11px;border-radius:11px;background:#eee5f4;color:#76518d;font-size:11px;font-weight:950
+}
+#accountOrder .proof-upload-card.has-file{border-style:solid;border-color:#91c5a7;background:linear-gradient(120deg,#f5fcf7,#fff)}
+#accountOrder .proof-upload-card.has-file .proof-upload-icon{background:#e3f4e9;color:#38815a}
+#accountOrder .proof-upload-card.has-file .proof-upload-action{background:#e4f4e9;color:#347c54}
+#accountOrder .proof-file-input{position:absolute!important;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#accountOrder .proof-hint{margin:8px 2px 0;color:#8a7d91;font-size:11px;line-height:1.8}
+@media(max-width:560px){
+  #accountOrder .player-id-panel{padding:12px;border-radius:17px}
+  #accountOrder .player-copy-row{gap:7px;padding:8px}
+  #accountOrder #copyPlayer{min-height:40px;padding:8px 10px;font-size:11px}
+  #accountOrder .proof-upload-card{min-height:75px;gap:8px;padding:10px}
+  #accountOrder .proof-upload-icon{flex-basis:39px;width:39px;height:39px}
+  #accountOrder .proof-upload-copy strong{font-size:11px}
+  #accountOrder .proof-upload-action{padding:8px;font-size:10px}
+}
