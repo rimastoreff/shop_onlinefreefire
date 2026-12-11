@@ -1076,13 +1076,15 @@ function showAccountReservation(a){
         methodStep.classList.add('hidden');
         detailsStep.classList.remove('hidden');
         $('#reservationHeading').textContent='تأكيد تفاصيل الحجز';
-        $('#reservationSelectedSummary').innerHTML='<span class="rima-summary-label">طريقة الحجز</span><strong>'+method.label+'</strong><div class="rima-summary-meta"><span>قيمة الحجز: <b>'+method.amount.toLocaleString('fr-MA')+' '+method.unit+'</b></span></div>';
+        $('#reservationSelectedSummary').innerHTML='<span class="rima-summary-label">طريقة الحجز</span><strong>'+method.label+'</strong><div class="rima-summary-meta"><span>'+(method.key==='diamonds'?'قيمة الحجز: <b>'+method.amount.toLocaleString('fr-MA')+' '+method.unit+'</b>':'حدد قيمة التعبئة من الخانة أسفله')+'</span></div>';
         const playerCard=$('#reservationPlayerCard');
         if(playerCard)playerCard.classList.toggle('hidden',method.key!=='diamonds');
         const rechargeDetails=$('#reservationRechargeDetails');
         if(rechargeDetails){
             const needsRecharge=['orange','inwi'].includes(method.key);
             rechargeDetails.classList.toggle('hidden',!needsRecharge);
+            $('#reservationRechargeCode').disabled=!needsRecharge;
+            $('#reservationRechargeAmount').disabled=!needsRecharge;
             if(needsRecharge){
                 const values=method.key==='inwi'?[10,20,30,50,100]:[10,20,50,100];
                 $('#reservationRechargeAmount').innerHTML=values.map(n=>'<option value="'+n+'">'+n+' DH</option>').join('');
