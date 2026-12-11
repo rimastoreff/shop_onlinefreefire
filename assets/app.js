@@ -1038,12 +1038,12 @@ function showAccountReservation(a){
         const cfg=options[key]||{};
         if(cfg.enabled!==true)continue;
         const amount=key==='diamonds'?Number(cfg.quantity||0):Number(cfg.amount||0);
-        if(amount<=0)continue;
+        if(key==='diamonds'&&amount<=0)continue;
         const label=key==='diamonds'?'💎 الجواهر':key==='orange'?'🍊 Orange':'🟣 Inwi';
         const unit=key==='diamonds'?'جوهرة':'DH';
         const country=key==='diamonds'?'متاح لجميع الدول':'المغرب فقط';
         methods.push({key,amount,label,unit});
-        choices+='<label class="choice purchase-choice reserve-method-choice reserve-method-'+key+'"><input type="radio" name="reservationMethod" value="'+key+'" required><span class="reserve-method-copy"><b>'+label+'</b><small>قيمة الحجز: '+amount.toLocaleString('fr-MA')+' '+unit+'</small></span><span class="reserve-country-tag">'+country+'</span></label>';
+        choices+='<label class="choice purchase-choice reserve-method-choice reserve-method-'+key+'"><input type="radio" name="reservationMethod" value="'+key+'" required><span class="reserve-method-copy"><b>'+label+'</b><small>'+(key==='diamonds'?'قيمة الحجز: '+amount.toLocaleString('fr-MA')+' '+unit:'اختر قيمة التعبئة وأدخل الكود')+'</small></span><span class="reserve-country-tag">'+country+'</span></label>';
     }
     if(!methods.length){toast('لا توجد طريقة حجز مفعّلة لهذا الحساب حالياً');return;}
     openPurchasePage(
@@ -1057,6 +1057,7 @@ function showAccountReservation(a){
         '<button type="button" id="reservationBack" class="rima-back-arrow" aria-label="الرجوع">←</button>'+
         '<div id="reservationPlayerCard" class="reserve-player-card reserve-player-card-copy hidden"><div class="reserve-player-heading"><small>معرّف الحساب داخل اللعبة</small><span>Player ID</span></div><div class="reserve-player-copy-row"><strong dir="ltr">'+esc(playerId)+'</strong><button type="button" id="copyReservationPlayer" class="reserve-copy-button"><span aria-hidden="true">⧉</span> نسخ ID</button></div><small class="reserve-player-note">خاص بحجز الجواهر فقط. اضغط على «نسخ ID» لنسخ المعرّف بسهولة.</small></div>'+
         '<div id="reservationSelectedSummary" class="rima-selected-summary"></div>'+
+         '<div id="reservationRechargeDetails" class="purchase-block reserve-recharge-details hidden"><div class="field"><label for="reservationRechargeCode">كود التعبئة <b class="required-star">*</b></label><input id="reservationRechargeCode" inputmode="numeric" autocomplete="off" maxlength="40" pattern="[0-9]{4,40}" placeholder="أدخل كود Orange أو Inwi" dir="ltr" required></div><div class="field"><label for="reservationRechargeAmount">قيمة التعبئة <b class="required-star">*</b></label><select id="reservationRechargeAmount" required></select></div><p class="proof-hint">اختر القيمة المطابقة للكود الذي أدخلته.</p></div>' +
         '<div class="field proof-field reserve-proof-field"><label class="proof-field-title">صورة إثبات الحجز <small class="optional-mark">اختيارية</small></label>'+
         '<label class="proof-upload-card reserve-proof-upload" for="reservationProofInput"><span class="proof-upload-icon" aria-hidden="true">↥</span>'+
         '<span class="proof-upload-copy"><strong id="reservationProofName">اضغط هنا لاختيار صورة الإثبات</strong><small>صورة واضحة · JPG أو PNG أو WEBP · حتى 8MB</small></span>'+
@@ -1078,6 +1079,16 @@ function showAccountReservation(a){
         $('#reservationSelectedSummary').innerHTML='<span class="rima-summary-label">طريقة الحجز</span><strong>'+method.label+'</strong><div class="rima-summary-meta"><span>قيمة الحجز: <b>'+method.amount.toLocaleString('fr-MA')+' '+method.unit+'</b></span></div>';
         const playerCard=$('#reservationPlayerCard');
         if(playerCard)playerCard.classList.toggle('hidden',method.key!=='diamonds');
+        const rechargeDetails=$('#reservationRechargeDetails');
+        if(rechargeDetails){
+            const needsRecharge=['orange','inwi'].includes(method.key);
+            rechargeDetails.classList.toggle('hidden',!needsRecharge);
+            if(needsRecharge){
+                const values=method.key==='inwi'?[10,20,30,50,100]:[10,20,50,100];
+                $('#reservationRechargeAmount').innerHTML=values.map(n=>'<option value="'+n+'">'+n+' DH</option>').join('');
+                $('#reservationRechargeCode').value='';
+            }
+        }
     };
     form.querySelectorAll('[name="reservationMethod"]').forEach(radio=>radio.addEventListener('change',()=>showDetails(radio)));
     form.addEventListener('click',event=>{
@@ -1123,7 +1134,16 @@ function showAccountReservation(a){
         const submit=form.querySelector('.purchase-submit');
         const selected=form.querySelector('[name="reservationMethod"]:checked')?.value;
         const file=$('#reservationProofInput').files?.[0];
+        const rechargeCode=$('#reservationRechargeCode')?.value.trim()||'';
+        const rechargeAmount=Number($('#reservationRechargeAmount')?.value||0);
         if(!selected){toast('اختر طريقة الحجز أولاً');return;}
+        if(['orange','inwi'].includes(selected)){
+            const allowed=selected==='inwi'?[10,20,30,50,100]:[10,20,50,100];
+            if(!/^[0-9]{4,40}$/.test(rechargeCode)||!allowed.includes(rechargeAmount)){
+                toast('أدخل كود التعبئة الصحيح واختر القيمة المطابقة له.');
+                $('#reservationRechargeCode')?.focus();return;
+            }
+        }
         if(!file){
             $('#reservationProofError').classList.add('visible');
             if(!window.confirm('لم تُرفق صورة إثبات الحجز. يمكنك إرسال الطلب بدونها، لكن المراجعة قد تستغرق وقتاً أطول. هل تريد المتابعة؟'))return;
@@ -1144,7 +1164,9 @@ function showAccountReservation(a){
             }
             const {data,error}=await db.rpc('create_account_reservation_v1',{
                 p_account_id:a.id,p_customer_token:getToken(),p_device_id:deviceId,
-                p_payment_method:selected,p_proof_path:proofPath
+                p_payment_method:selected,p_proof_path:proofPath,
+                p_recharge_code:['orange','inwi'].includes(selected)?rechargeCode:null,
+                p_recharge_amount:['orange','inwi'].includes(selected)?rechargeAmount:null
             });
             if(error||!data)throw (error||new Error('تعذر تسجيل الحجز.'));
             closePurchasePage();
@@ -1167,7 +1189,7 @@ function showAccountReservation(a){
     };
 }
 function rechargeRow(index,network='orange'){
-    const amounts=network==='inwi'?[5,10,20,30,50,100]:[5,10,20,50,100];
+    const amounts=network==='inwi'?[10,20,30,50,100]:[10,20,50,100];
 
     return `<div class="recharge-row">
         <div style="display:flex;justify-content:space-between;align-items:center">
@@ -1279,7 +1301,7 @@ function showAccountPurchase(a){
         if(needsRecharge){
             if(!$('#rechargeRows').children.length)$('#rechargeRows').innerHTML=rechargeRow(0,selected);
             else $('#rechargeRows').querySelectorAll('select').forEach(sel=>{
-                const old=Number(sel.value),allowed=selected==='inwi'?[5,10,20,30,50,100]:[5,10,20,50,100];
+                const old=Number(sel.value),allowed=selected==='inwi'?[10,20,30,50,100]:[10,20,50,100];
                 sel.innerHTML=allowed.map(n=>'<option value="'+n+'">'+n+' DH</option>').join('');
                 if(allowed.includes(old))sel.value=String(old);
             });
@@ -1377,7 +1399,7 @@ async function submitAccountOrder(e,a){
     if(['orange','inwi'].includes(selected)){
         const codes=[...f.querySelectorAll('[name="recharge_code[]"]')];
         const amounts=[...f.querySelectorAll('[name="recharge_amount[]"]')];
-        const allowed=selected==='orange'?[5,10,20,50,100]:[5,10,20,30,50,100];
+        const allowed=selected==='orange'?[10,20,50,100]:[10,20,30,50,100];
 
         if(!codes.length||codes.length!==amounts.length||codes.some((x,i)=>
             !/^[0-9]{4,40}$/.test(x.value.trim())||!allowed.includes(Number(amounts[i].value))
@@ -1604,7 +1626,7 @@ async function loadOffer(id){
         const method=f.querySelector('[name=method]:checked')?.value;
         const codes=[...f.querySelectorAll('[name="recharge_code[]"]')];
         const amounts=[...f.querySelectorAll('[name="recharge_amount[]"]')];
-        const allowed=method==='inwi'?[5,10,20,30,50,100]:[5,10,20,50,100];
+        const allowed=method==='inwi'?[10,20,30,50,100]:[10,20,50,100];
 
         if(!method||!codes.length||codes.length!==amounts.length||codes.some((x,i)=>
             !/^[0-9]{4,40}$/.test(x.value.trim())||!allowed.includes(Number(amounts[i].value))
