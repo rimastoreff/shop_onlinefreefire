@@ -5659,3 +5659,94 @@ body.dark-mode .account-purchase-content .rima-auto-scroll-notice .rima-auto-scr
  .rima-detail-auto-scroll-notice b,.account-purchase-content .rima-auto-scroll-notice b{font-size:11px!important}
  .rima-detail-auto-scroll-notice .rima-auto-scroll-arrow,.account-purchase-content .rima-auto-scroll-notice .rima-auto-scroll-arrow{width:25px!important;height:25px!important;font-size:20px!important}
 }
+
+
+/* RIMA unified responsive scroll control — same design on phone, tablet and desktop */
+.rima-detail-auto-scroll-notice,
+.account-purchase-content .rima-auto-scroll-notice{
+ appearance:none!important;-webkit-appearance:none!important;
+ box-sizing:border-box!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ position:relative!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ min-height:46px!important;height:46px!important;
+ margin:12px 0 16px!important;padding:0 14px!important;
+ gap:11px!important;flex:0 0 46px!important;
+ border:1px solid #d9c5e6!important;border-radius:12px!important;
+ background:#f7f2fa!important;
+ color:#513568!important;
+ box-shadow:0 2px 7px rgba(69,42,88,.07)!important;
+ opacity:1!important;transform:none!important;
+ font-family:inherit!important;text-align:center!important;
+ cursor:pointer!important;overflow:hidden!important;
+ transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+.rima-detail-auto-scroll-notice b,
+.account-purchase-content .rima-auto-scroll-notice b{
+ display:block!important;flex:0 1 auto!important;
+ margin:0!important;padding:0!important;
+ color:inherit!important;font-size:13px!important;font-weight:800!important;
+ line-height:1.35!important;white-space:nowrap!important;text-align:center!important;
+}
+.rima-detail-auto-scroll-notice .rima-auto-scroll-arrow,
+.account-purchase-content .rima-auto-scroll-notice .rima-auto-scroll-arrow{
+ display:grid!important;place-items:center!important;
+ width:28px!important;height:28px!important;min-width:28px!important;
+ margin:0!important;padding:0!important;flex:none!important;
+ border:1px solid #e1d2eb!important;border-radius:8px!important;
+ background:#eee5f4!important;color:#62427a!important;
+ font-family:Arial,sans-serif!important;font-size:19px!important;font-weight:900!important;
+ line-height:1!important;animation:none!important;
+}
+.rima-detail-auto-scroll-notice:before,
+.account-purchase-content .rima-auto-scroll-notice:before{
+ content:"";display:block!important;width:4px;height:18px;flex:none;
+ border-radius:5px;background:#a77ac1;
+}
+.rima-detail-auto-scroll-notice:after,
+.account-purchase-content .rima-auto-scroll-notice:after{content:none!important;display:none!important}
+.rima-detail-auto-scroll-notice:hover,
+.account-purchase-content .rima-auto-scroll-notice:hover{
+ background:#f0e8f5!important;border-color:#b99acb!important;
+ box-shadow:0 3px 10px rgba(69,42,88,.11)!important;
+}
+.rima-detail-auto-scroll-notice:active,
+.account-purchase-content .rima-auto-scroll-notice:active{transform:scale(.995)!important}
+.rima-detail-heading-row{display:block!important;margin:8px 0 0!important}
+.account-purchase-content .rima-purchase-heading{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:flex-start!important;gap:10px!important;flex-wrap:nowrap!important;
+ width:100%!important;min-width:0!important;
+}
+.account-purchase-content .rima-heading-main{width:100%!important;min-width:0!important}
+.account-purchase-content .rima-auto-scroll-notice{order:2!important}
+body.dark-mode .rima-detail-auto-scroll-notice,
+body.dark-mode .account-purchase-content .rima-auto-scroll-notice{
+ background:#302638!important;border-color:#665271!important;color:#f3eaf8!important;
+ box-shadow:0 2px 8px rgba(0,0,0,.18)!important;
+}
+body.dark-mode .rima-detail-auto-scroll-notice .rima-auto-scroll-arrow,
+body.dark-mode .account-purchase-content .rima-auto-scroll-notice .rima-auto-scroll-arrow{
+ background:#493953!important;border-color:#725c80!important;color:#f5eafa!important;
+}
+body.dark-mode .rima-detail-auto-scroll-notice:before,
+body.dark-mode .account-purchase-content .rima-auto-scroll-notice:before{background:#c49bd8}
+body.dark-mode .rima-detail-auto-scroll-notice:hover,
+body.dark-mode .account-purchase-content .rima-auto-scroll-notice:hover{background:#3a2e43!important}
+@media(max-width:480px){
+ .rima-detail-auto-scroll-notice,
+ .account-purchase-content .rima-auto-scroll-notice{
+  min-height:44px!important;height:44px!important;flex-basis:44px!important;
+  margin:10px 0 13px!important;padding:0 11px!important;gap:9px!important;
+  border-radius:11px!important;
+ }
+ .rima-detail-auto-scroll-notice b,
+ .account-purchase-content .rima-auto-scroll-notice b{font-size:12px!important}
+ .rima-detail-auto-scroll-notice .rima-auto-scroll-arrow,
+ .account-purchase-content .rima-auto-scroll-notice .rima-auto-scroll-arrow{
+  width:26px!important;height:26px!important;min-width:26px!important;font-size:18px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .rima-detail-auto-scroll-notice,.account-purchase-content .rima-auto-scroll-notice{transition:none!important}
+}
