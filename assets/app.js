@@ -549,15 +549,24 @@ function accountCard(a){
 
 function offerCard(o){
     const icon=o.offer_type==='diamonds'?'💎':o.offer_type==='membership'?'👑':'🎁';
+    const price=[o.price,o.currency].filter(Boolean).join(' ');
+    const details=[
+        o.quantity?(`الكمية: ${esc(o.quantity)}`):'',
+        o.period?(`المدة: ${o.period==='weekly'?'أسبوعية':'شهرية'}`):''
+    ].filter(Boolean);
 
-    return `<article class="dynamic-card">
-        ${o.image_url?`<img src="${esc(o.image_url)}">`:`<div class="cover" style="display:grid;place-items:center;font-size:55px">${icon}</div>`}
-        <span class="tag ${o.recommended?'recommended':''}">
-            ${o.recommended?'⭐ موصى بها':o.offer_type==='diamonds'?'جواهر':o.offer_type==='membership'?'عضويات':'خدمات'}
-        </span>
-        <h3>${esc(o.title)}</h3>
-        <p>${esc(o.description||'')}</p>
-        <button class="btn" data-offer="${esc(o.id)}">اختيار العرض</button>
+    return `<article class="dynamic-card offer-card">
+        ${o.image_url?`<img src="${esc(o.image_url)}" alt="${esc(o.title)}">`:`<div class="cover" style="display:grid;place-items:center;font-size:42px">${icon}</div>`}
+        <div class="offer-card-content">
+            <span class="tag ${o.recommended?'recommended':''}">
+                ${o.recommended?'⭐ موصى بها':o.offer_type==='diamonds'?'جواهر':o.offer_type==='membership'?'عضويات':'خدمات'}
+            </span>
+            <h3>${esc(o.title)}</h3>
+            <p class="offer-description">${esc(o.description||'')}</p>
+            ${details.length?`<div class="offer-details">${details.map(x=>`<span>${x}</span>`).join('')}</div>`:''}
+            <div class="offer-price"><small>السعر</small><strong>${esc(price||'يحدد لاحقاً')}</strong></div>
+            <button class="btn" data-offer="${esc(o.id)}">اختيار العرض</button>
+        </div>
     </article>`;
 }
 
