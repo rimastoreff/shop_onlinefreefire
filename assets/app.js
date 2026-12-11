@@ -973,24 +973,27 @@ function showAccountPurchase(a){
         input.pattern=ig?'@?[A-Za-z0-9._]{2,30}':'[+0-9 ()-]{8,20}';
     };
     const smoothScrollPurchaseDetails=()=>{
-        // The actual scroll container is the full-screen purchase page.
-        const scroller=$('.account-purchase-page');
-        if(!scroller)return;
+        const page=$('#accountPurchasePage');
+        if(!page)return;
         const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const start=scroller.scrollTop;
-        const end=Math.max(0,scroller.scrollHeight-scroller.clientHeight);
-        const distance=end-start;
-        if(reduceMotion||Math.abs(distance)<3){scroller.scrollTop=end;return;}
-        const duration=Math.min(1550,Math.max(950,Math.abs(distance)*0.9));
-        const started=performance.now();
-        const animate=(now)=>{
-            const progress=Math.min(1,(now-started)/duration);
-            const eased=progress<.5?4*progress*progress*progress:1-Math.pow(-2*progress+2,3)/2;
-            scroller.scrollTop=start+distance*eased;
-            if(progress<1)requestAnimationFrame(animate);
-            else scroller.scrollTop=Math.max(0,scroller.scrollHeight-scroller.clientHeight);
+        const scrollToBottom=()=>{
+            const end=Math.max(0,page.scrollHeight-page.clientHeight);
+            if(reduceMotion){page.scrollTop=end;return;}
+            const start=page.scrollTop,distance=end-start;
+            if(Math.abs(distance)<3)return;
+            const duration=Math.min(1800,Math.max(1000,Math.abs(distance)*1.05));
+            const started=performance.now();
+            const animate=(now)=>{
+                const progress=Math.min(1,(now-started)/duration);
+                const eased=progress<.5?4*progress*progress*progress:1-Math.pow(-2*progress+2,3)/2;
+                page.scrollTop=start+distance*eased;
+                if(progress<1)requestAnimationFrame(animate);
+                else page.scrollTop=Math.max(0,page.scrollHeight-page.clientHeight);
+            };
+            requestAnimationFrame(animate);
         };
-        requestAnimationFrame(animate);
+        // Wait for the selected-method details and conditional fields to finish layout.
+        requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(scrollToBottom,180)));
     };
     const updateSelectedMethod=()=>{
         const selected=form.querySelector('[name=option]:checked')?.value||'';
@@ -1029,6 +1032,19 @@ function showAccountPurchase(a){
         }
     };
     form.querySelectorAll('[name=option]').forEach(r=>r.addEventListener('change',updateSelectedMethod));
+    // Make the whole payment option card reliably select its radio and run the same flow.
+    form.addEventListener('click',event=>{
+        const choice=event.target.closest('.purchase-choice');
+        if(!choice||!form.contains(choice))return;
+        const radio=choice.querySelector('[name=option]');
+        if(!radio||radio.disabled)return;
+        if(!radio.checked){
+            radio.checked=true;
+            radio.dispatchEvent(new Event('change',{bubbles:true}));
+        }else if(!detailsStep.classList.contains('hidden')){
+            smoothScrollPurchaseDetails();
+        }
+    });
     if(pendingPaymentMethod)updateSelectedMethod();
     $('#changePurchaseMethod').onclick=()=>{
         detailsStep.classList.add('hidden');methodStep.classList.remove('hidden');
