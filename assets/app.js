@@ -1094,29 +1094,6 @@ function showAccountPurchase(a){
         if(finalStep)finalStep.after(purchaseFooter);
         else form.appendChild(purchaseFooter);
 
-        // A fixed side arrow guides the visitor until the next section enters view.
-        let scrollCue=$('#rimaPurchaseScrollCue');
-        if(!scrollCue){
-            scrollCue=document.createElement('span');
-            scrollCue.id='rimaPurchaseScrollCue';
-            scrollCue.className='rima-purchase-scroll-cue';
-            scrollCue.textContent='↓';
-            scrollCue.setAttribute('aria-hidden','true');
-            document.body.appendChild(scrollCue);
-        }
-        scrollCue.classList.toggle('is-visible',!!selectedChoice);
-        if(window.rimaPurchaseCueObserver)window.rimaPurchaseCueObserver.disconnect();
-        const cueTarget=needsPlayerId?playerArea:needsRecharge?rechargeArea:null;
-        if(cueTarget&&'IntersectionObserver' in window){
-            window.rimaPurchaseCueObserver=new IntersectionObserver(entries=>{
-                const reached=entries.some(entry=>entry.isIntersecting&&entry.intersectionRatio>=0.2);
-                scrollCue.classList.toggle('is-visible',!reached);
-            },{threshold:[0,0.2,0.5]});
-            window.rimaPurchaseCueObserver.observe(cueTarget);
-        }else if(!cueTarget){
-            scrollCue.classList.remove('is-visible');
-        }
-
         if(needsRecharge&&!$('#rechargeRows').children.length){
             $('#rechargeRows').innerHTML=rechargeRow(0,v);
         }else if(needsRecharge){
@@ -1126,15 +1103,8 @@ function showAccountPurchase(a){
             });
         }
     };
-    form.querySelectorAll('[name=option]').forEach(r=>r.onchange=()=>{
-        sync();
-        const selected=form.querySelector('[name=option]:checked')?.value||'';
-        const nextStep=['diamonds','membership'].includes(selected)?$('#playerArea')
-            :['orange','inwi'].includes(selected)?$('#rechargeArea'):null;
-        if(nextStep&&!nextStep.classList.contains('hidden')){
-            window.setTimeout(()=>nextStep.scrollIntoView({behavior:'smooth',block:'nearest'}),90);
-        }
-    });
+    // Update the selected method in place without moving the visitor's scroll position.
+    form.querySelectorAll('[name=option]').forEach(r=>r.onchange=sync);
     sync();
 
     $('#addRecharge').onclick=()=>{
