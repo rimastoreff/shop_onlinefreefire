@@ -5409,3 +5409,38 @@ body.dark-mode .rima-back-arrow{background:#30243a;color:#f0e3f5;border-color:#6
  .rima-details-top{gap:9px}
  .rima-back-arrow{width:40px;height:40px}
 }
+
+
+/* V15.11 — compact purchase screens and clearer guidance */
+.account-purchase-content{padding-top:12px!important;padding-bottom:12px!important}
+.account-purchase-content .purchase-modal-head.rima-purchase-heading{
+ margin:0 0 9px!important;padding:11px 14px!important;border-radius:15px!important;
+}
+.account-purchase-content .purchase-modal-head.rima-purchase-heading:after{top:7px!important;left:12px!important;font-size:18px!important}
+.account-purchase-content .rima-purchase-heading h2{font-size:clamp(17px,3.5vw,22px)!important;line-height:1.45!important}
+.account-purchase-content .rima-purchase-heading p{
+ margin:3px 0 0!important;color:#806b87!important;font-size:11px!important;line-height:1.5!important;font-weight:700!important
+}
+.account-purchase-content #accountOrder .rima-method-step{padding:13px!important}
+.account-purchase-content #accountOrder .rima-method-grid{gap:9px!important;margin-top:9px!important}
+.account-purchase-content #accountOrder .rima-method-grid .purchase-choice{min-height:62px!important;padding:10px 12px!important}
+.account-purchase-content #accountOrder .rima-purchase-details-step{gap:9px!important}
+.account-purchase-content #accountOrder .rima-details-top{gap:7px!important}
+.account-purchase-content #accountOrder .rima-details-top .purchase-contact-block{padding:12px!important}
+.account-purchase-content #accountOrder .rima-details-top .purchase-section-title{margin-bottom:8px!important}
+.account-purchase-content #accountOrder .rima-selected-summary{padding:11px 13px!important}
+.account-purchase-content #accountOrder .rima-summary-meta{margin-top:6px!important;gap:5px 12px!important}
+.account-purchase-content #accountOrder .rima-player-card{padding:12px!important}
+.account-purchase-content #accountOrder .rima-player-card .player-copy-row{margin-top:8px!important;padding:9px!important}
+.account-purchase-content #accountOrder .purchase-block{margin-top:0!important}
+@media(max-width:600px){
+ .account-purchase-topbar{padding:8px 11px!important;gap:7px!important}
+ .account-purchase-content{width:calc(100% - 22px)!important;padding-top:8px!important;padding-bottom:8px!important}
+ .account-purchase-content .purchase-modal-head.rima-purchase-heading{padding:9px 11px!important;margin-bottom:7px!important}
+ .account-purchase-content #accountOrder .rima-purchase-details-step{gap:7px!important}
+ .account-purchase-content #accountOrder .rima-details-top{gap:6px!important}
+ .account-purchase-content #accountOrder .rima-back-arrow{width:34px!important;height:34px!important;font-size:21px!important}
+ .account-purchase-content #accountOrder .rima-details-top .purchase-contact-block{padding:10px!important}
+ .account-purchase-content #accountOrder .rima-selected-summary{padding:9px 11px!important}
+}
+body.dark-mode .account-purchase-content .rima-purchase-heading p{color:#c9b5d1!important}
