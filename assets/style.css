@@ -5583,3 +5583,31 @@ body.dark-mode .rima-detail-auto-scroll-notice{background:linear-gradient(115deg
 @media(max-width:600px){.rima-detail-heading-row{gap:8px}.rima-detail-heading-row h1{font-size:21px}.rima-detail-auto-scroll-notice{padding:8px 11px;gap:7px}.rima-detail-auto-scroll-notice b{font-size:11px}.rima-detail-auto-scroll-notice .rima-auto-scroll-arrow{width:24px;height:24px;font-size:17px}}
 
 .account-purchase-content .rima-auto-scroll-notice{cursor:pointer}
+
+
+/* RIMA compact full-width manual scroll guide */
+.rima-detail-auto-scroll-notice{
+ display:flex!important;align-items:center;justify-content:center;gap:9px;
+ width:100%;min-height:39px;box-sizing:border-box;margin:12px 0 16px;
+ padding:6px 12px;border:1px solid #d8b6e9;border-radius:11px;
+ background:linear-gradient(90deg,#f8effc,#eee1f7 50%,#f8effc);
+ color:#694582;box-shadow:0 2px 8px rgba(110,65,140,.08);
+ cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.rima-detail-auto-scroll-notice b{font-size:12px;font-weight:800;letter-spacing:.1px}
+.rima-detail-auto-scroll-notice .rima-auto-scroll-arrow{
+ display:grid;place-items:center;width:23px;height:23px;flex:none;
+ border-radius:7px;background:#e5d0f0;color:#70498a;font-size:16px;font-weight:900;
+}
+.rima-detail-auto-scroll-notice:active{transform:scale(.99)}
+.rima-detail-heading-row{display:block!important}
+.rima-auto-scroll-notice{min-height:38px!important;padding:6px 12px!important;border-radius:11px!important;background:linear-gradient(90deg,#f8effc,#eee1f7 50%,#f8effc)!important;border:1px solid #d8b6e9!important;color:#694582!important;box-shadow:0 2px 8px rgba(110,65,140,.08)!important}
+.rima-auto-scroll-notice b{font-size:12px!important;font-weight:800!important}
+.rima-auto-scroll-notice .rima-auto-scroll-arrow{width:23px!important;height:23px!important;border-radius:7px!important;background:#e5d0f0!important;color:#70498a!important;font-size:16px!important;animation:none!important}
+body.dark-mode .rima-detail-auto-scroll-notice,body.dark-mode .rima-auto-scroll-notice{background:linear-gradient(90deg,#30233b,#3b2a49 50%,#30233b)!important;border-color:#73558a!important;color:#f1e6f7!important}
+body.dark-mode .rima-detail-auto-scroll-notice .rima-auto-scroll-arrow,body.dark-mode .rima-auto-scroll-notice .rima-auto-scroll-arrow{background:#59416b!important;color:#fff!important}
+@media(max-width:600px){
+ .rima-detail-auto-scroll-notice{min-height:36px;padding:5px 9px;margin:9px 0 13px}
+ .rima-detail-auto-scroll-notice b{font-size:11px}
+ .rima-auto-scroll-notice{min-height:36px!important}
+}
