@@ -7490,3 +7490,54 @@ body.dark-mode #accountReservationForm .rima-selected-summary .rima-summary-meta
  #accountReservationForm .rima-detail-confirm-title,
  #accountReservationForm .rima-detail-confirm-title i{animation:none!important}
 }
+
+
+/* V21.18 — Inwi centered full-width portrait-style card */
+#accountReservationForm .rima-method-grid .reserve-method-inwi{
+ grid-area:inwi!important;
+ grid-column:1 / -1!important;
+ justify-self:center!important;
+ width:100%!important;
+ max-width:360px!important;
+ min-height:158px!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ text-align:center!important;
+ padding:18px 20px!important;
+ gap:11px!important;
+ border-radius:20px!important;
+ box-sizing:border-box!important;
+}
+#accountReservationForm .rima-method-grid .reserve-method-inwi .reserve-method-copy{
+ padding:0!important;
+ width:100%!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:8px!important;
+ text-align:center!important;
+}
+#accountReservationForm .rima-method-grid .reserve-method-inwi .reserve-method-copy b{
+ font-size:19px!important;line-height:1.5!important
+}
+#accountReservationForm .rima-method-grid .reserve-method-inwi .reserve-method-copy small{
+ font-size:12px!important;line-height:1.8!important
+}
+#accountReservationForm .rima-method-grid .reserve-method-inwi .reserve-country-tag{
+ position:static!important;
+ margin:0 auto!important;
+ min-height:30px!important;
+ font-size:11px!important;
+ padding:5px 13px!important;
+}
+@media(max-width:480px){
+ #accountReservationForm .rima-method-grid .reserve-method-inwi{
+  width:100%!important;max-width:340px!important;min-height:150px!important;
+  padding:16px 14px!important;border-radius:18px!important
+ }
+ #accountReservationForm .rima-method-grid .reserve-method-inwi .reserve-method-copy b{font-size:17px!important}
+ #accountReservationForm .rima-method-grid .reserve-method-inwi .reserve-method-copy small{font-size:11px!important}
+}
