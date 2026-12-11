@@ -671,23 +671,8 @@ $('#profileBtn').onclick=()=>{
         '<span class="rima-account-panel-kicker">RIMA STORE FF</span>'+
         '<h2>حسابي</h2>'+
         '<div class="rima-account-panel-info"><small>اسم الحساب</small><strong>'+esc(profile.name)+'</strong><small>القسم</small><strong>'+(profile.gender==='girl'?'حسابات البنات 🎀':'حسابات الشباب ⚡')+'</strong></div>'+
-        '<button id="logout" class="btn ghost rima-device-logout" type="button"><span aria-hidden="true">↪</span> تسجيل الخروج من الجهاز</button>'+
+        '<p class="rima-account-locked-note">تم حفظ حسابك على هذا الجهاز. لا يمكن تسجيل الخروج أو تغيير الاسم من داخل المتجر.</p>'+
         '</section>');
-    $('#logout').onclick=()=>{
-        openModal('<section class="rima-logout-confirm" dir="rtl"><div class="rima-logout-icon">↪</div>'+
-            '<h2>هل أنت متأكد من تسجيل الخروج؟</h2>'+
-            '<p>سيتم تسجيل الخروج من حساب المتجر على هذا الجهاز.</p>'+
-            '<div class="actions"><button id="cancelLogout" class="btn" type="button">إلغاء</button>'+
-            '<button id="confirmLogout" class="btn danger" type="button">نعم، تسجيل الخروج</button></div></section>');
-        $('#cancelLogout').onclick=closeModal;
-        $('#confirmLogout').onclick=()=>{
-            safeStorage.removeItem(profileKey);
-            profile=null;
-            closeModal();
-            location.hash='#home';
-            toast('تم تسجيل الخروج من حساب المتجر');
-        };
-    };
 };
 function accountCard(a){
     const img=a.cover_image_url||'';
