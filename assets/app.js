@@ -1029,7 +1029,7 @@ function showAccountPurchase(a){
     }
     const playerId=String(a.player_id||a.target_player_id||'1455230212');
     openPurchasePage(
-        '<div class="purchase-modal-head rima-purchase-heading"><div class="rima-heading-main"><h2 id="rimaPurchaseHeading">اختر طريقة الشراء</h2></div><div id="rimaAutoScrollNotice" class="rima-auto-scroll-notice hidden" role="status" aria-live="polite" aria-hidden="true"><span class="rima-auto-scroll-arrow">↓</span><b>تمرير تلقائي</b></div></div>'
+        '<div class="purchase-modal-head rima-purchase-heading"><div class="rima-heading-main"><h2 id="rimaPurchaseHeading">اختر طريقة الشراء</h2></div><div id="rimaAutoScrollNotice" class="rima-auto-scroll-notice hidden" role="button" tabindex="0" aria-label="اضغط هنا للتمرير" aria-hidden="true"><span class="rima-auto-scroll-arrow">↓</span><b>اضغط هنا للتمرير</b></div></div>'
         +'<form id="accountOrder" aria-label="نموذج شراء الحساب" data-player-id="'+esc(playerId)+'">'
         +'<section id="purchaseMethodStep" class="purchase-block rima-method-step"><p class="purchase-mini-hint">اختَر الطريقة المناسبة للمتابعة.</p><div class="purchase-choice-grid rima-method-grid">'+(choices||'<p class="muted">لا توجد طرق شراء مفعّلة لهذا الحساب حالياً.</p>')+'</div>'
         +(!choices?'<div class="notice">يمكنك الرجوع واختيار حساب آخر.</div>':'')+'</section>'
@@ -1057,7 +1057,6 @@ function showAccountPurchase(a){
         if(!scroller)return;
         const notice=$('#rimaAutoScrollNotice');
         const arrow=notice?.querySelector('.rima-auto-scroll-arrow');
-        const label=notice?.querySelector('b');
         if(!notice||!arrow)return;
         const goingUp=arrow.textContent==='↑';
         const target=goingUp?0:Math.max(0,scroller.scrollHeight-scroller.clientHeight);
@@ -1069,10 +1068,8 @@ function showAccountPurchase(a){
         const notice=$('#rimaAutoScrollNotice');
         if(!notice||notice.classList.contains('hidden'))return;
         const arrow=notice.querySelector('.rima-auto-scroll-arrow');
-        const label=notice.querySelector('b');
         const atBottom=purchaseScroller.scrollTop>=purchaseScroller.scrollHeight-purchaseScroller.clientHeight-50;
         arrow.textContent=atBottom?'⌃':'⌄';
-        label.textContent=atBottom?'ارجع إلى أعلى الصفحة':'شاهد باقي تفاصيل الطلب';
     },{passive:true});
     const updateSelectedMethod=()=>{
         const selected=form.querySelector('[name=option]:checked')?.value||'';
@@ -1156,12 +1153,26 @@ function showAccountPurchase(a){
         if(name)name.textContent=file?file.name:'أرفق صورة إثبات الشحن';
         if(card)card.classList.toggle('has-file',!!file);
     });
-    form.onsubmit=e=>submitAccountOrder(e,a).catch(error=>{
-        console.error('Purchase request failed:',error);
-        const button=form.querySelector('.purchase-submit');
-        if(button){button.disabled=false;button.textContent='تأكيد وإرسال الطلب ✦';}
-        toast('وقع مشكل مؤقت أثناء إرسال الطلب. حاول مرة أخرى.');
-    });
+    form.onsubmit=async e=>{
+        if(form.dataset.submitting==='true'){
+            e.preventDefault();
+            return;
+        }
+        form.dataset.submitting='true';
+        try{
+            await submitAccountOrder(e,a);
+        }catch(error){
+            console.error('Purchase request failed:',error);
+            const button=form.querySelector('.purchase-submit');
+            if(button){
+                button.disabled=false;
+                button.textContent='تأكيد وإرسال الطلب ✦';
+            }
+            toast('وقع مشكل مؤقت أثناء إرسال الطلب. حاول مرة أخرى.');
+        }finally{
+            form.dataset.submitting='false';
+        }
+    };
 }
 
 async function submitAccountOrder(e,a){
@@ -1176,8 +1187,8 @@ async function submitAccountOrder(e,a){
     const contact=`${contactType==='instagram'?'Instagram':'WhatsApp'}: ${rawContact}`;
 
     const submitButton=f.querySelector('.purchase-submit');
-    const restoreSubmitButton=()=>{if(submitButton){submitButton.disabled=false;submitButton.textContent='تأكيد وشراء ✦';}};
-    if(!selected||!contact){toast('أكمل معلومات التواصل واختر طريقة الدفع أولاً');return;}
+    const restoreSubmitButton=()=>{if(submitButton){submitButton.disabled=false;submitButton.textContent='تأكيد وإرسال الطلب ✦';}};
+    if(!selected||!rawContact){toast('أكمل معلومات التواصل واختر طريقة الدفع أولاً');contactInput?.focus();return;}
 
     let recharges=[];
 
