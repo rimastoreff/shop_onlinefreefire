@@ -1212,15 +1212,18 @@ function showAccountReservation(a){
         }catch(error){toast('تعذر النسخ تلقائياً، يمكنك نسخ المعرّف يدوياً');}
     };
     const reservationProofInput=$('#reservationProofInput');
+    let reservationProofSelection=[];
     $('#reservationProofAddMore').onclick=()=>reservationProofInput.click();
     reservationProofInput.addEventListener('change',event=>{
-        const files=[...event.currentTarget.files],name=$('#reservationProofName'),card=event.currentTarget.closest('.proof-upload-card'),error=$('#reservationProofError'),preview=$('#reservationProofPreview');
-        if(files.length>8||files.some(f=>!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>8*1024*1024)){event.currentTarget.value='';toast('اختر حتى 8 صور JPG أو PNG أو WEBP، وكل صورة أقل من 8MB');return;}
-        if(name)name.textContent=files.length?'تم اختيار '+files.length+' صور':'اضغط هنا لاختيار صور التعبئة';
-        if(card)card.classList.toggle('has-file',!!files.length);
+        const incoming=[...event.currentTarget.files],name=$('#reservationProofName'),card=event.currentTarget.closest('.proof-upload-card'),error=$('#reservationProofError'),preview=$('#reservationProofPreview');
+        if(reservationProofSelection.length+incoming.length>8||incoming.some(f=>!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>8*1024*1024)){event.currentTarget.value='';toast('الحد الأقصى 8 صور، بصيغة JPG أو PNG أو WEBP وأقل من 8MB للصورة');return;}
+        incoming.forEach(f=>{if(!reservationProofSelection.some(old=>old.name===f.name&&old.size===f.size&&old.lastModified===f.lastModified))reservationProofSelection.push(f)});
+        const transfer=new DataTransfer();reservationProofSelection.forEach(f=>transfer.items.add(f));event.currentTarget.files=transfer.files;
+        if(name)name.textContent=reservationProofSelection.length?'تم اختيار '+reservationProofSelection.length+' صور':'اضغط هنا لاختيار صور التعبئة';
+        if(card)card.classList.toggle('has-file',!!reservationProofSelection.length);
         error.classList.remove('visible');preview.innerHTML='';preview.classList.add('hidden');
-        $('#reservationProofFiles').innerHTML=files.map(f=>'<span class="proof-file-chip">📷 '+esc(f.name)+'</span>').join('');
-        if(files.length){const img=document.createElement('img');img.alt='معاينة صور إثبات التعبئة';img.src=URL.createObjectURL(files[0]);preview.appendChild(img);preview.classList.remove('hidden');}
+        $('#reservationProofFiles').innerHTML=reservationProofSelection.map(f=>'<span class="proof-file-chip">📷 '+esc(f.name)+'</span>').join('');
+        if(reservationProofSelection.length){const img=document.createElement('img');img.alt='معاينة صور إثبات التعبئة';img.src=URL.createObjectURL(reservationProofSelection[0]);preview.appendChild(img);preview.classList.remove('hidden');}
     });
     form.onsubmit=async event=>{
         event.preventDefault();
@@ -1448,13 +1451,16 @@ function showAccountPurchase(a){
         }catch(error){toast('تعذر النسخ تلقائياً، يمكنك نسخ المعرّف يدوياً');}
     };
     const accountProofInput=$('#accountProofInput');
+    let accountProofSelection=[];
     $('#accountProofAddMore').onclick=()=>accountProofInput.click();
     accountProofInput.addEventListener('change',event=>{
-        const files=[...event.currentTarget.files],name=$('#proofFileName'),card=event.currentTarget.closest('.proof-upload-card');
-        if(files.length>8||files.some(f=>!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>8*1024*1024)){event.currentTarget.value='';toast('اختر حتى 8 صور JPG أو PNG أو WEBP، وكل صورة أقل من 8MB');return;}
-        if(name)name.textContent=files.length?'تم اختيار '+files.length+' صور':'أرفق صور إثبات الشحن';
-        if(card)card.classList.toggle('has-file',!!files.length);
-        $('#accountProofFiles').innerHTML=files.map(f=>'<span class="proof-file-chip">📷 '+esc(f.name)+'</span>').join('');
+        const incoming=[...event.currentTarget.files],name=$('#proofFileName'),card=event.currentTarget.closest('.proof-upload-card');
+        if(accountProofSelection.length+incoming.length>8||incoming.some(f=>!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>8*1024*1024)){event.currentTarget.value='';toast('الحد الأقصى 8 صور، بصيغة JPG أو PNG أو WEBP وأقل من 8MB للصورة');return;}
+        incoming.forEach(f=>{if(!accountProofSelection.some(old=>old.name===f.name&&old.size===f.size&&old.lastModified===f.lastModified))accountProofSelection.push(f)});
+        const transfer=new DataTransfer();accountProofSelection.forEach(f=>transfer.items.add(f));event.currentTarget.files=transfer.files;
+        if(name)name.textContent=accountProofSelection.length?'تم اختيار '+accountProofSelection.length+' صور':'أرفق صور إثبات الشحن';
+        if(card)card.classList.toggle('has-file',!!accountProofSelection.length);
+        $('#accountProofFiles').innerHTML=accountProofSelection.map(f=>'<span class="proof-file-chip">📷 '+esc(f.name)+'</span>').join('');
     });
     form.onsubmit=async e=>{
         if(form.dataset.submitting==='true'){
