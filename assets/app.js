@@ -1598,6 +1598,11 @@ document.addEventListener('click',e=>{
     if(!link)return;
 
     const href=link.getAttribute('href');
+    if(href==='#payment'&&profile){
+        e.preventDefault();
+        document.querySelector('#payment')?.scrollIntoView({behavior:'smooth',block:'start'});
+        return;
+    }
     const gated=['#accounts','#girls','#boys','#payment','#services','#services/diamonds','#services/membership'];
 
     if(gated.includes(href)&&!profile){
