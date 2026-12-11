@@ -65,6 +65,12 @@ function markAnnouncementSeen(id){const seen=getSeenAnnouncements();seen.add(Str
 function markCustomerNotificationSeen(id){const seen=getSeenCustomerNotifications();seen.add(String(id));saveSeenCustomerNotifications(seen)}
 async function fetchStoreAnnouncements(){try{const {data,error}=await db.from('store_announcements').select('id,account_id,account_title,category,title,message,category_label,created_at').order('created_at',{ascending:false}).limit(100);if(error)throw error;return data||[]}catch(e){console.warn('Store announcements unavailable',e);return []}}
 
+async function combineProofImages(files){
+ const list=[...files];if(!list.length)return null;if(list.length>8)throw new Error('يمكنك اختيار 8 صور كحد أقصى.');
+ for(const f of list)if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>8*1024*1024)throw new Error('كل صورة يجب أن تكون JPG أو PNG أو WEBP وأقل من 8MB.');
+ const bitmaps=[];try{for(const f of list)bitmaps.push(await createImageBitmap(f));const w=900,h=760,g=24,p=28,rows=Math.ceil(bitmaps.length/2),c=document.createElement('canvas');c.width=p*2+2*w+g;c.height=p*2+rows*h+(rows-1)*g;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);bitmaps.forEach((b,n)=>{const col=n%2,row=Math.floor(n/2),xx=p+col*(w+g),yy=p+row*(h+g),z=Math.min(w/b.width,h/b.height),dw=b.width*z,dh=b.height*z;x.fillStyle='#f5f0f8';x.fillRect(xx,yy,w,h);x.drawImage(b,xx+(w-dw)/2,yy+(h-dh)/2,dw,dh);x.strokeStyle='#d7c89b';x.lineWidth=5;x.strokeRect(xx,yy,w,h)});const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));if(!blob||blob.size>8*1024*1024)throw new Error('حجم الصور المجمعة كبير، اختر صوراً أقل.');return new File([blob],'proof-images.jpg',{type:'image/jpeg'});}finally{bitmaps.forEach(b=>b.close?.())}
+}
+
 function toast(msg){
     const t=$('#toast');
     if(!t){console.warn('Toast element is missing:',msg);return}
@@ -1139,8 +1145,9 @@ function showAccountReservation(a){
          '<div id="reservationRechargeDetails" class="purchase-block reserve-recharge-details hidden"><div class="field"><label id="reservationRechargeCodeLabel" for="reservationRechargeCode">كود التعبئة <b class="required-star">*</b></label><input id="reservationRechargeCode" inputmode="numeric" autocomplete="off" maxlength="40" pattern="[0-9]{4,40}" placeholder="أدخل كود التعبئة" dir="ltr" required></div><div class="field"><label for="reservationRechargeAmount">قيمة التعبئة <b class="required-star">*</b></label><select id="reservationRechargeAmount" required></select></div><p class="proof-hint">اختر القيمة المطابقة للكود الذي أدخلته.</p></div>' +
         '<div class="field proof-field reserve-proof-field"><label class="proof-field-title">صورة إثبات تعبئة <small class="optional-mark">اختيارية</small></label>'+
         '<label class="proof-upload-card reserve-proof-upload" for="reservationProofInput"><span class="proof-upload-icon" aria-hidden="true">↥</span>'+
-        '<span class="proof-upload-copy"><strong id="reservationProofName">اضغط هنا لاختيار صورة التعبئة</strong><small>صورة واضحة · JPG أو PNG أو WEBP · حتى 8MB</small></span>'+
-        '<span class="proof-upload-action">اختيار صورة</span><input id="reservationProofInput" class="proof-file-input" type="file" accept="image/jpeg,image/png,image/webp"></label>'+
+        '<span class="proof-upload-copy"><strong id="reservationProofName">اضغط هنا لاختيار صور التعبئة</strong><small>يمكنك اختيار عدة صور · JPG أو PNG أو WEBP</small></span>'+
+        '<span class="proof-upload-action">اختيار صورة</span><input id="reservationProofInput" class="proof-file-input" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>'+
+        '<button type="button" class="proof-add-more" id="reservationProofAddMore">＋ إضافة صور أخرى</button><div id="reservationProofFiles" class="proof-selected-files"></div>' +
         '<div id="reservationProofPreview" class="reserve-proof-preview hidden"></div><p id="reservationProofError" class="reserve-proof-error" role="alert">لم تُرفق صورة الإثبات. يمكنك إرسال الطلب بدونها، لكن إرفاقها يساعد الإدارة على مراجعته بسرعة أكبر.</p>'+
         '<p class="proof-hint">الصورة اختيارية، لكن يُفضّل إرفاق صورة واضحة لتسريع المراجعة.</p></div>'+
         '<div class="notice purchase-review-note">يمكنك تأكيد الطلب بدون صورة إثبات. إذا أرفقتها، ستساعد الإدارة على مراجعة طلبك بسرعة أكبر. سيبقى الحساب ظاهراً إلى أن تراجع الإدارة الطلب.</div>'+
@@ -1204,26 +1211,24 @@ function showAccountReservation(a){
             button.innerHTML='<span aria-hidden="true">✓</span> تم النسخ';button.classList.add('copied');toast('تم نسخ معرّف اللاعب بنجاح');
         }catch(error){toast('تعذر النسخ تلقائياً، يمكنك نسخ المعرّف يدوياً');}
     };
-    $('#reservationProofInput').addEventListener('change',event=>{
-        const file=event.currentTarget.files?.[0];
-        const name=$('#reservationProofName'),card=event.currentTarget.closest('.proof-upload-card');
-        const error=$('#reservationProofError'),preview=$('#reservationProofPreview');
-        if(name)name.textContent=file?file.name:'اضغط هنا لاختيار صورة الإثبات';
-        if(card)card.classList.toggle('has-file',!!file);
-        error.classList.remove('visible');
-        preview.innerHTML='';
-        preview.classList.add('hidden');
-        if(file&&['image/jpeg','image/png','image/webp'].includes(file.type)&&file.size<=8*1024*1024){
-            const image=document.createElement('img');image.alt='معاينة صورة إثبات التعبئة';image.src=URL.createObjectURL(file);
-            preview.appendChild(image);preview.classList.remove('hidden');
-        }
+    const reservationProofInput=$('#reservationProofInput');
+    $('#reservationProofAddMore').onclick=()=>reservationProofInput.click();
+    reservationProofInput.addEventListener('change',event=>{
+        const files=[...event.currentTarget.files],name=$('#reservationProofName'),card=event.currentTarget.closest('.proof-upload-card'),error=$('#reservationProofError'),preview=$('#reservationProofPreview');
+        if(files.length>8||files.some(f=>!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>8*1024*1024)){event.currentTarget.value='';toast('اختر حتى 8 صور JPG أو PNG أو WEBP، وكل صورة أقل من 8MB');return;}
+        if(name)name.textContent=files.length?'تم اختيار '+files.length+' صور':'اضغط هنا لاختيار صور التعبئة';
+        if(card)card.classList.toggle('has-file',!!files.length);
+        error.classList.remove('visible');preview.innerHTML='';preview.classList.add('hidden');
+        $('#reservationProofFiles').innerHTML=files.map(f=>'<span class="proof-file-chip">📷 '+esc(f.name)+'</span>').join('');
+        if(files.length){const img=document.createElement('img');img.alt='معاينة صور إثبات التعبئة';img.src=URL.createObjectURL(files[0]);preview.appendChild(img);preview.classList.remove('hidden');}
     });
     form.onsubmit=async event=>{
         event.preventDefault();
         if(form.dataset.submitting==='true')return;
         const submit=form.querySelector('.purchase-submit');
         const selected=form.querySelector('[name="reservationMethod"]:checked')?.value;
-        const file=$('#reservationProofInput').files?.[0];
+        const selectedProofFiles=[...$('#reservationProofInput').files];
+        let file=null;try{file=await combineProofImages(selectedProofFiles)}catch(error){toast(error.message||'تعذر تجهيز الصور');return;}
         const rechargeCode=$('#reservationRechargeCode')?.value.trim()||'';
         const rechargeAmount=Number($('#reservationRechargeAmount')?.value||0);
         if(!selected){toast('اختر طريقة الحجز أولاً');return;}
@@ -1330,7 +1335,7 @@ function showAccountPurchase(a){
         +'<section id="purchaseDetailsStep" class="rima-purchase-details-step hidden"><div class="rima-details-top"><button type="button" id="changePurchaseMethod" class="rima-back-arrow" aria-label="الرجوع">←</button><div class="purchase-block purchase-contact-block"><h3 class="purchase-section-title">معلومات التواصل</h3><div class="purchase-contact-grid"><div class="field"><label>طريقة التواصل <b class="required-star">*</b></label><select name="contactType" required><option value="instagram">📸 Instagram</option><option value="whatsapp">🟢 WhatsApp</option></select></div><div class="field"><label id="contactLabel">اسم المستخدم على Instagram <b class="required-star">*</b></label><input name="contact" maxlength="100" placeholder="@username" required></div></div></div></div><div class="rima-selected-summary"><div id="selectedPurchaseSummary"></div></div>'
         +'<div id="playerArea" class="purchase-block rima-player-card hidden"><div class="player-id-heading"><span><b>الحساب الذي سيتم شحنه</b><small>تأكد من معرّف اللاعب قبل إرسال الطلب</small></span></div><div class="player-copy-row"><strong dir="ltr">'+esc(playerId)+'</strong><button type="button" class="btn ghost" id="copyPlayer"><span aria-hidden="true">⧉</span> نسخ ID</button></div><div class="rima-quantity-summary" id="rimaQuantitySummary"></div></div>'
         +'<div id="rechargeArea" class="purchase-block hidden"><h3 class="purchase-section-title"><span>02</span> معلومات التعبئة</h3><p class="purchase-mini-hint">أدخل كود التعبئة الصحيح وحدد قيمته. تأكد من صحة الكود قبل إرسال الطلب.</p><div class="rima-code-warning">تنبيه: يجب أن يكون كود التعبئة صحيحاً وكاملاً ومطابقاً للشبكة المختارة حتى نتمكن من معالجة طلبك.</div><div id="rechargeRows"></div><button type="button" class="secondary-button" id="addRecharge">＋ إضافة كود آخر</button></div>'
-        +'<div id="proofArea" class="field hidden proof-field"><label class="proof-field-title">إثبات الشحن <small class="optional-mark">اختياري</small></label><label class="proof-upload-card" for="accountProofInput"><span class="proof-upload-icon" aria-hidden="true">↥</span><span class="proof-upload-copy"><strong id="proofFileName">أرفق صورة إثبات الشحن</strong><small>JPG أو PNG أو WEBP · حتى 8MB</small></span><span class="proof-upload-action">اختيار صورة</span><input id="accountProofInput" class="proof-file-input" name="proof" type="file" accept="image/jpeg,image/png,image/webp"></label><p class="proof-hint">إرفاق الصورة اختياري، ويساعد الإدارة على التحقق من عملية الشحن.</p></div>'
+        +'<div id="proofArea" class="field hidden proof-field"><label class="proof-field-title">إثبات الشحن <small class="optional-mark">اختياري</small></label><label class="proof-upload-card" for="accountProofInput"><span class="proof-upload-icon" aria-hidden="true">↥</span><span class="proof-upload-copy"><strong id="proofFileName">أرفق صور إثبات الشحن</strong><small>يمكنك اختيار عدة صور · JPG أو PNG أو WEBP</small></span><span class="proof-upload-action">اختيار صور</span><input id="accountProofInput class="proof-file-input" name="proof" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><button type="button" class="proof-add-more" id="accountProofAddMore">＋ إضافة صور أخرى</button><div id="accountProofFiles" class="proof-selected-files"></div><p class="proof-hint">إرفاق الصور اختياري، ويمكنك إضافة حتى 8 صور.</p></div>'
         +'<div id="paymentInfo" class="notice purchase-review-note">راجع معلوماتك جيداً قبل تأكيد الطلب. لا ترسل كلمة مرور حسابك.</div><div class="purchase-footer"><button class="primary-button purchase-submit" type="submit">تأكيد وإرسال الطلب ✦</button><p class="muted purchase-security">لن نطلب منك كلمة مرور حساب Free Fire أو بيانات بطاقتك.</p></div></section></form>'
     );
     const form=$('#accountOrder');
@@ -1387,7 +1392,7 @@ function showAccountPurchase(a){
         requestAnimationFrame(()=>requestAnimationFrame(()=>{
             autoScrollNotice.classList.add('rima-auto-scroll-active');
         }));
-        playerArea.classList.toggle('hidden',!needsPlayer);rechargeArea.classList.toggle('hidden',!needsRecharge);proofArea.classList.toggle('hidden',!needsPlayer);
+        playerArea.classList.toggle('hidden',!needsPlayer);rechargeArea.classList.toggle('hidden',!needsRecharge);proofArea.classList.remove('hidden');
         if(needsRecharge){
             if(!$('#rechargeRows').children.length)$('#rechargeRows').innerHTML=rechargeRow(0,selected);
             else $('#rechargeRows').querySelectorAll('select').forEach(sel=>{
@@ -1442,10 +1447,14 @@ function showAccountPurchase(a){
             button.innerHTML='<span aria-hidden="true">✓</span> تم النسخ';button.classList.add('copied');toast('تم نسخ معرّف اللاعب بنجاح');
         }catch(error){toast('تعذر النسخ تلقائياً، يمكنك نسخ المعرّف يدوياً');}
     };
-    $('#accountProofInput').addEventListener('change',event=>{
-        const file=event.currentTarget.files?.[0],name=$('#proofFileName'),card=event.currentTarget.closest('.proof-upload-card');
-        if(name)name.textContent=file?file.name:'أرفق صورة إثبات الشحن';
-        if(card)card.classList.toggle('has-file',!!file);
+    const accountProofInput=$('#accountProofInput');
+    $('#accountProofAddMore').onclick=()=>accountProofInput.click();
+    accountProofInput.addEventListener('change',event=>{
+        const files=[...event.currentTarget.files],name=$('#proofFileName'),card=event.currentTarget.closest('.proof-upload-card');
+        if(files.length>8||files.some(f=>!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>8*1024*1024)){event.currentTarget.value='';toast('اختر حتى 8 صور JPG أو PNG أو WEBP، وكل صورة أقل من 8MB');return;}
+        if(name)name.textContent=files.length?'تم اختيار '+files.length+' صور':'أرفق صور إثبات الشحن';
+        if(card)card.classList.toggle('has-file',!!files.length);
+        $('#accountProofFiles').innerHTML=files.map(f=>'<span class="proof-file-chip">📷 '+esc(f.name)+'</span>').join('');
     });
     form.onsubmit=async e=>{
         if(form.dataset.submitting==='true'){
@@ -1506,7 +1515,8 @@ async function submitAccountOrder(e,a){
     }
 
     let proofUrl=null;
-    const file=f.elements.namedItem('proof')?.files?.[0];
+    const selectedProofFiles=[...f.elements.namedItem('proof').files];
+    let file=null;try{file=await combineProofImages(selectedProofFiles)}catch(error){toast(error.message||'تعذر تجهيز الصور');restoreSubmitButton();return;}
 
     if(file&&(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>8*1024*1024)){
         toast('الصورة يجب أن تكون JPG أو PNG أو WEBP وأقل من 8MB');
