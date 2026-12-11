@@ -1111,8 +1111,8 @@ function showAccountReservation(a){
         methodStep.classList.add('hidden');
         detailsStep.classList.remove('hidden');
         setTimeout(()=>detailsStep.scrollIntoView({behavior:'smooth',block:'start'}),120);
-        $('#reservationHeading').textContent='تأكيد تفاصيل الحجز';
-        $('#reservationSelectedSummary').innerHTML='<span class="rima-summary-label">طريقة الحجز</span><strong>'+method.label+'</strong><div class="rima-summary-meta"><span>'+(method.key==='diamonds'?'قيمة الحجز: <b>'+method.amount.toLocaleString('fr-MA')+' '+method.unit+'</b>':'حدد قيمة التعبئة من الخانة أسفله')+'</span></div>';
+        $('#reservationHeading').textContent='';
+        $('#reservationSelectedSummary').innerHTML='<div class="rima-reservation-summary-top"><span class="rima-detail-confirm-title"><i aria-hidden="true">✦</i> تأكيد تفاصيل الحجز</span><span class="rima-summary-label">طريقة الحجز</span></div><strong class="rima-selected-method-name">'+method.label+'</strong><div class="rima-summary-meta"><span>'+(method.key==='diamonds'?'قيمة الحجز: <b>'+method.amount.toLocaleString('fr-MA')+' '+method.unit+'</b>':'حدد قيمة التعبئة من الخانة أسفله')+'</span></div>';
         const playerCard=$('#reservationPlayerCard');
         if(playerCard)playerCard.classList.toggle('hidden',method.key!=='diamonds');
         const rechargeDetails=$('#reservationRechargeDetails');
