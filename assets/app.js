@@ -192,7 +192,34 @@ function hideStoreLoading(){
     if(el)el.classList.remove('visible');
 }
 
+function closePurchasePage(){
+    const page=$('#accountPurchasePage');
+    if(page)page.remove();
+    document.body.classList.remove('purchase-page-open');
+}
+function openPurchasePage(html){
+    closePurchasePage();
+    const page=document.createElement('section');
+    page.id='accountPurchasePage';
+    page.className='account-purchase-page';
+    page.setAttribute('dir','rtl');
+    page.innerHTML=`
+        <header class="account-purchase-topbar">
+            <button type="button" class="account-purchase-back" id="purchasePageBack">← <span>الرجوع</span></button>
+            <a class="account-purchase-brand" href="#home"><span>R</span> RIMA STORE FF</a>
+            <span class="account-purchase-secure">طلب آمن <b>✦</b></span>
+        </header>
+        <div class="account-purchase-content">${html}</div>
+        <footer class="account-purchase-bottom">RIMA STORE FF <span>✧</span> شكراً لثقتك بنا</footer>
+    `;
+    document.body.appendChild(page);
+    document.body.classList.add('purchase-page-open');
+    $('#purchasePageBack').onclick=closePurchasePage;
+    page.querySelector('.account-purchase-brand').onclick=closePurchasePage;
+    page.querySelector('.account-purchase-content').scrollTop=0;
+}
 function openModal(html){
+    closePurchasePage();
     const modal=$('#modal');
     const content=$('#modalContent');
     if(!modal||!content){
@@ -222,6 +249,7 @@ function unlockRegistrationModal(){
 }
 
 function closeModal(){
+    closePurchasePage();
     const modal=$('#modal');
     if(modal?.getAttribute('data-required-registration')==='true')return;
     modal?.classList.add('hidden');
@@ -865,7 +893,7 @@ function showAccountPurchase(a){
         ?`<div class="notice payment-unavailable-note">طريقة ${pendingPaymentMethod==='orange'?'Orange':pendingPaymentMethod==='inwi'?'Inwi':pendingPaymentMethod==='membership'?'العضويات':'الجواهر'} غير متاحة لهذا الحساب حالياً. يمكنك الرجوع واختيار حساب آخر.</div>`
         :'';
 
-    openModal(`
+    openPurchasePage(`
         <div class="purchase-modal-head">
             <span class="purchase-kicker">RIMA STORE FF · طلب جديد</span>
             <h2>إتمام شراء الحساب</h2>
