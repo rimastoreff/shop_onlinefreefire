@@ -1061,8 +1061,6 @@ function showAccountPurchase(a){
         if(!radio.checked){
             radio.checked=true;
             radio.dispatchEvent(new Event('change',{bubbles:true}));
-        }else if(!detailsStep.classList.contains('hidden')){
-            smoothScrollPurchaseDetails();
         }
     });
     if(pendingPaymentMethod)updateSelectedMethod();
