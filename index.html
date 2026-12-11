@@ -205,7 +205,45 @@
         'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
         'https://unpkg.com/@supabase/supabase-js@2'
     ];
+    var cdnIndex = 0;
+    var appStarted = false;
 
     function loadApp(){
+        if(appStarted) return;
+        appStarted = true;
         var app = document.createElement('script');
-        app.src = 'assets/app.js?v=20261212-103
+        app.src = 'assets/app.js?v=20261212-104';
+        app.async = false;
+        app.onerror = function(){
+            console.error('RIMA STORE: تعذر تحميل ملف app.js');
+            document.documentElement.classList.remove('js-reveal');
+            document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('show')});
+        };
+        document.body.appendChild(app);
+    }
+
+    function trySupabase(){
+        if(window.supabase && typeof window.supabase.createClient === 'function'){
+            loadApp();
+            return;
+        }
+        if(cdnIndex >= cdns.length){
+            console.error('RIMA STORE: تعذر تحميل مكتبة Supabase من الخادمين');
+            loadApp();
+            return;
+        }
+        var script = document.createElement('script');
+        script.src = cdns[cdnIndex++];
+        script.onload = function(){
+            if(window.supabase && typeof window.supabase.createClient === 'function') loadApp();
+            else trySupabase();
+        };
+        script.onerror = trySupabase;
+        document.head.appendChild(script);
+    }
+
+    trySupabase();
+})();
+</script>
+</body>
+</html>
