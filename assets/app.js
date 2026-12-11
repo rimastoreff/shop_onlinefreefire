@@ -1861,6 +1861,7 @@ async function loadNotifications(){
                 <button type="button" class="notification-tab active" data-notification-filter="all">الكل</button>
                 <button type="button" class="notification-tab" data-notification-filter="orders">الطلبات</button>
                 <button type="button" class="notification-tab" data-notification-filter="accounts">الحسابات الجديدة</button>
+                <button type="button" class="notification-tab" data-notification-filter="discounts">التخفيضات</button>
             </div>
             <div id="noticeList"><p class="muted">جاري تحميل الإشعارات...</p></div>
         </section>
@@ -1941,6 +1942,14 @@ async function loadNotifications(){
             </article>`;
         }
 
+        if(n.event_type==='discount_alert'){
+            return `<article class="status-card notification-card rima-notice-card rima-discount-notice ${unread?'notification-unread':''}" data-notification-kind="discounts" data-notification-id="${esc(n.id)}" style="border:1px solid #e8c66f;background:linear-gradient(135deg,#fffaf0,#fff 58%,#f8f0ff);box-shadow:0 12px 30px rgba(180,135,45,.12)">
+                <div class="rima-notice-card-top"><span class="rima-notice-icon" aria-hidden="true" style="background:#fff0c9;color:#9b6b12">🏷️</span><div class="rima-notice-top-copy"><span class="notification-kind" style="color:#94640d">عرض خاص من RIMA STORE</span><small>إشعار تخفيضات مميز</small></div>${label}</div>
+                <div class="rima-notice-card-content"><h3>${esc(n.title||'تخفيض جديد')}</h3><p class="rima-notice-message">${esc(n.message||'يوجد تخفيض جديد في المتجر.')}</p></div>
+                ${dateMarkup}
+                <div class="rima-notice-actions"><a class="announcement-open" href="#accounts">اكتشف التخفيضات والحسابات <span aria-hidden="true">←</span></a></div>
+            </article>`;
+        }
         const orderText=`${n.title||''} ${n.message||''} ${n.admin_note||''}`.toLowerCase();
         const rejected=/رفض|مرفوض|rejected|declined/.test(orderText);
         const accepted=!rejected&&/قبول|مقبول|تمت الموافقة|accepted|approved/.test(orderText);
