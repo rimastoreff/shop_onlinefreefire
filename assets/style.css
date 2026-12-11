@@ -5875,3 +5875,42 @@ body.dark-mode .rima-success-proof-note{border-color:#705b3d;background:#393123;
  .rima-order-success h2{font-size:19px}
  .rima-success-order-number{font-size:22px}
 }
+
+
+/* Premium order tracking details panel */
+.rima-track-panel{position:relative;overflow:hidden;padding:20px;border:1px solid #d9c4e5;border-radius:24px;background:linear-gradient(145deg,#fffafd 0%,#f8f0fb 58%,#fff9ec 100%);box-shadow:0 14px 36px rgba(77,48,91,.10);color:#493b51}
+.rima-track-panel:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#d6b66d,#e8a7c9,#a88bc8,#d6b66d)}
+.rima-track-status{display:flex;align-items:center;gap:14px;padding:14px;margin-bottom:18px;border:1px solid #e6d9ec;border-radius:18px;background:rgba(255,255,255,.78)}
+.rima-track-status-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border:1px solid #e2c98f;border-radius:16px;background:linear-gradient(145deg,#fff4d7,#f7e8c5);color:#94702c;font-size:27px;font-weight:1000;box-shadow:0 5px 13px rgba(135,103,43,.10)}
+.rima-track-status small{display:block;margin-bottom:3px;color:#9b83a3;font-size:10px;font-weight:900}
+.rima-track-status h2{margin:0;color:#5d416d;font-size:17px;font-weight:1000}
+.rima-track-status p{margin:4px 0 0;color:#817387;font-size:11px;line-height:1.8}
+.rima-track-panel.accepted .rima-track-status{border-color:#b9dfc4;background:linear-gradient(120deg,#f3fff5,#fff)}
+.rima-track-panel.accepted .rima-track-status-icon{border-color:#a8d7b5;background:linear-gradient(145deg,#e5f9e9,#c9efd3);color:#238447;box-shadow:0 5px 14px rgba(35,132,71,.12)}
+.rima-track-panel.accepted .rima-track-status h2{color:#238447}
+.rima-track-panel.rejected .rima-track-status-icon{border-color:#edc2c7;background:#fff0f1;color:#b74755}
+.rima-track-heading{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 12px;color:#a17a3e;font-size:12px;font-weight:1000}
+.rima-track-heading span{color:#c9a04b}
+.rima-track-title{margin:0 0 13px;padding:12px;border:1px solid #e5d6eb;border-radius:14px;background:linear-gradient(110deg,#fff,#f8f1fb);color:#5b4268;text-align:center;font-size:16px;font-weight:1000;overflow-wrap:anywhere}
+.rima-track-details{display:grid;gap:8px}
+.rima-track-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border:1px solid #eadfec;border-radius:13px;background:rgba(255,255,255,.78)}
+.rima-track-row span{color:#897a90;font-size:11px;font-weight:800}
+.rima-track-row strong{color:#554360;font-size:12px;font-weight:900;text-align:left;overflow-wrap:anywhere}
+.rima-track-admin-note{margin-top:12px;padding:13px;border:1px solid #d9c4e5;border-right:3px solid #b18ac4;border-radius:13px;background:linear-gradient(110deg,#fbf5fd,#fffaf0)}
+.rima-track-admin-note strong{display:block;margin-bottom:5px;color:#79558a;font-size:12px}
+.rima-track-admin-note p{margin:0;color:#5d5064;font-size:12px;line-height:1.9;overflow-wrap:anywhere}
+.rima-track-footnote{margin:14px 2px 8px;color:#8c8091;font-size:10px;line-height:1.9;text-align:center}
+.rima-track-notifications{display:block;text-align:center;text-decoration:none}
+body.dark-mode .rima-track-panel{border-color:#665172;background:linear-gradient(145deg,#302638,#392b43 58%,#383024);color:#f4edf7}
+body.dark-mode .rima-track-status{border-color:#5e4b69;background:#392e43}
+body.dark-mode .rima-track-status h2{color:#f1def8}
+body.dark-mode .rima-track-status p,body.dark-mode .rima-track-status small{color:#c1b1c9}
+body.dark-mode .rima-track-panel.accepted .rima-track-status{border-color:#426f51;background:#263b2c}
+body.dark-mode .rima-track-panel.accepted .rima-track-status h2{color:#9ce0ae}
+body.dark-mode .rima-track-title,body.dark-mode .rima-track-row{border-color:#5c4967;background:#392e43;color:#f4edf7}
+body.dark-mode .rima-track-row span{color:#c0afc8}
+body.dark-mode .rima-track-row strong{color:#f5eefa}
+body.dark-mode .rima-track-admin-note{border-color:#675275;background:#3b3045}
+body.dark-mode .rima-track-admin-note p{color:#eee3f2}
+body.dark-mode .rima-track-footnote{color:#b8a9bf}
+@media(max-width:480px){.rima-track-panel{padding:13px;border-radius:19px}.rima-track-status{gap:10px;padding:11px}.rima-track-status-icon{flex-basis:42px;width:42px;height:42px}.rima-track-status h2{font-size:15px}.rima-track-row{padding:10px}.rima-track-row strong{max-width:62%;font-size:11px}}
