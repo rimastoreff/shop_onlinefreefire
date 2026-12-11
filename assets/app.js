@@ -949,11 +949,11 @@ function showAccountPurchase(a){
     }
     const playerId=String(a.player_id||a.target_player_id||'1455230212');
     openPurchasePage(
-        '<div class="purchase-modal-head rima-purchase-heading"><h2>اختر طريقة الشراء</h2><button type="button" class="rima-scroll-hint" id="rimaScrollToMethods"><span>↓</span> إنزل للأسفل لإتمام العملية</button></div>'
+        '<div class="purchase-modal-head rima-purchase-heading"><div class="rima-heading-main"><h2>اختر طريقة الشراء</h2><button type="button" class="rima-scroll-hint" id="rimaScrollToMethods"><span>↓</span> إنزل للأسفل لإتمام العملية</button></div><div id="rimaAutoScrollNotice" class="rima-auto-scroll-notice hidden" role="status" aria-live="polite"><span class="rima-auto-scroll-arrow">↓</span><span><b>تم اختيار طريقة الدفع</b><small>نكملو معاك الطلب… انتقل للتفاصيل بالأسفل</small></span></div></div>'
         +'<form id="accountOrder" aria-label="نموذج شراء الحساب" data-player-id="'+esc(playerId)+'">'
         +'<section id="purchaseMethodStep" class="purchase-block rima-method-step"><p class="purchase-mini-hint">اختَر الطريقة المناسبة للمتابعة.</p><div class="purchase-choice-grid rima-method-grid">'+(choices||'<p class="muted">لا توجد طرق شراء مفعّلة لهذا الحساب حالياً.</p>')+'</div>'
         +(!choices?'<div class="notice">يمكنك الرجوع واختيار حساب آخر.</div>':'')+'</section>'
-        +'<section id="purchaseDetailsStep" class="rima-purchase-details-step hidden"><div id="rimaAutoScrollNotice" class="rima-auto-scroll-notice" role="status"><span class="rima-auto-scroll-arrow">↓</span><span><b>نزول تلقائي</b><small>جاري الانتقال لإكمال طلبك...</small></span></div><div class="rima-details-top"><button type="button" id="changePurchaseMethod" class="rima-back-arrow" aria-label="الرجوع">←</button><div class="purchase-block purchase-contact-block"><h3 class="purchase-section-title">معلومات التواصل</h3><div class="purchase-contact-grid"><div class="field"><label>طريقة التواصل <b class="required-star">*</b></label><select name="contactType" required><option value="instagram">📸 Instagram</option><option value="whatsapp">🟢 WhatsApp</option></select></div><div class="field"><label id="contactLabel">اسم المستخدم على Instagram <b class="required-star">*</b></label><input name="contact" maxlength="100" placeholder="@username" required></div></div></div></div><div class="rima-selected-summary"><div id="selectedPurchaseSummary"></div></div>'
+        +'<section id="purchaseDetailsStep" class="rima-purchase-details-step hidden"><div class="rima-details-top"><button type="button" id="changePurchaseMethod" class="rima-back-arrow" aria-label="الرجوع">←</button><div class="purchase-block purchase-contact-block"><h3 class="purchase-section-title">معلومات التواصل</h3><div class="purchase-contact-grid"><div class="field"><label>طريقة التواصل <b class="required-star">*</b></label><select name="contactType" required><option value="instagram">📸 Instagram</option><option value="whatsapp">🟢 WhatsApp</option></select></div><div class="field"><label id="contactLabel">اسم المستخدم على Instagram <b class="required-star">*</b></label><input name="contact" maxlength="100" placeholder="@username" required></div></div></div></div><div class="rima-selected-summary"><div id="selectedPurchaseSummary"></div></div>'
         +'<div id="playerArea" class="purchase-block rima-player-card hidden"><div class="player-id-heading"><span><b>الحساب الذي سيتم شحنه</b><small>تأكد من معرّف اللاعب قبل إرسال الطلب</small></span></div><div class="player-copy-row"><strong dir="ltr">'+esc(playerId)+'</strong><button type="button" class="btn ghost" id="copyPlayer"><span aria-hidden="true">⧉</span> نسخ ID</button></div><div class="rima-quantity-summary" id="rimaQuantitySummary"></div></div>'
         +'<div id="rechargeArea" class="purchase-block hidden"><h3 class="purchase-section-title"><span>02</span> معلومات التعبئة</h3><p class="purchase-mini-hint">أدخل كود التعبئة الصحيح وحدد قيمته. تأكد من صحة الكود قبل إرسال الطلب.</p><div class="rima-code-warning">تنبيه: يجب أن يكون كود التعبئة صحيحاً وكاملاً ومطابقاً للشبكة المختارة حتى نتمكن من معالجة طلبك.</div><div id="rechargeRows"></div><button type="button" class="secondary-button" id="addRecharge">＋ إضافة كود آخر</button></div>'
         +'<div id="proofArea" class="field hidden proof-field"><label class="proof-field-title">إثبات الشحن <small class="optional-mark">اختياري</small></label><label class="proof-upload-card" for="accountProofInput"><span class="proof-upload-icon" aria-hidden="true">↥</span><span class="proof-upload-copy"><strong id="proofFileName">أرفق صورة إثبات الشحن</strong><small>JPG أو PNG أو WEBP · حتى 8MB</small></span><span class="proof-upload-action">اختيار صورة</span><input id="accountProofInput" class="proof-file-input" name="proof" type="file" accept="image/jpeg,image/png,image/webp"></label><p class="proof-hint">إرفاق الصورة اختياري، ويساعد الإدارة على التحقق من عملية الشحن.</p></div>'
@@ -988,10 +988,12 @@ function showAccountPurchase(a){
         $('#rimaQuantitySummary').textContent=quantityLabel?'الكمية المطلوبة: '+quantityLabel:'';
         methodStep.classList.add('hidden');detailsStep.classList.remove('hidden');
         const autoScrollNotice=$('#rimaAutoScrollNotice');
-        autoScrollNotice.classList.remove('rima-auto-scroll-active');
+        autoScrollNotice.classList.remove('hidden','rima-auto-scroll-active');
         requestAnimationFrame(()=>{
             autoScrollNotice.classList.add('rima-auto-scroll-active');
-            setTimeout(()=>autoScrollNotice.scrollIntoView({behavior:'smooth',block:'start'}),180);
+            setTimeout(()=>{
+                detailsStep.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+            },260);
         });
         playerArea.classList.toggle('hidden',!needsPlayer);rechargeArea.classList.toggle('hidden',!needsRecharge);proofArea.classList.toggle('hidden',!needsPlayer);
         if(needsRecharge){
@@ -1005,7 +1007,12 @@ function showAccountPurchase(a){
     };
     form.querySelectorAll('[name=option]').forEach(r=>r.addEventListener('change',updateSelectedMethod));
     if(pendingPaymentMethod)updateSelectedMethod();
-    $('#changePurchaseMethod').onclick=()=>{detailsStep.classList.add('hidden');methodStep.classList.remove('hidden');};
+    $('#changePurchaseMethod').onclick=()=>{
+        detailsStep.classList.add('hidden');methodStep.classList.remove('hidden');
+        const notice=$('#rimaAutoScrollNotice');
+        notice.classList.remove('rima-auto-scroll-active');notice.classList.add('hidden');
+        $('#rimaAutoScrollNotice').setAttribute('aria-hidden','true');
+    };
     $('#addRecharge').onclick=()=>{
         if($('#rechargeRows').children.length>=10){toast('الحد الأقصى 10 أكواد');return;}
         const selected=form.querySelector('[name=option]:checked')?.value||'orange';
