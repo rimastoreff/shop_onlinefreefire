@@ -6894,8 +6894,8 @@ body.dark-mode .nav-right-actions>#notificationBtn .rima-lux-bell{
   50%{background-position:100% 50%;box-shadow:0 4px 17px rgba(190,42,70,.23)}
 }
 .nav-center-actions>.rima-kiss-inline-button{
-  width:34px!important;min-width:34px!important;flex-basis:34px!important;
-  height:34px!important;font-size:21px!important;border-radius:10px!important;
+  width:38px!important;min-width:38px!important;flex-basis:38px!important;
+  height:38px!important;font-size:24px!important;border-radius:11px!important;
 }
 body.dark-mode .nav-center-actions>#reservationTopBtn{
   background:linear-gradient(115deg,#542432,#713044,#3f2a3a)!important;
@@ -6903,15 +6903,15 @@ body.dark-mode .nav-center-actions>#reservationTopBtn{
 }
 body.dark-mode .nav-center-actions>#reservationTopBtn .reservation-star{color:#ff9baa!important}
 @media(max-width:760px){
-  .nav-center-actions>.rima-kiss-inline-button{
-    width:31px!important;min-width:31px!important;flex-basis:31px!important;
-    height:31px!important;font-size:19px!important;
+   .nav-center-actions>.rima-kiss-inline-button{
+    width:34px!important;min-width:34px!important;flex-basis:34px!important;
+    height:34px!important;font-size:21px!important;
   }
 }
 @media(max-width:390px){
-  .nav-center-actions>.rima-kiss-inline-button{
-    width:29px!important;min-width:29px!important;flex-basis:29px!important;
-    height:29px!important;font-size:18px!important;
+   .nav-center-actions>.rima-kiss-inline-button{
+    width:32px!important;min-width:32px!important;flex-basis:32px!important;
+    height:32px!important;font-size:20px!important;
   }
 }
 .rima-customer-reservation-card .rima-reservation-status{font-weight:900}
