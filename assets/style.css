@@ -5391,3 +5391,21 @@ body.dark-mode .rima-hide-welcome-option small{color:#d3bfd9}
  .rima-greeting-settings-button{width:39px;height:39px;border-radius:14px}
  .rima-greeting-settings-panel{right:0}
 }
+
+
+/* V15.10 — cleaner purchase selection and contact-first details */
+.rima-purchase-heading{margin:0 0 14px!important;text-align:center}
+.rima-purchase-heading h2{margin:0!important;font-size:clamp(20px,4vw,26px)!important;font-weight:900}
+.rima-method-step .purchase-mini-hint{margin-top:0!important}
+.rima-details-top{display:flex;flex-direction:column;gap:12px;width:100%}
+.rima-back-arrow{align-self:flex-start;display:grid;place-items:center;width:43px;height:43px;border:1px solid #dfd0e5;border-radius:14px;background:#fff;color:#79568b;font:900 25px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(70,45,80,.07)}
+.rima-back-arrow:hover{background:#faf5fc;border-color:#b99ac6}
+.rima-details-top .purchase-contact-block{margin:0!important;width:100%;box-sizing:border-box}
+.rima-details-top .purchase-contact-block .purchase-section-title{margin-bottom:12px!important}
+.rima-selected-summary{margin-top:0}
+body.dark-mode .rima-back-arrow{background:#30243a;color:#f0e3f5;border-color:#65516e}
+@media(max-width:600px){
+ .rima-purchase-heading{margin-bottom:12px!important}
+ .rima-details-top{gap:9px}
+ .rima-back-arrow{width:40px;height:40px}
+}
