@@ -1491,26 +1491,36 @@ async function loadTracking(id,token,service=false){
     }
 
     const status=order.status||order.order_status||'pending';
-    const statusText=status==='accepted'
-        ?'تم قبول الطلب ✅'
-        :status==='rejected'
-            ?'تم رفض الطلب ❌'
-            :'قيد المراجعة ⏳';
-
-    const statusClass=status==='accepted'?'good':status==='rejected'?'bad':'';
-
+    const accepted=status==='accepted';
+    const rejected=status==='rejected';
+    const statusText=accepted?'تم قبول طلبك بنجاح':rejected?'تم رفض الطلب':'طلبك قيد المراجعة';
+    const statusIcon=accepted?'✓':rejected?'×':'…';
+    const statusClass=accepted?'accepted':rejected?'rejected':'pending';
+    const paymentName=order.payment_method==='orange'?'Orange المغرب':order.payment_method==='inwi'?'Inwi المغرب':order.payment_method||'';
+    const detailRows=[
+        order.selected_option?['الاختيار',esc(order.selected_option)]:null,
+        order.quantity?['الكمية',esc(order.quantity)+' '+(order.option_key==='membership'?'عضوية':'جوهرة')]:null,
+        order.price||order.offer_price?['المبلغ',esc(order.price||order.offer_price)+' '+esc(order.currency||'DH')]:null,
+        paymentName?['طريقة الدفع',esc(paymentName)]:null,
+        (order.reviewed_at||order.updated_at||order.created_at)?['آخر تحديث',esc(order.reviewed_at||order.updated_at||order.created_at)]:null
+    ].filter(Boolean);
     $('#trackingResult').innerHTML=`
-        <h2>${esc(order.account_title||order.offer_title||'طلبك')}</h2>
-        <p>الحالة: <b class="${statusClass}">${statusText}</b></p>
-        ${order.selected_option?`<p>الاختيار: ${esc(order.selected_option)}</p>`:''}
-        ${order.quantity?`<p>الكمية: ${esc(order.quantity)} ${order.option_key==='membership'?'عضوية':'جوهرة'}</p>`:''}
-        ${order.price||order.offer_price?`<p>المبلغ: <b>${esc(order.price||order.offer_price)} ${esc(order.currency||'DH')}</b></p>`:''}
-        ${order.payment_method?`<p>طريقة الدفع: ${order.payment_method==='orange'?'Orange المغرب':order.payment_method==='inwi'?'Inwi المغرب':esc(order.payment_method)}</p>`:''}
-        ${order.admin_note?`<div class="notice">رسالة الإدارة: ${esc(order.admin_note)}</div>`:''}
-        ${status==='accepted'&&order.admin_note&&/رمز التأكيد: ([A-Z0-9]{8})/.test(order.admin_note)?`<button class="secondary-button" id="copyOrderCode" data-code="${order.admin_note.match(/رمز التأكيد: ([A-Z0-9]{8})/)[1]}">نسخ رمز التأكيد</button>`:''}
-        <p class="muted">آخر تحديث: ${esc(order.reviewed_at||order.updated_at||order.created_at||'')}</p>
-        <p class="muted">سيتم تحديث الحالة هنا بعد مراجعة الإدارة. لا ترسل طلباً مكرراً.</p>
-        <a class="primary-button" href="#notifications">عرض الإشعارات 🔔</a>
+        <div class="rima-track-panel ${statusClass}">
+            <div class="rima-track-status">
+                <span class="rima-track-status-icon" aria-hidden="true">${statusIcon}</span>
+                <div><small>حالة الطلب</small><h2>${statusText}</h2>
+                <p>${accepted?'تمت مراجعة طلبك وقبوله من طرف الإدارة.':rejected?'تمت مراجعة الطلب وتحديث حالته.':'توصلنا بطلبك، وهو الآن في انتظار مراجعة الإدارة.'}</p></div>
+            </div>
+            <div class="rima-track-heading"><span>✦</span> تفاصيل الطلب <span>✦</span></div>
+            <h3 class="rima-track-title">${esc(order.account_title||order.offer_title||'طلبك')}</h3>
+            <div class="rima-track-details">
+                ${detailRows.map(([label,value])=>`<div class="rima-track-row"><span>${label}</span><strong>${value}</strong></div>`).join('')}
+            </div>
+            ${order.admin_note?`<div class="rima-track-admin-note"><strong>رسالة الإدارة</strong><p>${esc(order.admin_note)}</p></div>`:''}
+            ${accepted&&order.admin_note&&/رمز التأكيد: ([A-Z0-9]{8})/.test(order.admin_note)?`<button class="secondary-button" id="copyOrderCode" data-code="${order.admin_note.match(/رمز التأكيد: ([A-Z0-9]{8})/)[1]}">نسخ رمز التأكيد</button>`:''}
+            <p class="rima-track-footnote">${accepted?'احتفظ بتفاصيل الطلب للرجوع إليها عند الحاجة.':rejected?'يمكنك مراجعة رسالة الإدارة لمعرفة التفاصيل.':'ستظهر هنا أي مستجدات فور تحديث الإدارة للحالة. لا ترسل طلباً مكرراً.'}</p>
+            <a class="primary-button rima-track-notifications" href="#notifications">عرض الإشعارات 🔔</a>
+        </div>
     `;
 }
 
