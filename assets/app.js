@@ -1860,6 +1860,7 @@ async function loadNotifications(){
             <div class="notification-tabs" role="group" aria-label="تصفية الإشعارات">
                 <button type="button" class="notification-tab active" data-notification-filter="all">الكل</button>
                 <button type="button" class="notification-tab" data-notification-filter="orders">الطلبات</button>
+                <button type="button" class="notification-tab" data-notification-filter="admin">رسائل الإدارة</button>
                 <button type="button" class="notification-tab" data-notification-filter="accounts">الحسابات الجديدة</button>
                 <button type="button" class="notification-tab" data-notification-filter="discounts">التخفيضات</button>
             </div>
@@ -1956,6 +1957,14 @@ async function loadNotifications(){
         const statusMarkup=rejected
             ?'<span class="rima-order-status is-rejected">✕ مرفوض</span>'
             :accepted?'<span class="rima-order-status is-accepted">✓ مقبول</span>':'';
+        if(n.event_type==='admin_broadcast'||n.order_kind==='admin_broadcast'){
+            return `<article class="status-card notification-card rima-notice-card rima-admin-broadcast ${unread?'notification-unread':''}" data-notification-kind="admin" data-notification-id="${esc(n.id)}" style="border:1px solid #c9a6e8;background:linear-gradient(135deg,#fffafd 0%,#f4eaff 48%,#fff7e8 100%);box-shadow:0 16px 38px rgba(112,72,150,.13);border-radius:22px">
+                <div class="rima-notice-card-top"><span class="rima-notice-icon" aria-hidden="true" style="background:linear-gradient(135deg,#ead7ff,#fff0c9);color:#70479b">✦</span><div class="rima-notice-top-copy"><span class="notification-kind" style="color:#70479b">رسالة رسمية من الإدارة</span><small>RIMA STORE FF · إعلان عام</small></div>${label}</div>
+                <div class="rima-notice-card-content"><h3 style="color:#4e326d">${esc(n.title||'إشعار من إدارة RIMA STORE')}</h3><p class="rima-notice-message" style="line-height:2;white-space:pre-wrap">${esc(n.message||'')}</p></div>
+                ${dateMarkup}
+            </article>`;
+        }
+
         if(n.order_kind==='account_reservation'){
             const waiting=n.event_type==='waiting_reminder';
             const reservationStatus=waiting?'<span class="rima-order-status">◷ قيد المراجعة</span>':statusMarkup;
