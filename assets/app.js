@@ -2038,11 +2038,11 @@ if(menuThemeToggle){
     });
 }
 if(menuButton&&navMenu){
-    menuButton.onclick=()=>{
+    menuButton.addEventListener('click',()=>{
         const open=navMenu.classList.toggle('active');
         menuButton.setAttribute('aria-expanded',open?'true':'false');
         menuButton.setAttribute('aria-label',open?'إغلاق الإعدادات':'فتح الإعدادات');
-    };
+    });
 }
 document.querySelectorAll('#navLinks a').forEach(a=>
     a.addEventListener('click',()=>{
@@ -2054,6 +2054,13 @@ document.addEventListener('click',event=>{
     if(navMenu&&menuButton&&!navMenu.contains(event.target)&&!menuButton.contains(event.target)){
         navMenu.classList.remove('active');
         menuButton.setAttribute('aria-expanded','false');
+    }
+});
+document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&navMenu&&menuButton){
+        navMenu.classList.remove('active');
+        menuButton.setAttribute('aria-expanded','false');
+        menuButton.focus();
     }
 });
 
@@ -2086,8 +2093,9 @@ if(notificationBtn){
     });
 }
 
-// Restore the floating greeting emoji on every storefront page.
-ensureKissCornerButton();
+// The floating greeting emoji is intentionally disabled on the storefront.
+const floatingGreetingTools=$('#rimaGreetingTools');
+if(floatingGreetingTools)floatingGreetingTools.remove();
 
 // Reveal animation is opt-in: if this script or its dependencies fail, the page stays visible.
 document.documentElement.classList.add('js-reveal');
