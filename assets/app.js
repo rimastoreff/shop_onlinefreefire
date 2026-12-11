@@ -1100,7 +1100,15 @@ function showAccountPurchase(a){
             });
         }
     };
-    form.querySelectorAll('[name=option]').forEach(r=>r.onchange=sync);
+    form.querySelectorAll('[name=option]').forEach(r=>r.onchange=()=>{
+        sync();
+        const selected=form.querySelector('[name=option]:checked')?.value||'';
+        const nextStep=['diamonds','membership'].includes(selected)?$('#playerArea')
+            :['orange','inwi'].includes(selected)?$('#rechargeArea'):null;
+        if(nextStep&&!nextStep.classList.contains('hidden')){
+            window.setTimeout(()=>nextStep.scrollIntoView({behavior:'smooth',block:'nearest'}),90);
+        }
+    });
     sync();
 
     $('#addRecharge').onclick=()=>{
