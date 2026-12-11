@@ -205,6 +205,37 @@
         'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
         'https://unpkg.com/@supabase/supabase-js@2'
     ];
+
     function loadApp(){
         var app = document.createElement('script');
-        app.src = 'assets/app.js?v=20261212-97
+        app.src = 'assets/app.js?v=20261212-98';
+        app.async = false;
+        app.onerror = function(){
+            console.error('RIMA STORE: تعذر تحميل ملف وظائف الموقع.');
+        };
+        document.body.appendChild(app);
+    }
+
+    function loadSupabase(index){
+        if (window.supabase && typeof window.supabase.createClient === 'function') {
+            loadApp();
+            return;
+        }
+        if (index >= cdns.length) {
+            // Keep navigation and storefront interactions available even if
+            // the optional Supabase CDN is temporarily unreachable.
+            loadApp();
+            return;
+        }
+        var script = document.createElement('script');
+        script.src = cdns[index];
+        script.onload = loadApp;
+        script.onerror = function(){ loadSupabase(index + 1); };
+        document.head.appendChild(script);
+    }
+
+    loadSupabase(0);
+})();
+</script>
+</body>
+</html>
