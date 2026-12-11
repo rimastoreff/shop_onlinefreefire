@@ -5331,3 +5331,39 @@ body.purchase-page-open{overflow:hidden!important}
  .account-purchase-content #accountOrder input,
  .account-purchase-content #accountOrder select{font-size:14px!important;min-width:0!important}
 }
+
+
+/* RIMA Store purchase flow refresh: clean account cards and guided two-step checkout. */
+.rima-account-teaser .account-card-body{gap:13px!important}
+.rima-account-teaser .account-card-body>.primary-button{width:100%;min-height:48px;border-radius:14px}
+.rima-purchase-heading{margin-bottom:18px}
+.rima-order-account-chip{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px;padding:13px 15px;border:1px solid #eadfed;border-radius:15px;background:linear-gradient(135deg,#fff,#faf5fc);text-align:right}
+.rima-order-account-chip span{color:#80698a;font-size:12px;font-weight:700}
+.rima-order-account-chip strong{color:#493653;font-size:14px}
+.rima-method-step{padding:18px!important;border:1px solid #eadfed!important;border-radius:20px!important;background:#fff!important;box-shadow:0 8px 24px rgba(65,43,73,.055)}
+.rima-method-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin-top:15px}
+.rima-method-grid .purchase-choice{display:flex!important;align-items:center!important;min-height:76px!important;padding:15px!important;border:1px solid #eadfed!important;border-radius:16px!important;background:#fff!important;cursor:pointer}
+.rima-method-grid .purchase-choice:has(input:checked){border-color:#a77ab8!important;background:#fbf6fd!important;box-shadow:0 0 0 3px rgba(167,122,184,.12)!important}
+.rima-method-grid .purchase-choice>span{display:flex;flex-direction:column;gap:6px}
+.rima-method-grid .purchase-choice small{color:#80658d;font-weight:800}
+.rima-purchase-details-step{display:flex;flex-direction:column;gap:14px}
+.rima-selected-summary{padding:16px;border:1px solid #e9ddec;border-radius:18px;background:linear-gradient(145deg,#fff,#faf6fc)}
+.rima-summary-label{display:block;color:#80658d;font-size:11px;font-weight:800;margin-bottom:5px}
+#selectedPurchaseSummary>strong{display:block;color:#493653;font-size:18px}
+.rima-summary-meta{display:flex;flex-wrap:wrap;gap:9px 18px;margin-top:10px;color:#75627e;font-size:13px}
+.rima-summary-meta b{color:#493653}
+.rima-change-method{margin-top:13px;padding:8px 12px;border:1px solid #dfd0e5;border-radius:11px;background:#fff;color:#79568b;font:800 12px Cairo,sans-serif;cursor:pointer}
+.rima-player-card{display:block!important;padding:18px!important;border:1px solid #e7d9ed!important;border-radius:18px!important;background:#fbf7fd!important}
+.rima-player-card .player-copy-row{margin-top:13px;padding:12px;border:1px dashed #cbb4d6;border-radius:13px;background:#fff}
+.rima-player-card .player-copy-row strong{font-size:20px;letter-spacing:1px;color:#493653}
+.rima-quantity-summary{margin-top:12px;padding:11px 13px;border-radius:12px;background:#f0e8f4;color:#654b73;font-weight:800;font-size:13px}
+.rima-code-warning{margin:10px 0 15px;padding:12px 14px;border:1px solid #f0dfbd;border-radius:13px;background:#fffaf0;color:#77551f;font-size:12px;line-height:1.9;font-weight:700}
+.rima-purchase-details-step .purchase-contact-block{margin-top:0}
+.rima-purchase-details-step .purchase-footer{position:static!important;margin-top:0!important}
+@media(max-width:600px){
+ .rima-method-grid{grid-template-columns:minmax(0,1fr)!important}
+ .rima-method-grid .purchase-choice{min-height:66px!important}
+ .rima-order-account-chip{align-items:flex-start;flex-direction:column;gap:5px}
+ .rima-summary-meta{flex-direction:column;gap:6px}
+ .rima-player-card .player-copy-row{flex-wrap:wrap}
+}
