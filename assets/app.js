@@ -1589,7 +1589,7 @@ async function loadNotifications(){
 
     const renderItem=n=>{
         const unread=!n.is_read;
-        const label=unread?'<span class="notification-new"><i aria-hidden="true"></i> جديد</span>':'<span class="notification-read-label">✓ تمت القراءة</span>';
+        const label=unread?'<span class="notification-new"><i aria-hidden="true"></i> جديد</span>':'<span class="notification-read-label">✓ تم الاطلاع</span>';
         const parsedDate=n.created_at?new Date(n.created_at):null;
         const date=n.created_at?esc(parsedDate&&!Number.isNaN(parsedDate.getTime())?parsedDate.toLocaleString('ar-MA',{dateStyle:'full',timeStyle:'short'}):n.created_at):'التاريخ غير متوفر';
         const dateMarkup=`<div class="rima-notice-date"><span aria-hidden="true">◷</span><span>${date}</span></div>`;
@@ -1667,7 +1667,7 @@ async function loadNotifications(){
         card.dataset.readMarked='1';
         card.classList.remove('announcement-unread','notification-unread');
         const fresh=card.querySelector('.notification-new');
-        if(fresh)fresh.replaceWith(Object.assign(document.createElement('span'),{className:'notification-read-label',textContent:'✓ تمت القراءة'}));
+        if(fresh)fresh.replaceWith(Object.assign(document.createElement('span'),{className:'notification-read-label',textContent:'✓ تم الاطلاع'}));
         refreshNotifications();
     };
     list.addEventListener('click',e=>{
