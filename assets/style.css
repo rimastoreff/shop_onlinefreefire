@@ -5750,3 +5750,68 @@ body.dark-mode .account-purchase-content .rima-auto-scroll-notice:hover{backgrou
 @media(prefers-reduced-motion:reduce){
  .rima-detail-auto-scroll-notice,.account-purchase-content .rima-auto-scroll-notice{transition:none!important}
 }
+
+
+/* RIMA premium mauve-and-gold frame — account details scroll button + account cards */
+.rima-detail-auto-scroll-notice{
+  border:2px solid #c9a04b!important;
+  border-radius:16px!important;
+  background:linear-gradient(115deg,#49305f 0%,#69417f 52%,#80518f 100%)!important;
+  color:#fff8e8!important;
+  box-shadow:inset 0 0 0 1px rgba(255,239,190,.12),0 4px 13px rgba(73,48,95,.18)!important;
+}
+.rima-detail-auto-scroll-notice b{color:#fff8e8!important;font-weight:900!important}
+.rima-detail-auto-scroll-notice .rima-auto-scroll-arrow{
+  border:1px solid #d8b45f!important;
+  border-radius:10px!important;
+  background:linear-gradient(145deg,#f6df9d,#d9b45d)!important;
+  color:#49305f!important;
+}
+.rima-detail-auto-scroll-notice:before{
+  background:linear-gradient(180deg,#f2d78f,#c99c43)!important;
+  width:4px!important;height:21px!important;border-radius:8px!important;
+}
+.rima-detail-auto-scroll-notice:hover{
+  border-color:#e0bd69!important;
+  background:linear-gradient(115deg,#56366f 0%,#74498b 52%,#8d5c9d 100%)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,239,190,.18),0 5px 15px rgba(73,48,95,.23)!important;
+}
+body.dark-mode .rima-detail-auto-scroll-notice{
+  border-color:#c9a04b!important;
+  background:linear-gradient(115deg,#30203e,#4b2d5c 55%,#624071)!important;
+  color:#fff8e8!important;
+}
+body.dark-mode .rima-detail-auto-scroll-notice .rima-auto-scroll-arrow{
+  border-color:#d8b45f!important;
+  background:linear-gradient(145deg,#f6df9d,#d9b45d)!important;
+  color:#49305f!important;
+}
+
+/* Matching premium frame for every account tile in the catalogue */
+.dynamic-account-grid .account-showcase-card,
+.dynamic-account-grid .account-card,
+.rima-account-teaser .account-showcase-card{
+  border:2px solid #c9a04b!important;
+  border-radius:19px!important;
+  background:linear-gradient(145deg,#fff 0%,#fcf7ff 100%)!important;
+  box-shadow:inset 0 0 0 2px rgba(121,79,143,.10),0 7px 20px rgba(73,48,95,.10)!important;
+  overflow:hidden!important;
+}
+.dynamic-account-grid .account-showcase-card:hover,
+.dynamic-account-grid .account-card:hover,
+.rima-account-teaser .account-showcase-card:hover{
+  border-color:#dfbd70!important;
+  box-shadow:inset 0 0 0 2px rgba(121,79,143,.14),0 10px 25px rgba(73,48,95,.16)!important;
+}
+body.dark-mode .dynamic-account-grid .account-showcase-card,
+body.dark-mode .dynamic-account-grid .account-card,
+body.dark-mode .rima-account-teaser .account-showcase-card{
+  border-color:#b99552!important;
+  background:linear-gradient(145deg,#302638 0%,#382b43 100%)!important;
+  box-shadow:inset 0 0 0 2px rgba(205,174,225,.10),0 7px 20px rgba(0,0,0,.22)!important;
+}
+@media(max-width:600px){
+  .dynamic-account-grid .account-showcase-card,
+  .dynamic-account-grid .account-card,
+  .rima-account-teaser .account-showcase-card{border-radius:15px!important}
+}
