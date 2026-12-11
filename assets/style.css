@@ -5834,3 +5834,44 @@ body.dark-mode .rima-help-step{background:linear-gradient(120deg,#302638,#392d43
 body.dark-mode .rima-help-step-icon{background:#493953;border-color:#725c80;color:#f1e5f8}
 body.dark-mode .rima-help-step strong{color:#f5edf8}
 @media(max-width:560px){.rima-help-panel{padding-top:4px}.rima-help-step{padding:11px;gap:10px}.rima-help-step-icon{flex-basis:38px;width:38px;height:38px}.rima-help-step p{font-size:11px}.rima-help-contact{min-height:43px}}
+
+
+/* RIMA premium order success confirmation */
+.rima-order-success{padding:8px 2px 2px;text-align:center;color:var(--text,#42364e)}
+.rima-success-emblem{display:grid;place-items:center;width:76px;height:76px;margin:4px auto 12px;border:1px solid #d9c18a;border-radius:25px;background:linear-gradient(145deg,#fff8e5,#f1e2bd);box-shadow:0 9px 24px rgba(130,99,43,.13);transform:rotate(-3deg)}
+.rima-success-emblem span{display:grid;place-items:center;width:49px;height:49px;border-radius:17px;background:linear-gradient(145deg,#6e4b83,#49305f);color:#fff8e8;font-size:29px;font-weight:900;transform:rotate(3deg)}
+.rima-success-kicker{display:block;margin-bottom:5px;color:#a4864b;font-size:10px;font-weight:900;letter-spacing:2px}
+.rima-order-success h2{margin:0 0 7px;color:var(--text,#42364e);font-size:22px;font-weight:900}
+.rima-success-lead{max-width:340px;margin:0 auto 13px;color:var(--muted,#817487);font-size:12px;line-height:1.9}
+.rima-success-status{display:inline-flex;align-items:center;gap:8px;margin:0 auto 16px;padding:8px 14px;border:1px solid #e8d8ae;border-radius:999px;background:#fff9e9;color:#80622b;font-size:12px;font-weight:900}
+.rima-success-status-dot{width:8px;height:8px;border-radius:50%;background:#c99d42;box-shadow:0 0 0 4px rgba(201,157,66,.13)}
+.rima-success-order-box{padding:14px 15px;border:1px solid #e4d7e9;border-radius:18px;background:linear-gradient(140deg,#fcf8fd,#f5edf8);text-align:center}
+.rima-success-order-box>span{display:block;color:#85718e;font-size:11px;font-weight:800}
+.rima-success-order-number{margin:7px 0 9px;color:#49305f;font-size:25px;font-weight:900;letter-spacing:1.3px;overflow-wrap:anywhere}
+.rima-copy-order{min-height:34px;padding:6px 13px;border:1px solid #d9c8e2;border-radius:10px;background:#fff;color:#6e4b83;font:800 11px inherit;cursor:pointer}
+.rima-copy-order.is-copied{border-color:#b9d8c3;background:#eff8f1;color:#39764b}
+.rima-success-next-step{display:flex;align-items:flex-start;gap:10px;margin:13px 0;padding:11px 12px;border:1px solid #e9e2ed;border-radius:13px;background:var(--surface,#fff);text-align:right}
+.rima-success-next-icon{display:grid;place-items:center;flex:0 0 23px;width:23px;height:23px;border-radius:50%;background:#eee5f3;color:#76518c;font-size:13px;font-weight:900}
+.rima-success-next-step p{margin:0;color:var(--muted,#817487);font-size:11px;line-height:1.9}
+.rima-success-proof-note{margin:0 0 12px;padding:10px 12px;border:1px solid #ecd9b7;border-radius:12px;background:#fff9ef;color:#80602e;font-size:11px;line-height:1.8;text-align:right}
+.rima-success-track{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin-top:13px;border:1px solid #c9a04b!important;border-radius:14px!important;background:linear-gradient(110deg,#49305f,#80518f)!important;color:#fff8e8!important;font-weight:900!important;box-shadow:0 6px 16px rgba(73,48,95,.16)}
+.rima-success-track span{font-size:18px;transition:transform .2s}
+.rima-success-track:hover span{transform:translateX(-3px)}
+.rima-success-footer{margin:12px 0 0;color:#a092a7;font-size:9px;font-weight:700;letter-spacing:.4px}
+body.dark-mode .rima-order-success{color:#f4edf7}
+body.dark-mode .rima-order-success h2{color:#f7effa}
+body.dark-mode .rima-success-emblem{border-color:#a98b50;background:linear-gradient(145deg,#493d2a,#382e42)}
+body.dark-mode .rima-success-status{border-color:#79633c;background:#393123;color:#f0d89d}
+body.dark-mode .rima-success-order-box{border-color:#5d4a68;background:linear-gradient(140deg,#352a3d,#302638)}
+body.dark-mode .rima-success-order-number{color:#f1ddff}
+body.dark-mode .rima-copy-order{border-color:#655273;background:#403348;color:#f1e5f8}
+body.dark-mode .rima-success-next-step{border-color:#55465e;background:#302638}
+body.dark-mode .rima-success-next-icon{background:#493953;color:#f1e5f8}
+body.dark-mode .rima-success-proof-note{border-color:#705b3d;background:#393123;color:#f0d89d}
+@media(max-width:480px){
+ .rima-order-success{padding-inline:0}
+ .rima-success-emblem{width:68px;height:68px;border-radius:22px}
+ .rima-success-emblem span{width:44px;height:44px;font-size:26px}
+ .rima-order-success h2{font-size:19px}
+ .rima-success-order-number{font-size:22px}
+}
