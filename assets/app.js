@@ -1956,8 +1956,9 @@ async function loadNotifications(){
                 (n.admin_note?'<div class="rima-notice-admin-message"><strong>رسالة الإدارة</strong><p>'+esc(n.admin_note)+'</p></div>':'')+'</div>'+
                 dateMarkup+'<div class="rima-notice-actions">'+(accepted?'<a class="announcement-open" href="#reservations">عرض حساباتي المحجوزة ←</a>':'')+'</div></article>';
         }
-        return `<article class="status-card notification-card notification-order rima-notice-card rima-notice-order ${unread?'notification-unread':''} ${rejected?'order-rejected':accepted?'order-accepted':''}" data-notification-kind="orders" data-notification-id="${esc(n.id)}">
-            <div class="rima-notice-card-top"><span class="rima-notice-icon rima-notice-order-icon" aria-hidden="true">♧</span><div class="rima-notice-top-copy"><span class="notification-kind">تحديث الطلب</span><small>RIMA STORE</small></div><div class="rima-order-labels">${statusMarkup}${label}</div></div>
+        const waiting=n.event_type==='waiting_reminder';
+        return `<article class="status-card notification-card notification-order rima-notice-card rima-notice-order ${unread?'notification-unread':''} ${rejected?'order-rejected':accepted?'order-accepted':'order-pending'}" data-notification-kind="orders" data-notification-id="${esc(n.id)}">
+            <div class="rima-notice-card-top"><span class="rima-notice-icon rima-notice-order-icon" aria-hidden="true">♧</span><div class="rima-notice-top-copy"><span class="notification-kind">${waiting?'تذكير بخصوص الطلب':'تحديث الطلب'}</span><small>RIMA STORE</small></div><div class="rima-order-labels">${waiting?'<span class="rima-order-status">◷ قيد المراجعة</span>':statusMarkup}${label}</div></div>
             <div class="rima-notice-card-content">
                 <h3>${esc(n.title)}</h3>
                 <p class="rima-notice-message">${esc(n.message||'يوجد تحديث جديد بخصوص طلبك.')}</p>
