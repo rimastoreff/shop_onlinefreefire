@@ -7553,3 +7553,56 @@ body.dark-mode #accountReservationForm .rima-selected-summary .rima-summary-meta
 .reserve-proof-upload .proof-upload-copy,
 .reserve-proof-upload .proof-upload-icon,
 .reserve-proof-upload .proof-upload-action{pointer-events:none!important}
+
+
+/* V21.19 — branded confirmation dialog for optional reservation proof */
+.rima-proof-confirm-overlay{
+ position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;
+ padding:18px;background:rgba(20,17,27,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+ opacity:1;transition:opacity .16s ease;box-sizing:border-box;
+}
+.rima-proof-confirm-overlay.is-closing{opacity:0}
+.rima-proof-confirm-card{
+ position:relative;isolation:isolate;width:min(100%,470px);overflow:hidden;box-sizing:border-box;
+ padding:30px 25px 21px;border:1px solid rgba(197,164,91,.8);border-radius:27px;
+ background:linear-gradient(145deg,#fffaff 0%,#fff 48%,#f7f1fb 100%);
+ color:#45364f;text-align:center;box-shadow:0 24px 75px rgba(13,10,20,.34),inset 0 0 0 4px rgba(224,207,236,.35);
+ animation:rimaProofDialogIn .24s cubic-bezier(.2,.8,.2,1) both;
+}
+.rima-proof-confirm-glow{position:absolute;z-index:-1;top:-95px;left:50%;width:250px;height:190px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(213,184,230,.48),transparent 70%);pointer-events:none}
+.rima-proof-confirm-icon{
+ width:72px;height:72px;margin:0 auto 13px;display:grid;place-items:center;position:relative;
+ border:1px solid #d5c18c;border-radius:23px;background:linear-gradient(145deg,#fff8e5,#f1e6f8);
+ color:#8b6a34;box-shadow:0 8px 22px rgba(111,82,126,.14),inset 0 0 0 4px rgba(255,255,255,.72)
+}
+.rima-proof-confirm-icon span{font-size:35px;line-height:1}
+.rima-proof-confirm-icon b{position:absolute;right:8px;top:7px;width:21px;height:21px;display:grid;place-items:center;border-radius:50%;background:#8a6aa0;color:white;font-size:13px}
+.rima-proof-confirm-brand{display:block;color:#92739f;font-size:10px;font-weight:1000;letter-spacing:2px}
+.rima-proof-confirm-card h2{margin:10px 0 9px;font-size:21px;line-height:1.6;font-weight:1000;color:#493653}
+.rima-proof-confirm-card>p{max-width:370px;margin:0 auto;color:#716579;font-size:14px;line-height:2}
+.rima-proof-confirm-note{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px 0 20px;padding:11px 12px;border:1px solid #e6d9b6;border-radius:14px;background:linear-gradient(110deg,#fff9e9,#f8f4fb);color:#796b50;font-size:11px;line-height:1.8}
+.rima-proof-confirm-note span{font-size:16px;color:#9b7c3d}
+.rima-proof-confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.rima-proof-confirm-actions button{min-height:49px;border-radius:14px;font-family:inherit;font-size:14px;font-weight:1000;cursor:pointer;transition:transform .15s ease,filter .15s ease}
+.rima-proof-confirm-actions button:active{transform:scale(.97)}
+.rima-proof-confirm-yes{border:1px solid #b99b54;background:linear-gradient(115deg,#7a5b91,#a17ab1 52%,#b79665);color:#fff;box-shadow:0 7px 17px rgba(119,85,140,.22)}
+.rima-proof-confirm-yes span{margin-inline-start:6px;color:#fff2c9}
+.rima-proof-confirm-no{border:1px solid #ded4e4;background:linear-gradient(145deg,#fff,#f5f0f8);color:#685b70}
+.rima-proof-confirm-footer{display:block;margin-top:18px;color:#a18da7;font-size:10px;font-weight:800}
+.rima-proof-confirm-footer i{margin-inline-start:5px;color:#b79554;font-style:normal}
+body.rima-proof-confirm-open{overflow:hidden}
+@keyframes rimaProofDialogIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+body.dark-mode .rima-proof-confirm-card{background:linear-gradient(145deg,#292331,#211f29 55%,#30283a);color:#f0e8f3;border-color:#a58b58;box-shadow:0 24px 75px rgba(0,0,0,.55),inset 0 0 0 4px rgba(157,128,177,.12)}
+body.dark-mode .rima-proof-confirm-card h2{color:#f2e8f7}
+body.dark-mode .rima-proof-confirm-card>p{color:#d0c4d5}
+body.dark-mode .rima-proof-confirm-note{background:linear-gradient(110deg,#383124,#30283a);border-color:#766541;color:#e0d2af}
+body.dark-mode .rima-proof-confirm-no{background:#39313f;border-color:#65576d;color:#eee4f2}
+@media(max-width:480px){
+ .rima-proof-confirm-card{padding:25px 17px 18px;border-radius:23px}
+ .rima-proof-confirm-icon{width:64px;height:64px;border-radius:20px}
+ .rima-proof-confirm-card h2{font-size:18px}
+ .rima-proof-confirm-card>p{font-size:13px}
+ .rima-proof-confirm-actions{gap:9px}
+ .rima-proof-confirm-actions button{min-height:47px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.rima-proof-confirm-card{animation:none}.rima-proof-confirm-overlay{transition:none}}
