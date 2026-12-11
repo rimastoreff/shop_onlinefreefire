@@ -7246,3 +7246,78 @@ body.dark-mode .rima-header-sparkle .rima-crown-base{
     flex-basis:30px!important;width:30px!important;height:30px!important;
   }
 }
+
+
+/* V21.20 — gold button and complete reserved-account details modal */
+.rima-reserved-account-detail-btn{
+  display:block;width:100%;margin:16px 0 2px;padding:13px 16px;
+  border:1px solid #c99a35!important;border-radius:13px!important;
+  background:linear-gradient(135deg,#fff4cc 0%,#f2d27b 48%,#dfb34f 100%)!important;
+  color:#65430c!important;font-weight:900!important;font-size:14px!important;
+  box-shadow:0 4px 13px rgba(174,128,36,.19),inset 0 1px 0 rgba(255,255,255,.8)!important;
+  cursor:pointer;
+}
+.rima-reserved-account-detail-btn:active{transform:scale(.985)}
+.rima-reserved-detail-overlay{
+  position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;
+  padding:18px;background:rgba(25,18,31,.68);backdrop-filter:blur(5px);
+}
+.rima-reserved-detail-modal{
+  width:min(620px,100%);max-height:88vh;overflow:auto;position:relative;
+  padding:18px;border:1px solid #e8d8ee;border-radius:20px;
+  background:#fffafd;color:#42364e;box-shadow:0 18px 60px rgba(22,12,30,.3);
+}
+.rima-reserved-detail-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.rima-reserved-detail-head h2{margin:0;color:#76508f;font-size:18px;font-weight:900}
+.rima-reserved-detail-close{
+  width:36px;height:36px;border:0;border-radius:50%;background:#f2eaf5;color:#68477e;
+  font-size:25px;line-height:1;cursor:pointer;
+}
+.rima-reserved-detail-modal>h3{margin:8px 0 14px;font-size:19px}
+.rima-reserved-detail-main-photo{
+  display:block;width:100%;max-height:340px;object-fit:contain;background:#f7f1f8;
+  border:1px solid #eadfed;border-radius:14px;
+}
+.rima-reserved-detail-no-photo{
+  padding:35px 12px;text-align:center;border-radius:14px;background:#f7f1f8;color:#887795;
+}
+.rima-reserved-detail-gallery{display:flex;gap:9px;overflow-x:auto;padding:11px 1px}
+.rima-reserved-detail-gallery button{
+  flex:0 0 76px;width:76px;height:76px;padding:3px;border:1px solid #dfcde8;
+  border-radius:10px;background:#fff;cursor:pointer;
+}
+.rima-reserved-detail-gallery img{width:100%;height:100%;object-fit:cover;border-radius:7px}
+.rima-reserved-detail-section{
+  margin-top:14px;padding:13px;border:1px solid #eadfed;border-radius:13px;background:#fff;
+}
+.rima-reserved-detail-section h4{margin:0 0 7px;color:#80549a;font-size:13px}
+.rima-reserved-detail-section p{margin:0;line-height:1.9;white-space:pre-wrap;font-size:13px}
+.rima-reserved-detail-section video{display:block;width:100%;max-height:340px;border-radius:11px;background:#17131a}
+.rima-reserved-detail-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.rima-reserved-detail-meta>div{
+  flex:1 1 120px;padding:11px;border:1px solid #eadfed;border-radius:12px;background:#f9f4fb;
+}
+.rima-reserved-detail-meta small,.rima-reserved-detail-meta strong{display:block}
+.rima-reserved-detail-meta small{color:#8b7a96;font-size:10px;margin-bottom:5px}
+.rima-reserved-detail-meta strong{font-size:13px}
+.rima-reserved-detail-close-bottom{
+  display:block;width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;
+  background:#80549a;color:#fff;font-weight:800;cursor:pointer;
+}
+body.dark-mode .rima-reserved-detail-modal{
+  background:#211b28;color:#f3eaf8;border-color:#51405d;
+}
+body.dark-mode .rima-reserved-detail-head h2,
+body.dark-mode .rima-reserved-detail-section h4{color:#d9b2ed}
+body.dark-mode .rima-reserved-detail-close{background:#3a2d43;color:#ead7f5}
+body.dark-mode .rima-reserved-detail-section,
+body.dark-mode .rima-reserved-detail-meta>div{background:#2b2332;border-color:#4b3b55}
+body.dark-mode .rima-reserved-detail-meta small{color:#b7a5c1}
+body.dark-mode .rima-reserved-detail-main-photo,
+body.dark-mode .rima-reserved-detail-no-photo{background:#302638;border-color:#4b3b55}
+body.dark-mode .rima-reserved-detail-gallery button{background:#2b2332;border-color:#5a4567}
+@media(max-width:480px){
+  .rima-reserved-detail-overlay{padding:10px}
+  .rima-reserved-detail-modal{padding:14px;border-radius:16px;max-height:90vh}
+  .rima-reserved-detail-main-photo{max-height:260px}
+}
