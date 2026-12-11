@@ -2885,3 +2885,116 @@ a,button,[role="button"],input[type="submit"]{
   .category-picker-page .gender-choice-card{min-height:190px!important;padding:12px 5px 10px!important}
   .category-picker-page .gender-choice-card p{font-size:9px!important}
 }
+
+
+/* V18.0 — responsive purchase form, readable on small and tall phones */
+#accountOrder #playerArea.hidden,
+#accountOrder #proofArea.hidden,
+#accountOrder #rechargeArea.hidden,
+#accountOrder #paymentInfo.hidden{display:none!important}
+#accountOrder #playerArea:not(.hidden){
+  display:block!important;
+  border:2px solid #a9c8ee!important;
+  border-radius:16px!important;
+  background:linear-gradient(145deg,#fafdff,#eef6ff)!important;
+  box-shadow:0 8px 22px rgba(79,133,194,.13)!important;
+  animation:playerPanelReveal .32s ease both!important;
+}
+@keyframes playerPanelReveal{
+  from{opacity:0;transform:translateY(9px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+#accountOrder .player-id-heading b{font-size:14px!important;color:#244b78!important}
+#accountOrder .player-id-heading small{font-size:11px!important;color:#55718f!important}
+#accountOrder .player-copy-row{
+  border:1.5px solid #b9d2ef!important;
+  background:#fff!important;
+}
+#accountOrder .player-copy-row strong{
+  color:#173f70!important;
+  font-size:clamp(20px,3vw,26px)!important;
+  letter-spacing:1.2px!important;
+}
+#accountOrder .player-id-panel>p{
+  color:#45617f!important;font-size:11px!important;
+}
+@media(max-width:680px){
+  .modal:has(#accountOrder){
+    padding:env(safe-area-inset-top,6px) 6px env(safe-area-inset-bottom,6px)!important;
+    align-items:flex-start!important;
+    overflow-y:auto!important;
+  }
+  .modal-box:has(#accountOrder){
+    width:100%!important;max-width:100%!important;
+    height:auto!important;min-height:0!important;
+    max-height:calc(100dvh - env(safe-area-inset-top,6px) - env(safe-area-inset-bottom,6px) - 12px)!important;
+    overflow-y:auto!important;overflow-x:hidden!important;
+    padding:15px 12px 13px!important;
+    border-radius:19px!important;
+  }
+  .modal-box:has(#accountOrder) #modalContent{
+    display:flex!important;flex-direction:column!important;
+    gap:9px!important;max-height:none!important;overflow:visible!important;
+  }
+  #accountOrder{
+    display:flex!important;flex-direction:column!important;
+    gap:10px!important;min-height:0!important;
+  }
+  .purchase-layout{
+    display:flex!important;flex-direction:column!important;
+    gap:9px!important;min-height:0!important;
+  }
+  .purchase-col{gap:9px!important}
+  .purchase-block,.purchase-extra-col .proof-field,.purchase-extra-col .player-id-panel{
+    padding:11px!important;border-radius:14px!important;
+  }
+  .purchase-modal-head h2{font-size:clamp(19px,5vw,23px)!important}
+  .purchase-modal-head p{font-size:12px!important;overflow-wrap:anywhere}
+  .purchase-steps{gap:5px!important}
+  .purchase-steps span{font-size:clamp(9px,2.8vw,11px)!important;padding:5px 3px!important}
+  .purchase-contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  #accountOrder .purchase-contact-grid input,
+  #accountOrder .purchase-contact-grid select{
+    height:42px!important;font-size:12px!important;min-width:0!important;
+  }
+  .purchase-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  #accountOrder .purchase-choice{min-height:58px!important;padding:8px!important}
+  #accountOrder .purchase-choice b{font-size:11px!important}
+  #accountOrder .purchase-choice small{font-size:10px!important}
+  #accountOrder .player-id-heading{gap:8px!important}
+  #accountOrder .player-id-heading b{font-size:13px!important}
+  #accountOrder .player-id-heading small{font-size:10px!important}
+  #accountOrder .player-copy-row{grid-template-columns:minmax(0,1fr) auto!important}
+  #accountOrder .player-copy-row strong{font-size:clamp(19px,5vw,24px)!important}
+  #accountOrder #copyPlayer{width:auto!important;min-height:40px!important;font-size:11px!important}
+  #accountOrder .proof-upload-card{
+    grid-template-columns:36px minmax(0,1fr) auto!important;
+    min-height:62px!important;padding:8px!important;
+  }
+  #accountOrder .proof-upload-icon{width:36px!important;height:36px!important}
+  #accountOrder .proof-upload-action{grid-column:auto!important;width:auto!important}
+  #accountOrder .proof-upload-copy strong{font-size:10px!important}
+  #accountOrder .proof-upload-copy small{font-size:9px!important}
+  #accountOrder .proof-hint{font-size:10px!important}
+  #accountOrder .purchase-footer{
+    display:flex!important;flex-direction:column!important;
+    gap:7px!important;padding-top:9px!important;
+  }
+  #accountOrder .purchase-submit{min-height:46px!important;font-size:13px!important}
+  #accountOrder .purchase-security{font-size:10px!important;text-align:center!important}
+}
+@media(max-width:380px){
+  .modal-box:has(#accountOrder){padding:12px 9px 11px!important}
+  .purchase-contact-grid{grid-template-columns:minmax(0,1fr)!important}
+  .purchase-choice-grid{grid-template-columns:minmax(0,1fr)!important}
+  #accountOrder .purchase-choice{min-height:51px!important}
+  #accountOrder .player-copy-row{grid-template-columns:minmax(0,1fr)!important}
+  #accountOrder #copyPlayer{width:100%!important}
+  #accountOrder .proof-upload-card{grid-template-columns:31px minmax(0,1fr)!important}
+  #accountOrder .proof-upload-icon{width:31px!important;height:31px!important}
+  #accountOrder .proof-upload-action{grid-column:1/-1!important;width:100%!important}
+}
+@media(max-height:560px) and (max-width:900px){
+  .modal:has(#accountOrder){align-items:flex-start!important}
+  .modal-box:has(#accountOrder){max-height:calc(100dvh - 8px)!important}
+}
