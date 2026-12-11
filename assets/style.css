@@ -6184,3 +6184,14 @@ body.dark-mode .reserve-proof-field{background:linear-gradient(145deg,#292232,#3
 body.dark-mode .reserve-proof-upload{background:#30283a!important;border-color:#655174!important}
 body.dark-mode .reserve-proof-upload.has-file{background:#24352f!important;border-color:#5a9870!important}
 body.dark-mode .reserve-proof-field .reserve-proof-error{background:#3c3325;border-color:#6d5930;color:#f4dca4}
+
+
+/* V14.15 — Orange/Inwi reservation recharge fields */
+.reserve-recharge-details{margin:14px 0;padding:16px;border:1px solid #e8deef;border-radius:16px;background:linear-gradient(140deg,#fffafd,#f7f3fc)}
+.reserve-recharge-details .field{margin:0 0 12px}
+.reserve-recharge-details .field:last-of-type{margin-bottom:5px}
+.reserve-recharge-details input,.reserve-recharge-details select{min-height:46px;border:1px solid #ded2e8;border-radius:12px;background:#fff;padding:11px 13px}
+.reserve-recharge-details input:focus,.reserve-recharge-details select:focus{outline:none;border-color:#a58bd1;box-shadow:0 0 0 3px rgba(165,139,209,.13)}
+.reserve-recharge-details input[dir="ltr"]{text-align:left;letter-spacing:1px}
+body.dark-mode .reserve-recharge-details{background:linear-gradient(140deg,#292232,#30263b);border-color:#51415f}
+body.dark-mode .reserve-recharge-details input,body.dark-mode .reserve-recharge-details select{background:#211b2a;color:#f4eafa;border-color:#594968}
