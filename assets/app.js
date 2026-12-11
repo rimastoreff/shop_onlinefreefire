@@ -644,7 +644,9 @@ $('#profileBtn').onclick=()=>{
 };
 function accountCard(a){
     const img=a.cover_image_url||'';
-    const reservationBadge=a.reservation_options?.enabled===true?'<span class="tag reservation-available">✦ الحجز متاح</span>':'';
+    const reservationBadge=a.reservation_options?.enabled===true
+        ?'<span class="tag reservation-available">✦ الحجز متاح</span>'
+        :'<span class="tag reservation-unavailable">✦ الحجز غير متاح</span>';
     return '<article class="dynamic-card account-showcase-card rima-account-teaser">'
         +(img?'<img src="'+esc(img)+'" alt="'+esc(a.title)+'" loading="lazy">':'<div class="account-card-placeholder">🎮</div>')
         +'<div class="account-card-body"><div class="account-card-top"><h3>'+esc(a.title)+'</h3>'
