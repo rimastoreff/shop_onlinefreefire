@@ -709,7 +709,9 @@ function accountCard(a){
         ?'<span class="tag reservation-available">✦ الحجز متاح</span>'
         :'<span class="tag reservation-unavailable">✦ الحجز غير متاح</span>';
     const createdAt=Date.parse(a.created_at||'');
-    const isNewAccount=Number.isFinite(createdAt)&&createdAt>0&&(Date.now()-createdAt)<(48*60*60*1000)&&(Date.now()>=createdAt);
+    const accountDate=new Date(createdAt);
+    const today=new Date();
+    const isNewAccount=Number.isFinite(createdAt)&&createdAt>0&&(Date.now()>=createdAt)&&accountDate.getFullYear()===today.getFullYear()&&accountDate.getMonth()===today.getMonth()&&accountDate.getDate()===today.getDate();
     const newAccountBadge=isNewAccount?'<span class="rima-new-account-badge">جديد <i aria-hidden="true">✦</i></span>':'';
     return '<article class="dynamic-card account-showcase-card rima-account-teaser">'
         +(img?'<img src="'+esc(img)+'" alt="'+esc(a.title)+'" loading="lazy">':'<div class="account-card-placeholder">🎮</div>')
