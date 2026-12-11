@@ -668,7 +668,7 @@ $('#profileBtn').onclick=()=>{
     if(!profile){showRegister();return;}
     openModal('<h2>حسابي</h2>'+
         '<div class="notice">اسم المتجر: <b>'+esc(profile.name)+'</b><br>الاختيار: <b>'+(profile.gender==='girl'?'بنت 🎀':'ولد ⚡')+'</b></div>'+
-        '<p class="muted">حجوزاتك المقبولة تبقى مرتبطة بحسابك وهذا الجهاز، حتى بعد تسجيل الخروج.</p>'+
+        '<p class="muted">تفاصيل الحجز تبقى مرتبطة بحساب المتجر، ويُخفى الحساب على نفس المتصفح الذي أرسل منه الطلب.</p>'+
         '<button id="openMyReservations" class="btn ghost" type="button">✦ حساباتي المحجوزة</button>'+
         '<button id="logout" class="btn ghost" type="button">تسجيل الخروج من هذا الجهاز</button>');
     $('#openMyReservations').onclick=()=>{closeModal();location.hash='#reservations';};
@@ -867,7 +867,7 @@ async function loadCustomerReservations(){
             '<div><small>Player ID</small><strong dir="ltr">'+esc(r.player_id)+'</strong></div>'+
             '<div><small>تاريخ القبول</small><strong>'+esc(r.reviewed_at||r.created_at||'—')+'</strong></div></div>'+
             (r.admin_note?'<p class="rima-reservation-admin-note">'+esc(r.admin_note)+'</p>':'')+
-            '<div class="rima-reservation-owner-message">هذا الحساب محجوز لك. لن يظهر ضمن الحسابات العادية على هذا الجهاز.</div></article>'
+            '<div class="rima-reservation-owner-message">تمت الموافقة على حجز هذا الحساب، وتجد تفاصيل الحجز محفوظة هنا.</div></article>'
         ).join(''):'<div class="rima-reservations-empty"><span>✧</span><h3>لا توجد حسابات محجوزة حالياً</h3><p>عند قبول أحد طلبات الحجز، سيظهر الحساب هنا.</p></div>';
     }catch(error){
         console.error('Could not load customer reservations:',error);
