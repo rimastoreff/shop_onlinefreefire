@@ -1022,7 +1022,10 @@ function showAccountPurchase(a){
             :'👑 عضوية '+(c.quantity||1)+' '+(c.period==='monthly'?'شهرية':'أسبوعية');
         const price=Number(c.price||((k==='orange'?a.price_orange:k==='inwi'?a.price_inwi:a.price)||0));
         const currency=c.currency||a.currency||'DH';
-        choices+='<label class="choice purchase-choice purchase-choice-'+k+'"><input type="radio" name="option" value="'+k+'" '+(pendingPaymentMethod===k?'checked':'')+' required><span><b>'+label+'</b><small>'+(price>0?money(price,currency):'الثمن حسب العرض')+'</small></span></label>';
+        const optionDetail=['diamonds','membership'].includes(k)
+            ?(k==='diamonds'?Number(c.quantity||0).toLocaleString('fr-MA')+' جوهرة':(c.quantity||1)+' عضوية '+(c.period==='monthly'?'شهرية':'أسبوعية'))
+            :(price>0?money(price,currency):'الثمن حسب العرض');
+        choices+='<label class="choice purchase-choice purchase-choice-'+k+'"><input type="radio" name="option" value="'+k+'" '+(pendingPaymentMethod===k?'checked':'')+' required><span><b>'+label+'</b><small>'+optionDetail+'</small></span></label>';
     }
     const playerId=String(a.player_id||a.target_player_id||'1455230212');
     openPurchasePage(
@@ -1082,7 +1085,8 @@ function showAccountPurchase(a){
         const quantityLabel=selected==='diamonds'?quantity.toLocaleString('fr-MA')+' جوهرة':selected==='membership'?quantity+' عضوية '+(cfg.period==='monthly'?'شهرية':'أسبوعية'):'';
         $('#selectedPurchaseSummary').innerHTML='<span class="rima-summary-label">الخدمة المطلوبة</span><strong>'+methodLabel+'</strong><div class="rima-summary-meta">'
             +(quantityLabel?'<span>الكمية المطلوبة: <b>'+quantityLabel+'</b></span>':'')
-            +'<span>المبلغ: <b>'+(price>0?money(price,currency):'حسب الاتفاق')+'</b></span></div>';
+            +(!needsPlayer?'<span>المبلغ: <b>'+(price>0?money(price,currency):'حسب الاتفاق')+'</b></span>':'')
+            +'</div>';
         $('#rimaQuantitySummary').textContent=quantityLabel?'الكمية المطلوبة: '+quantityLabel:'';
         methodStep.classList.add('hidden');detailsStep.classList.remove('hidden');
         $('#rimaPurchaseHeading').textContent='أكمل طلبك';
