@@ -2055,6 +2055,21 @@ async function refreshNotifications(){
         console.warn('Notification refresh failed',e);
     }
 }
+// Refresh the open customer notification center when the customer returns to the site.
+// This makes admin-side deletions visible without requiring a manual page reload.
+let lastNotificationPageSyncAt = 0;
+function syncOpenNotificationPage(){
+    if(!profile || location.hash.split('/')[0] !== '#notifications')return;
+    const now=Date.now();
+    if(now-lastNotificationPageSyncAt<1200)return;
+    lastNotificationPageSyncAt=now;
+    loadNotifications().catch(error=>console.warn('Notification page sync failed:',error));
+}
+document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden)syncOpenNotificationPage();
+});
+window.addEventListener('focus',syncOpenNotificationPage);
+
 async function route(){
     const accessOk=await checkAccess();
     if(!accessOk)return;
