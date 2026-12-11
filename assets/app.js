@@ -632,16 +632,19 @@ async function register(e){
     }
 }
 
-$('#profileBtn').onclick=()=>{
-    if(!profile){showRegister();return;}
-    openModal('<section class="rima-account-panel" dir="rtl">'+
-        '<div class="rima-account-panel-mark">R</div>'+
-        '<span class="rima-account-panel-kicker">RIMA STORE FF</span>'+
-        '<h2>حسابي</h2>'+
-        '<div class="rima-account-panel-info"><small>اسم الحساب</small><strong>'+esc(profile.name)+'</strong><small>القسم</small><strong>'+(profile.gender==='girl'?'حسابات البنات 🎀':'حسابات الشباب ⚡')+'</strong></div>'+
-        '<p class="rima-account-locked-note">تم حفظ حسابك على هذا الجهاز. لا يمكن تسجيل الخروج أو تغيير الاسم من داخل المتجر.</p>'+
-        '</section>');
-};
+const profileButton=$('#profileBtn');
+if(profileButton){
+    profileButton.onclick=()=>{
+        if(!profile){showRegister();return;}
+        openModal('<section class="rima-account-panel" dir="rtl">'+
+            '<div class="rima-account-panel-mark">R</div>'+
+            '<span class="rima-account-panel-kicker">RIMA STORE FF</span>'+
+            '<h2>حسابي</h2>'+
+            '<div class="rima-account-panel-info"><small>اسم الحساب</small><strong>'+esc(profile.name)+'</strong><small>القسم</small><strong>'+(profile.gender==='girl'?'حسابات البنات 🎀':'حسابات الشباب ⚡')+'</strong></div>'+
+            '<p class="rima-account-locked-note">تم حفظ حسابك على هذا الجهاز. لا يمكن تسجيل الخروج أو تغيير الاسم من داخل المتجر.</p>'+
+            '</section>');
+    };
+}
 function accountCard(a){
     const img=a.cover_image_url||'';
     const reservationBadge=a.reservation_options?.enabled===true
@@ -2093,9 +2096,10 @@ if(notificationBtn){
     });
 }
 
-// The floating greeting emoji is intentionally disabled on the storefront.
+// The greeting emoji is now a compact inline control beside reserved accounts.
 const floatingGreetingTools=$('#rimaGreetingTools');
 if(floatingGreetingTools)floatingGreetingTools.remove();
+$('#rimaKissInlineButton')?.addEventListener('click',()=>showKissMessage());
 
 // Reveal animation is opt-in: if this script or its dependencies fail, the page stays visible.
 document.documentElement.classList.add('js-reveal');
