@@ -198,50 +198,53 @@
     </div>
 </footer>
 
-<div id="modal" class="modal hidden"><div class="modal-box"><button class="close" id="closeModal" type="button">×</button><div id="modalContent"></div></div></div><div id="toast" class="toast"></div><script src="assets/config.js?v=20261210-8"></script>
+<div id="modal" class="modal hidden"><div class="modal-box"><button class="close" id="closeModal" type="button">×</button><div id="modalContent"></div></div></div><div id="toast" class="toast"></div><script src="assets/config.js?v=20261212-105"></script>
 <script>
 (function(){
-    var cdns = [
+    var cdns=[
         'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
         'https://unpkg.com/@supabase/supabase-js@2'
     ];
-    var cdnIndex = 0;
-    var appStarted = false;
+    var cdnIndex=0,appStarted=false,watchdog=null;
+
+    function revealPage(){
+        document.documentElement.classList.remove('js-reveal');
+        document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('show')});
+    }
 
     function loadApp(){
-        if(appStarted) return;
-        appStarted = true;
-        var app = document.createElement('script');
-        app.src = 'assets/app.js?v=20261212-104';
-        app.async = false;
-        app.onerror = function(){
-            console.error('RIMA STORE: تعذر تحميل ملف app.js');
-            document.documentElement.classList.remove('js-reveal');
-            document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('show')});
+        if(appStarted)return;
+        appStarted=true;
+        if(watchdog)clearTimeout(watchdog);
+        var script=document.createElement('script');
+        script.src='assets/app.js?v=20261212-105';
+        script.async=false;
+        script.onload=function(){console.info('RIMA STORE: storefront interactions script loaded');};
+        script.onerror=function(){
+            console.error('RIMA STORE: تعذر تحميل app.js');
+            revealPage();
         };
-        document.body.appendChild(app);
+        document.body.appendChild(script);
     }
 
     function trySupabase(){
-        if(window.supabase && typeof window.supabase.createClient === 'function'){
+        if(window.supabase&&typeof window.supabase.createClient==='function'){
             loadApp();
             return;
         }
-        if(cdnIndex >= cdns.length){
-            console.error('RIMA STORE: تعذر تحميل مكتبة Supabase من الخادمين');
-            loadApp();
-            return;
-        }
-        var script = document.createElement('script');
-        script.src = cdns[cdnIndex++];
-        script.onload = function(){
-            if(window.supabase && typeof window.supabase.createClient === 'function') loadApp();
+        if(cdnIndex>=cdns.length){loadApp();return;}
+        var script=document.createElement('script');
+        script.src=cdns[cdnIndex++];
+        script.onload=function(){
+            if(window.supabase&&typeof window.supabase.createClient==='function')loadApp();
             else trySupabase();
         };
-        script.onerror = trySupabase;
+        script.onerror=trySupabase;
         document.head.appendChild(script);
     }
 
+    // Never let a slow/blocked third-party CDN leave every storefront button inactive.
+    watchdog=setTimeout(loadApp,3500);
     trySupabase();
 })();
 </script>
