@@ -7433,3 +7433,60 @@ body.dark-mode .reserve-proof-field .proof-hint{background:#393321;color:#e4d4a5
  .reserve-proof-upload .proof-upload-icon{width:40px!important;height:40px!important}
  .reserve-proof-preview img{max-height:200px}
 }
+
+
+/* V21.17 — compact 2+1 reservation method layout and highlighted details title */
+#accountReservationForm .rima-method-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-template-areas:"diamonds orange" ". inwi"!important;
+ align-items:stretch!important;justify-items:stretch!important;gap:13px!important;
+}
+#accountReservationForm .rima-method-grid .reserve-method-diamonds{grid-area:diamonds!important}
+#accountReservationForm .rima-method-grid .reserve-method-orange{grid-area:orange!important}
+#accountReservationForm .rima-method-grid .reserve-method-inwi{
+ grid-area:inwi!important;justify-self:center!important;width:78%!important;
+ min-height:122px!important;
+}
+#accountReservationForm .rima-method-grid .reserve-method-choice{
+ min-height:132px!important;padding:15px 13px!important;gap:8px!important;
+}
+#accountReservationForm .rima-method-grid .reserve-method-choice .reserve-method-copy{padding-inline-start:29px!important}
+#accountReservationForm .rima-method-grid .reserve-method-choice .reserve-method-copy b{font-size:17px!important}
+#accountReservationForm .rima-method-grid .reserve-method-choice .reserve-method-copy small{font-size:11px!important;line-height:1.7!important}
+#accountReservationForm .rima-method-grid .reserve-method-choice .reserve-country-tag{font-size:10px!important;min-height:29px!important;padding:5px 9px!important}
+#accountReservationForm .rima-selected-summary{display:flex!important;flex-direction:column!important;gap:8px!important;padding:15px!important;border:1.5px solid #c9a44e!important;background:linear-gradient(130deg,#f5fbf5 0%,#fff9e9 100%)!important}
+#accountReservationForm .rima-reservation-summary-top{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;flex-wrap:wrap!important}
+#accountReservationForm .rima-detail-confirm-title{
+ display:inline-flex!important;align-items:center!important;gap:7px!important;
+ padding:7px 12px!important;border:1px solid #b9a04f!important;border-radius:12px!important;
+ background:linear-gradient(110deg,#254d3a,#38785a,#6c7040)!important;
+ color:#fff8df!important;font-size:12px!important;font-weight:1000!important;
+ box-shadow:0 4px 13px rgba(44,94,65,.18)!important;
+ animation:rimaConfirmGlow 2.8s ease-in-out infinite;
+}
+#accountReservationForm .rima-detail-confirm-title i{font-style:normal;color:#ffe49a;font-size:15px;animation:rimaConfirmSpark 2.2s ease-in-out infinite}
+#accountReservationForm .rima-reservation-summary-top .rima-summary-label{margin:0!important;color:#657d60!important;font-size:11px!important}
+#accountReservationForm .rima-selected-method-name{display:block!important;font-size:20px!important;line-height:1.55!important;color:#453354!important}
+#accountReservationForm .rima-selected-summary .rima-summary-meta{margin:0!important;color:#526b56!important}
+@keyframes rimaConfirmGlow{0%,100%{box-shadow:0 4px 13px rgba(44,94,65,.16);filter:saturate(1)}50%{box-shadow:0 5px 19px rgba(174,137,47,.3);filter:saturate(1.18)}}
+@keyframes rimaConfirmSpark{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(18deg) scale(1.18)}}
+body.dark-mode #accountReservationForm .rima-selected-summary{background:linear-gradient(130deg,#203328,#332b1c)!important;border-color:#9b8244!important}
+body.dark-mode #accountReservationForm .rima-reservation-summary-top .rima-summary-label{color:#c1d0b9!important}
+body.dark-mode #accountReservationForm .rima-selected-method-name{color:#eee3f4!important}
+body.dark-mode #accountReservationForm .rima-selected-summary .rima-summary-meta{color:#c8d8c5!important}
+@media(max-width:480px){
+ #accountReservationForm .rima-method-grid{gap:10px!important;margin-top:13px!important}
+ #accountReservationForm .rima-method-grid .reserve-method-choice{min-height:125px!important;padding:13px 10px!important;border-radius:17px!important}
+ #accountReservationForm .rima-method-grid .reserve-method-choice .reserve-method-copy{padding-inline-start:25px!important}
+ #accountReservationForm .rima-method-grid .reserve-method-choice .reserve-method-copy b{font-size:15px!important}
+ #accountReservationForm .rima-method-grid .reserve-method-choice .reserve-method-copy small{font-size:10px!important}
+ #accountReservationForm .rima-method-grid .reserve-method-choice .reserve-country-tag{font-size:9px!important;padding:4px 7px!important}
+ #accountReservationForm .rima-method-grid .reserve-method-inwi{width:78%!important;min-height:116px!important}
+ #accountReservationForm .rima-reservation-summary-top{align-items:flex-start!important}
+ #accountReservationForm .rima-detail-confirm-title{font-size:11px!important;padding:7px 9px!important}
+ #accountReservationForm .rima-selected-method-name{font-size:18px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #accountReservationForm .rima-detail-confirm-title,
+ #accountReservationForm .rima-detail-confirm-title i{animation:none!important}
+}
