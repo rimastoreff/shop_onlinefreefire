@@ -6572,3 +6572,151 @@ body.dark-mode .nav-actions #notificationBtn,body.dark-mode .nav-actions .header
 }
 body.dark-mode .nav-right-actions>#notificationBtn,
 body.dark-mode .nav-right-actions>.header-theme-toggle{background:#2b2335!important;border-color:#554562!important}
+
+
+/* V21.7 — final compact four-control header */
+.navbar{position:sticky;top:0;z-index:1000}
+.nav-content{
+  width:min(1120px,94%)!important;
+  min-height:64px!important;
+  height:auto!important;
+  padding:8px 0!important;
+  display:block!important;
+  position:relative!important;
+}
+.nav-content>.logo{display:none!important}
+.nav-actions{
+  width:100%!important;
+  min-height:44px!important;
+  display:grid!important;
+  grid-template-columns:minmax(42px,1fr) minmax(0,auto) minmax(86px,1fr)!important;
+  align-items:center!important;
+  gap:8px!important;
+  direction:ltr!important;
+}
+.nav-actions>.menu-button{
+  grid-column:1!important;
+  justify-self:start!important;
+  display:grid!important;
+  place-items:center!important;
+  width:44px!important;
+  min-width:44px!important;
+  height:42px!important;
+  min-height:42px!important;
+  padding:0!important;
+  border:1px solid var(--border)!important;
+  border-radius:12px!important;
+  background:var(--lavender)!important;
+  color:var(--purple-dark)!important;
+  font-size:25px!important;
+  line-height:1!important;
+}
+.nav-actions>.menu-button .menu-button-label{display:none!important}
+.nav-actions>#reservationTopBtn{
+  grid-column:2!important;
+  justify-self:center!important;
+  position:relative!important;
+  inset:auto!important;
+  transform:none!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  min-height:42px!important;
+  max-width:100%!important;
+  padding:8px 18px!important;
+  border:1px solid #d8bd78!important;
+  border-radius:13px!important;
+  background:linear-gradient(110deg,#fff9e9 0%,#edf4ff 100%)!important;
+  color:#87651f!important;
+  box-shadow:0 3px 12px rgba(89,115,157,.12)!important;
+  font:900 13px Cairo,sans-serif!important;
+  line-height:1.5!important;
+  white-space:nowrap!important;
+  text-decoration:none!important;
+}
+.nav-actions>#reservationTopBtn .reservation-star{color:#668fc9!important;font-size:18px!important}
+.nav-right-actions{
+  grid-column:3!important;
+  justify-self:end!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:8px!important;
+  direction:ltr!important;
+}
+.nav-right-actions>#notificationBtn,
+.nav-right-actions>.header-theme-toggle{
+  position:relative!important;
+  inset:auto!important;
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 42px!important;
+  width:42px!important;
+  min-width:42px!important;
+  height:42px!important;
+  margin:0!important;
+  padding:0!important;
+  border:1px solid var(--border)!important;
+  border-radius:12px!important;
+  background:var(--white)!important;
+  box-shadow:0 3px 10px rgba(74,48,88,.07)!important;
+  font-size:21px!important;
+  cursor:pointer!important;
+}
+.nav-right-actions>#notificationBtn{font-size:22px!important}
+.nav-right-actions>#notificationBtn #notificationBadge{
+  position:absolute!important;top:-6px!important;right:-6px!important;
+  min-width:19px!important;height:19px!important;padding:0 4px!important;
+  display:grid!important;place-items:center!important;
+  border:2px solid var(--white)!important;border-radius:20px!important;
+  background:#d94d78!important;color:#fff!important;
+  font:800 10px Cairo,sans-serif!important;
+}
+.nav-right-actions>#notificationBtn #notificationBadge.hidden{display:none!important}
+.nav-actions a,.nav-actions button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.nav-actions a:focus-visible,.nav-actions button:focus-visible{outline:3px solid rgba(105,145,205,.55)!important;outline-offset:3px!important}
+.nav-links{
+  display:none!important;
+  position:absolute!important;
+  top:calc(100% + 7px)!important;
+  right:0!important;left:auto!important;
+  width:min(330px,94vw)!important;
+  max-width:94vw!important;
+  padding:12px!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:5px!important;
+  border:1px solid var(--border)!important;
+  border-radius:17px!important;
+  background:var(--white)!important;
+  box-shadow:0 16px 40px rgba(45,30,60,.16)!important;
+  z-index:1200!important;
+}
+.nav-links.active{display:flex!important}
+.nav-links>a{min-height:42px!important;padding:9px 12px!important;border-radius:10px!important;font-size:13px!important}
+.nav-links .menu-refresh-button{width:100%;min-height:40px;border:1px solid var(--border);border-radius:11px;background:var(--lavender);color:var(--purple-dark);font:700 12px Cairo,sans-serif;text-align:right}
+.rima-greeting-tools,#rimaGreetingTools{display:none!important;visibility:hidden!important;pointer-events:none!important}
+body.dark-mode .nav-actions>#reservationTopBtn{
+  background:linear-gradient(110deg,#453a25 0%,#26384e 100%)!important;
+  border-color:#a98c4e!important;color:#ffe9b2!important;
+}
+body.dark-mode .nav-actions>#reservationTopBtn .reservation-star{color:#9fc4fa!important}
+body.dark-mode .nav-right-actions>#notificationBtn,
+body.dark-mode .nav-right-actions>.header-theme-toggle{background:#292430!important;border-color:#51465d!important}
+@media(max-width:760px){
+  .nav-content{width:94%!important;min-height:58px!important;padding:7px 0!important}
+  .nav-actions{min-height:40px!important;grid-template-columns:minmax(42px,1fr) minmax(0,auto) minmax(78px,1fr)!important;gap:5px!important}
+  .nav-actions>.menu-button{width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;font-size:23px!important}
+  .nav-actions>#reservationTopBtn{min-height:38px!important;padding:6px 10px!important;font-size:11px!important;gap:6px!important}
+  .nav-actions>#reservationTopBtn .reservation-star{font-size:15px!important}
+  .nav-right-actions{gap:5px!important}
+  .nav-right-actions>#notificationBtn,.nav-right-actions>.header-theme-toggle{flex-basis:36px!important;width:36px!important;min-width:36px!important;height:36px!important;border-radius:10px!important}
+}
+@media(max-width:390px){
+  .nav-actions{grid-template-columns:minmax(38px,1fr) minmax(0,auto) minmax(72px,1fr)!important;gap:3px!important}
+  .nav-actions>.menu-button{width:35px!important;min-width:35px!important;height:35px!important;min-height:35px!important}
+  .nav-actions>#reservationTopBtn{padding:5px 7px!important;font-size:10px!important;gap:4px!important}
+  .nav-right-actions{gap:4px!important}
+  .nav-right-actions>#notificationBtn,.nav-right-actions>.header-theme-toggle{flex-basis:33px!important;width:33px!important;min-width:33px!important;height:33px!important}
+}
