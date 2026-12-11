@@ -3019,3 +3019,284 @@ a,button,[role="button"],input[type="submit"]{
   outline:3px solid rgba(112,143,201,.65)!important;
   outline-offset:4px!important;
 }
+
+
+/* V19.0 — complete premium-cute homepage refresh.
+   Scope is limited to the public landing page; app flows and store logic stay unchanged. */
+:root{
+  --home-ink:#49384f;
+  --home-muted:#887b8d;
+  --home-line:#f0e4ee;
+  --home-pink:#e9a3c6;
+  --home-lilac:#a995d0;
+}
+body:not(.dark-mode){background:#fffafd}
+.navbar{
+  background:rgba(255,252,254,.94)!important;
+  border-bottom:1px solid rgba(232,211,228,.8)!important;
+  box-shadow:0 5px 24px rgba(104,72,111,.045)!important;
+  backdrop-filter:blur(16px);
+}
+.navbar>.container:first-child{padding:8px 0 2px!important}
+.navbar>.container:first-child button{
+  border-color:#f0e2ed!important;background:#fff!important;
+  color:#80628c!important;border-radius:999px!important;
+  padding:7px 13px!important;font-size:11px!important;
+  transition:.2s ease;
+}
+.navbar>.container:first-child button:hover{background:#fbf0f7!important;transform:translateY(-1px)}
+.nav-content{min-height:76px!important}
+.logo{gap:11px!important;font-size:17px!important;letter-spacing:.2px}
+.logo-icon{
+  width:44px!important;height:44px!important;border-radius:15px!important;
+  box-shadow:0 7px 18px rgba(181,126,170,.22);
+}
+.nav-links{gap:clamp(12px,2vw,25px)!important}
+.nav-links a{font-size:12px!important;transition:all .22s ease}
+.nav-links a:not(.nav-button):hover{color:#bd75a2!important;transform:translateY(-1px)}
+.nav-button{
+  border:1px solid #f0dce9!important;
+  background:linear-gradient(135deg,#fff3f8,#f4effb)!important;
+  border-radius:999px!important;padding:10px 16px!important;
+}
+.nav-actions{gap:7px!important}
+.nav-actions>a,.nav-actions>button{
+  min-width:40px;height:40px;border-radius:13px!important;
+  border:1px solid #eee2ee!important;background:#fff!important;
+  color:#80658d!important;box-shadow:0 3px 10px rgba(91,66,100,.035);
+}
+.nav-actions #profileBtn{padding:0 14px!important;font-size:12px!important;font-weight:900}
+.nav-actions .theme-toggle,.nav-actions .menu-button{background:#f8f2fa!important}
+
+/* Hero */
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(58px,8vw,100px) 0 clamp(62px,8vw,92px)!important;
+  background:
+    radial-gradient(ellipse at 9% 15%,rgba(246,202,224,.48),transparent 34%),
+    radial-gradient(ellipse at 91% 78%,rgba(216,204,242,.43),transparent 37%),
+    linear-gradient(180deg,#fffafd 0%,#fcf8fd 100%)!important;
+}
+.hero:before,.hero:after{
+  content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;
+  border:1px solid rgba(205,167,204,.23);
+}
+.hero:before{width:310px;height:310px;left:-155px;top:-145px;box-shadow:0 0 0 25px rgba(255,255,255,.22),0 0 0 52px rgba(255,255,255,.15)}
+.hero:after{width:220px;height:220px;right:-110px;bottom:-110px;box-shadow:0 0 0 22px rgba(255,255,255,.24),0 0 0 45px rgba(255,255,255,.15)}
+.hero-content{
+  grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr)!important;
+  gap:clamp(28px,5vw,70px)!important;
+}
+.hero-text{max-width:610px}
+.hero-label{
+  padding:9px 16px!important;margin-bottom:21px!important;
+  border:1px solid #f0d8e8!important;
+  background:rgba(255,255,255,.8)!important;color:#a76591!important;
+  box-shadow:0 5px 16px rgba(188,129,166,.08);
+  font-size:12px!important;border-radius:999px!important;
+}
+.hero h1{
+  color:#49384f!important;font-size:clamp(35px,5vw,59px)!important;
+  line-height:1.38!important;letter-spacing:-.7px;
+}
+.hero h1 span{
+  background:linear-gradient(100deg,#dc8db7 5%,#a28bc9 85%)!important;
+  -webkit-background-clip:text!important;
+}
+.hero-description{
+  color:#83768a!important;font-size:14px!important;
+  line-height:2.15!important;max-width:510px!important;
+}
+.hero-actions{gap:11px!important}
+.hero-actions a{
+  min-height:48px;padding:13px 22px!important;border-radius:15px!important;
+  font-size:12px!important;box-shadow:0 7px 18px rgba(124,91,139,.08);
+}
+.primary-button{
+  background:linear-gradient(110deg,#df94ba,#a58fd0)!important;
+  box-shadow:0 9px 22px rgba(190,129,171,.2)!important;
+}
+.secondary-button{
+  background:rgba(255,255,255,.86)!important;border:1px solid #eddfed!important;
+  color:#82688f!important;
+}
+.hero-actions a:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(124,91,139,.15)}
+.hero-visual{
+  min-height:clamp(270px,34vw,390px)!important;
+  border:1px solid rgba(235,215,235,.95)!important;
+  border-radius:34px!important;
+  background:
+    radial-gradient(circle at 50% 48%,rgba(255,255,255,.94) 0 23%,transparent 24%),
+    radial-gradient(circle at 18% 20%,rgba(250,216,233,.9),transparent 42%),
+    radial-gradient(circle at 85% 85%,rgba(218,207,243,.9),transparent 48%),
+    linear-gradient(145deg,#fff7fb,#f4effa)!important;
+  box-shadow:0 22px 55px rgba(120,91,137,.11),inset 0 1px 0 #fff!important;
+}
+.hero-visual:before{
+  content:"✦  RIMA STORE FF  ✦";position:absolute;top:23px;right:24px;
+  color:#a987b1;font-size:10px;font-weight:900;letter-spacing:2px;
+}
+.hero-visual:after{
+  content:"حسابات • جواهر • عضويات";position:absolute;bottom:23px;
+  color:#8d7c96;font-size:11px;font-weight:800;
+  background:rgba(255,255,255,.72);border:1px solid rgba(232,215,235,.8);
+  padding:8px 15px;border-radius:999px;
+}
+.hero-emblem{
+  width:clamp(145px,17vw,195px)!important;height:clamp(145px,17vw,195px)!important;
+  border-radius:48px!important;transform:rotate(-5deg)!important;
+  background:linear-gradient(145deg,#e8a1c4 4%,#b99bd6 100%)!important;
+  border:8px solid rgba(255,255,255,.62)!important;
+  box-shadow:0 25px 55px rgba(161,120,173,.27),inset 0 1px 10px rgba(255,255,255,.25)!important;
+  font-size:clamp(48px,6vw,66px)!important;
+}
+section{padding:clamp(58px,7vw,82px) 0!important}
+.section-heading{margin-bottom:35px!important}
+.section-tag{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:6px 13px;border:1px solid #f0deeb;border-radius:999px;
+  background:#fff7fb;color:#b4779e!important;font-size:10px!important;
+  letter-spacing:1.3px;margin-bottom:12px!important;
+}
+.section-heading h2{
+  color:#4d3c53!important;font-size:clamp(23px,3vw,30px)!important;
+  line-height:1.55!important;margin-bottom:7px!important;
+}
+.section-heading p{color:#938697!important;font-size:12px!important}
+
+/* About cards */
+#about{background:linear-gradient(180deg,#fff 0%,#fffafd 100%)}
+.about-grid{gap:18px!important}
+.about-card{
+  position:relative;overflow:hidden;padding:27px 24px 24px!important;
+  border:1px solid #f0e5ef!important;border-radius:23px!important;
+  background:linear-gradient(155deg,#fff 0%,#fffafd 100%)!important;
+  box-shadow:0 8px 25px rgba(104,76,115,.045)!important;
+}
+.about-card:before{
+  content:"";position:absolute;width:115px;height:115px;left:-48px;top:-54px;
+  border-radius:50%;background:rgba(243,220,237,.35);
+}
+.about-card:hover{transform:translateY(-5px)!important;border-color:#e7cfe2!important;box-shadow:0 15px 32px rgba(120,82,128,.09)!important}
+.about-icon{
+  position:relative;width:52px!important;height:52px!important;
+  border-radius:17px!important;background:#fff0f7!important;
+  border:1px solid #f4dce9;font-size:23px!important;
+}
+.about-card:nth-child(2) .about-icon{background:#f4effb!important;border-color:#e8def4}
+.about-card:nth-child(3) .about-icon{background:#fdf2f7!important;border-color:#f3dfe9}
+.about-card h3{position:relative;color:#4d3d53!important;font-size:15px!important}
+.about-card p{position:relative;color:#8b7f91!important;font-size:11px!important;line-height:2!important}
+.about-card-action{
+  position:relative;display:inline-flex;align-items:center;gap:7px;
+  margin-top:15px;color:#a66e99;font-size:11px;font-weight:900;
+}
+
+/* Payment cards */
+.payment-section{
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(246,222,237,.35),transparent 36%),
+    linear-gradient(180deg,#fbf8fc,#f8f4fa)!important;
+}
+.payment-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:17px!important}
+.payment-card{
+  min-height:178px!important;padding:58px 21px 23px!important;
+  border:1px solid #eee3ef!important;border-radius:22px!important;
+  background:rgba(255,255,255,.94)!important;
+  box-shadow:0 7px 22px rgba(96,70,108,.045)!important;
+}
+.payment-card:hover{
+  transform:translateY(-5px)!important;border-color:#e2c9e1!important;
+  box-shadow:0 15px 30px rgba(120,83,131,.1)!important;
+}
+.payment-icon{
+  width:49px!important;height:49px!important;border-radius:16px!important;
+  border:1px solid #f0e1ed;background:#fff2f8!important;
+}
+.payment-card:nth-child(even) .payment-icon{background:#f5f0fb!important}
+.payment-card h3{color:#4d3c54!important;font-size:14px!important}
+.payment-card p{color:#8e8293!important;font-size:11px!important;line-height:1.9!important}
+.payment-badges{top:13px!important;left:13px!important;right:13px;justify-content:flex-start}
+.recommended,.all-countries,.morocco-only{
+  font-size:9px!important;padding:5px 8px!important;border-radius:999px!important;
+}
+.notice{
+  border:1px solid #eee2ef!important;border-radius:16px!important;
+  background:rgba(255,255,255,.78)!important;color:#83778b!important;
+  padding:15px 18px!important;font-size:11px!important;
+}
+
+/* Contact and footer */
+#contact{background:#fffafd}
+.contact-box{
+  position:relative;overflow:hidden;padding:clamp(30px,5vw,52px) 22px!important;
+  border:1px solid #eddceb!important;border-radius:28px!important;
+  background:
+    radial-gradient(circle at 10% 0%,rgba(255,255,255,.95),transparent 34%),
+    linear-gradient(120deg,#fff0f7 0%,#f5effb 100%)!important;
+  box-shadow:0 14px 35px rgba(126,89,137,.07);
+}
+.contact-box:before,.contact-box:after{
+  content:"✧";position:absolute;color:rgba(180,137,184,.45);font-size:42px;
+}
+.contact-box:before{top:15px;right:25px}
+.contact-box:after{bottom:12px;left:28px}
+.contact-box h2{color:#4c3a54!important;font-size:clamp(21px,3vw,27px)!important}
+.contact-box p{color:#877a8d!important;font-size:12px!important}
+.instagram-button{
+  border-radius:999px!important;padding:13px 23px!important;
+  background:linear-gradient(110deg,#dc91b9,#9c86c9)!important;
+  box-shadow:0 9px 20px rgba(170,119,167,.2);
+}
+.instagram-button:hover{transform:translateY(-3px)!important}
+footer{
+  background:#fff!important;border-top:1px solid #f0e5ef!important;
+  padding:25px 0!important;
+}
+.footer-logo{color:#a17aa9!important;font-weight:1000;letter-spacing:.5px}
+.footer-content p{color:#a095a4!important;font-size:10px!important}
+
+/* Keep the redesign tidy on tablets and phones */
+@media(max-width:900px){
+  .nav-links{gap:11px!important}
+  .nav-links a{font-size:11px!important}
+  .hero-content{gap:25px!important}
+  .hero-visual{min-height:280px!important}
+}
+@media(max-width:760px){
+  .nav-content{min-height:65px!important}
+  .logo{font-size:14px!important}
+  .logo-icon{width:38px!important;height:38px!important}
+  .nav-links{background:rgba(255,252,254,.98)!important;border:1px solid #f0e3ef!important;box-shadow:0 15px 30px rgba(75,52,83,.1)!important;border-radius:18px!important;padding:13px!important}
+  .hero{padding:48px 0 55px!important}
+  .hero-content{grid-template-columns:1fr!important;gap:28px!important;text-align:center}
+  .hero-text{margin:auto}
+  .hero-description{margin-left:auto!important;margin-right:auto!important}
+  .hero-actions{justify-content:center}
+  .hero-visual{min-height:245px!important;width:100%;max-width:470px;margin:auto;border-radius:27px!important}
+  .hero-emblem{width:140px!important;height:140px!important;border-radius:37px!important}
+  .about-grid{grid-template-columns:1fr!important;gap:12px!important}
+  .about-card{padding:20px!important}
+  .payment-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+  .payment-card{min-height:165px!important;padding:57px 14px 17px!important;border-radius:18px!important}
+  .payment-badges{gap:4px!important}
+  .recommended,.all-countries,.morocco-only{font-size:8px!important;padding:4px 6px!important}
+}
+@media(max-width:390px){
+  .navbar>.container:first-child{width:94%!important}
+  .navbar>.container:first-child button{font-size:9px!important;padding:6px 8px!important}
+  .logo{font-size:12px!important;gap:7px!important}
+  .logo-icon{width:34px!important;height:34px!important}
+  .nav-actions{gap:4px!important}
+  .nav-actions>a,.nav-actions>button{min-width:34px!important;height:35px!important}
+  .nav-actions #profileBtn{padding:0 8px!important;font-size:10px!important}
+  .hero h1{font-size:32px!important}
+  .hero-actions a{width:100%;max-width:270px}
+  .payment-grid{gap:8px!important}
+  .payment-card{padding-right:11px!important;padding-left:11px!important}
+  .payment-card h3{font-size:12px!important}
+  .payment-card p{font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-actions a,.about-card,.payment-card,.instagram-button{transition:none!important}
+}
