@@ -900,17 +900,16 @@ function showAccountPurchase(a){
                         <div class="purchase-choice-grid">
                             ${choices||'<p class="muted">لا توجد اختيارات شراء مفعّلة لهذا الحساب حالياً.</p>'}
                         </div>
+                        <div id="playerArea" class="notice hidden player-id-panel">
+                            <div class="player-id-heading"><span class="player-id-icon">🎮</span><span><b>معرّف اللاعب للشحن</b><small>يُستخدم للجواهر والعضويات</small></span></div>
+                            <div class="player-copy-row">
+                                <strong dir="ltr">1455230212</strong>
+                                <button type="button" class="btn ghost" id="copyPlayer"><span aria-hidden="true">⧉</span> نسخ ID</button>
+                            </div>
+                        </div>
                     </div>
                 </section>
                 <section class="purchase-col purchase-extra-col">
-                    <div id="playerArea" class="notice hidden player-id-panel">
-                        <div class="player-id-heading"><span class="player-id-icon">🎮</span><span><b>معرّف اللاعب للشحن</b><small>تأكد من المعرّف قبل النسخ</small></span></div>
-                        <div class="player-copy-row">
-                            <strong dir="ltr">1455230212</strong>
-                            <button type="button" class="btn ghost" id="copyPlayer"><span aria-hidden="true">⧉</span> نسخ ID</button>
-                        </div>
-                        <p>انسخ المعرّف وأكمل الشحن داخل اللعبة.</p>
-                    </div>
                     <div id="rechargeArea" class="purchase-block hidden">
                         <h3 class="purchase-section-title"><span>03</span> أكواد التعبئة</h3>
                         <p class="purchase-mini-hint">أدخل كود التعبئة والمبلغ المطابق له.</p>
