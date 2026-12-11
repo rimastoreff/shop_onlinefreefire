@@ -889,27 +889,21 @@ function showAccountPurchase(a){
     for(const k of ['membership','diamonds','orange','inwi']){
         if(pendingPaymentMethod&&k!==pendingPaymentMethod)continue;
         const c=o[k]||{};
-
         const legacyEnabled=!Object.prototype.hasOwnProperty.call(o,k)
             &&!Object.keys(o).length
             &&((k==='orange'&&Number(a.price_orange||a.price)>0)
             ||(k==='inwi'&&Number(a.price_inwi||a.price)>0));
-
         if(c.enabled!==true&&!legacyEnabled)continue;
 
         const label=k==='membership'
             ?`👑 عضوية ${c.quantity||1} ${c.period==='monthly'?'شهرية':'أسبوعية'}`
             :k==='diamonds'
                 ?`💎 ${c.quantity||0} جوهرة`
-                :k==='orange'
-                    ?'🟠 Orange المغرب'
-                    :'🟣 Inwi المغرب';
-
+                :k==='orange'?'🟠 Orange المغرب':'🟣 Inwi المغرب';
         const price=c.price||((k==='orange'?a.price_orange:k==='inwi'?a.price_inwi:0)||0);
         const currency=c.currency||a.currency||'DH';
         const checked=pendingPaymentMethod===k?'checked':'';
-
-        choices+=`<label class="choice purchase-choice">
+        choices+=`<label class="choice purchase-choice purchase-choice-${k}">
             <input type="radio" name="option" value="${k}" ${checked} required>
             <span><b>${label}</b>${price?`<small>${money(price,currency)}</small>`:''}</span>
         </label>`;
@@ -922,81 +916,89 @@ function showAccountPurchase(a){
     openModal(`
         <div class="purchase-modal-head">
             <span class="purchase-kicker">RIMA STORE FF · طلب جديد</span>
-            <h2>شراء الحساب</h2>
+            <h2>إتمام شراء الحساب</h2>
             <p>${esc(a.title)}</p>
         </div>
         <div class="purchase-steps">
-            <span>١. اختر الطريقة</span>
-            <span>٢. أدخل المعلومات</span>
-            <span>٣. أرسل الطلب</span>
+            <span>١. معلوماتك</span><span>٢. طريقة الدفع</span><span>٣. تأكيد الطلب</span>
         </div>
-        <div class="notice purchase-note purchase-one-choice">يمكنك اختيار طريقة دفع واحدة فقط.</div>
         ${unavailableMessage}
-        <form id="accountOrder" aria-label="اختيار طريقة دفع واحدة">
-            <div class="field">
-                <label>طريقة التواصل المفضلة</label>
-                <select name="contactType" required>
-                    <option value="instagram">📸 Instagram</option>
-                    <option value="whatsapp">🟢 WhatsApp</option>
-                </select>
+        <form id="accountOrder" aria-label="نموذج شراء الحساب">
+            <div class="purchase-layout">
+                <section class="purchase-col purchase-main-col">
+                    <div class="purchase-block purchase-contact-block">
+                        <h3 class="purchase-section-title"><span>01</span> معلومات التواصل</h3>
+                        <div class="purchase-contact-grid">
+                            <div class="field">
+                                <label>طريقة التواصل</label>
+                                <select name="contactType" required>
+                                    <option value="instagram">📸 Instagram</option>
+                                    <option value="whatsapp">🟢 WhatsApp</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label id="contactLabel">اسم المستخدم على Instagram</label>
+                                <input name="contact" maxlength="100" placeholder="@username" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="purchase-block purchase-method-block">
+                        <h3 class="purchase-section-title"><span>02</span> اختر طريقة الدفع</h3>
+                        <p class="purchase-mini-hint">اختَر طريقة واحدة فقط لإكمال الطلب.</p>
+                        <div class="purchase-choice-grid">
+                            ${choices||'<p class="muted">لا توجد اختيارات شراء مفعّلة لهذا الحساب حالياً.</p>'}
+                        </div>
+                    </div>
+                </section>
+                <section class="purchase-col purchase-extra-col">
+                    <div id="playerArea" class="notice hidden player-id-panel">
+                        <div class="player-id-heading"><span class="player-id-icon">🎮</span><span><b>معرّف اللاعب للشحن</b><small>تأكد من المعرّف قبل النسخ</small></span></div>
+                        <div class="player-copy-row">
+                            <strong dir="ltr">1455230212</strong>
+                            <button type="button" class="btn ghost" id="copyPlayer"><span aria-hidden="true">⧉</span> نسخ ID</button>
+                        </div>
+                        <p>انسخ المعرّف وأكمل الشحن داخل اللعبة.</p>
+                    </div>
+                    <div id="rechargeArea" class="purchase-block hidden">
+                        <h3 class="purchase-section-title"><span>03</span> أكواد التعبئة</h3>
+                        <p class="purchase-mini-hint">أدخل كود التعبئة والمبلغ المطابق له.</p>
+                        <div id="rechargeRows"></div>
+                        <button type="button" class="secondary-button" id="addRecharge">＋ إضافة كود آخر</button>
+                    </div>
+                    <div id="proofArea" class="field hidden proof-field">
+                        <label class="proof-field-title">إثبات الشحن</label>
+                        <label class="proof-upload-card" for="accountProofInput">
+                            <span class="proof-upload-icon" aria-hidden="true">↥</span>
+                            <span class="proof-upload-copy"><strong id="proofFileName">أرفق صورة إثبات الشحن</strong><small>JPG أو PNG أو WEBP · حتى 8MB</small></span>
+                            <span class="proof-upload-action">اختيار صورة</span>
+                            <input id="accountProofInput" class="proof-file-input" name="proof" type="file" accept="image/jpeg,image/png,image/webp">
+                        </label>
+                        <p class="proof-hint">الصورة اختيارية، لكنها تساعد الإدارة على التحقق من الشحن.</p>
+                    </div>
+                    <div id="paymentInfo" class="notice hidden purchase-review-note">✓ راجع معلوماتك ثم اضغط على تأكيد وإرسال الطلب.</div>
+                </section>
             </div>
-            <div class="field">
-                <label id="contactLabel">اسم المستخدم على Instagram</label>
-                <input name="contact" maxlength="100" placeholder="@username" required>
+            <div class="purchase-footer">
+                <button class="primary-button purchase-submit" type="submit" ${choices?'':'disabled'}>تأكيد وإرسال الطلب ✦</button>
+                <p class="muted purchase-security">لا ترسل كلمة المرور أو بيانات تسجيل الدخول الخاصة بحسابك.</p>
             </div>
-            <h3 class="purchase-section-title">${pendingPaymentMethod?'طريقة الدفع المحددة':'اختر طريقة الدفع'}</h3>
-            ${choices||'<p class="muted">لا توجد اختيارات شراء مفعّلة لهذا الحساب حالياً.</p>'}
-            <div id="playerArea" class="notice hidden player-id-panel">
-                <div class="player-id-heading"><span class="player-id-icon">🎮</span><span><b>معرّف اللاعب للشحن</b><small>تأكد من نسخ المعرّف بشكل صحيح</small></span></div>
-                <div class="player-copy-row">
-                    <strong dir="ltr">1455230212</strong>
-                    <button type="button" class="btn ghost" id="copyPlayer"><span aria-hidden="true">⧉</span> نسخ المعرّف</button>
-                </div>
-                <p class="muted">انسخ هذا المعرّف وأكمل الشحن داخل اللعبة، ثم أرفق صورة الإثبات.</p>
-            </div>
-            <div id="rechargeArea" class="field hidden">
-                <h3>أكواد التعبئة</h3>
-                <p class="muted">أدخل أكواد التعبئة وقيمتها حسب الشبكة المختارة.</p>
-                <div id="rechargeRows"></div>
-                <button type="button" class="secondary-button" id="addRecharge">＋ إضافة كود آخر</button>
-            </div>
-            <div id="proofArea" class="field hidden proof-field">
-                <label class="proof-field-title">إثبات الشحن</label>
-                <label class="proof-upload-card" for="accountProofInput">
-                    <span class="proof-upload-icon" aria-hidden="true">↥</span>
-                    <span class="proof-upload-copy"><strong id="proofFileName">أرفق صورة إثبات الشحن</strong><small>JPG أو PNG أو WEBP</small></span>
-                    <span class="proof-upload-action">اختيار صورة</span>
-                    <input id="accountProofInput" class="proof-file-input" name="proof" type="file" accept="image/jpeg,image/png,image/webp">
-                </label>
-                <p class="proof-hint">اختر صورة واضحة لعملية الشحن. إرفاق الصورة اختياري لكنه يساعد على مراجعة الطلب.</p>
-            </div>
-            <div id="paymentInfo" class="notice hidden">بعد إرسال الطلب، ستتم مراجعته من طرف إدارة المتجر. يمكنك متابعة حالته من الإشعارات.</div>
-            <button class="primary-button purchase-submit" type="submit" ${choices?'':'disabled'}>تأكيد وإرسال الطلب ✦</button>
-            <p class="muted purchase-security">لا ترسل كلمة المرور أو بيانات تسجيل الدخول الخاصة بحسابك.</p>
         </form>
     `);
 
     const form=$('#accountOrder');
-
     form.elements.namedItem('contactType').onchange=()=>{
         const ig=form.elements.namedItem('contactType').value==='instagram';
         const input=form.elements.namedItem('contact');
-
-        $('#contactLabel').textContent=ig
-            ?'اسم المستخدم على Instagram'
-            :'رقم الهاتف الخاص بك على WhatsApp';
-
+        $('#contactLabel').textContent=ig?'اسم المستخدم على Instagram':'رقم الهاتف الخاص بك على WhatsApp';
         input.placeholder=ig?'@username':'رقم الهاتف مع مفتاح الدولة';
         input.type=ig?'text':'tel';
         input.inputMode=ig?'text':'tel';
         input.pattern=ig?'@?[A-Za-z0-9._]{2,30}':'[+0-9 ()-]{8,20}';
     };
-
     form.elements.namedItem('contactType').onchange();
 
     const sync=()=>{
         const v=form.querySelector('[name=option]:checked')?.value||'';
-
         $('#playerArea').classList.toggle('hidden',!['diamonds','membership'].includes(v));
         $('#proofArea').classList.toggle('hidden',!['diamonds','membership'].includes(v));
         $('#rechargeArea').classList.toggle('hidden',!['orange','inwi'].includes(v));
@@ -1011,29 +1013,20 @@ function showAccountPurchase(a){
             });
         }
     };
-
     form.querySelectorAll('[name=option]').forEach(r=>r.onchange=sync);
     sync();
 
     $('#addRecharge').onclick=()=>{
-        if($('#rechargeRows').children.length>=10){
-            toast('الحد الأقصى 10 أكواد');
-            return;
-        }
-
-        $('#rechargeRows').insertAdjacentHTML(
-            'beforeend',
-            rechargeRow($('#rechargeRows').children.length,form.querySelector('[name=option]:checked')?.value||'orange')
-        );
+        if($('#rechargeRows').children.length>=10){toast('الحد الأقصى 10 أكواد');return;}
+        $('#rechargeRows').insertAdjacentHTML('beforeend',rechargeRow(
+            $('#rechargeRows').children.length,
+            form.querySelector('[name=option]:checked')?.value||'orange'
+        ));
     };
-
     $('#rechargeRows').addEventListener('click',e=>{
         if(e.target.closest('[data-remove-recharge]')){
-            if($('#rechargeRows').children.length>1){
-                e.target.closest('.recharge-row').remove();
-            }else{
-                toast('يجب إدخال كود واحد على الأقل');
-            }
+            if($('#rechargeRows').children.length>1)e.target.closest('.recharge-row').remove();
+            else toast('يجب إدخال كود واحد على الأقل');
         }
     });
 
@@ -1041,18 +1034,13 @@ function showAccountPurchase(a){
         const value='1455230212';
         const button=$('#copyPlayer');
         try{
-            if(navigator.clipboard&&window.isSecureContext){
-                await navigator.clipboard.writeText(value);
-            }else{
+            if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);
+            else{
                 const temp=document.createElement('textarea');
-                temp.value=value;
-                temp.setAttribute('readonly','');
-                temp.style.position='fixed';
-                temp.style.opacity='0';
-                document.body.appendChild(temp);
-                temp.select();
-                const copied=document.execCommand('copy');
-                temp.remove();
+                temp.value=value;temp.setAttribute('readonly','');
+                temp.style.position='fixed';temp.style.opacity='0';
+                document.body.appendChild(temp);temp.select();
+                const copied=document.execCommand('copy');temp.remove();
                 if(!copied)throw new Error('Copy command failed');
             }
             button.innerHTML='<span aria-hidden="true">✓</span> تم النسخ';
@@ -1060,15 +1048,11 @@ function showAccountPurchase(a){
             toast('تم نسخ معرّف اللاعب بنجاح');
             clearTimeout(window.rimaCopyPlayerTimer);
             window.rimaCopyPlayerTimer=setTimeout(()=>{
-                if(button.isConnected){
-                    button.innerHTML='<span aria-hidden="true">⧉</span> نسخ المعرّف';
-                    button.classList.remove('copied');
-                }
+                if(button.isConnected){button.innerHTML='<span aria-hidden="true">⧉</span> نسخ ID';button.classList.remove('copied');}
             },2200);
-        }catch(error){
-            toast('تعذر النسخ تلقائياً، يمكنك تحديد المعرّف ونسخه يدوياً');
-        }
+        }catch(error){toast('تعذر النسخ تلقائياً، يمكنك تحديد المعرّف ونسخه يدوياً');}
     };
+
     $('#accountProofInput').addEventListener('change',event=>{
         const file=event.currentTarget.files?.[0];
         const name=$('#proofFileName');
