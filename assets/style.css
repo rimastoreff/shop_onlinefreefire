@@ -5293,3 +5293,41 @@ body.purchase-page-open{overflow:hidden!important}
  .rima-purchase-scroll-cue::before{font-size:10px;padding:4px 8px}
 }
 @media(prefers-reduced-motion:reduce){.rima-purchase-scroll-cue{animation:none;transition:none}}
+
+
+/* Responsive purchase form: no automatic scroll cue and no horizontal overflow. */
+.rima-purchase-scroll-cue{display:none!important}
+.account-purchase-content #accountOrder .purchase-choice.player-id-anchor{padding-left:14px!important}
+.account-purchase-content #accountOrder .purchase-choice.player-id-anchor::after{display:none!important;content:none!important}
+.account-purchase-page,.account-purchase-content,#accountOrder,.account-purchase-content #accountOrder .purchase-layout,
+.account-purchase-content #accountOrder .purchase-col{min-width:0;max-width:100%;box-sizing:border-box}
+.account-purchase-content{overflow-x:hidden}
+.account-purchase-content #accountOrder input,
+.account-purchase-content #accountOrder select,
+.account-purchase-content #accountOrder button{max-width:100%;box-sizing:border-box}
+@media(max-width:820px){
+ .account-purchase-content #accountOrder .purchase-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ .account-purchase-content #accountOrder .purchase-col{width:100%!important;grid-column:1/-1!important}
+ .account-purchase-content #accountOrder .purchase-contact-grid,
+ .account-purchase-content #accountOrder .grid-two{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ .account-purchase-content #accountOrder .purchase-choice-grid,
+ .account-purchase-content #accountOrder .purchase-choice-grid.has-selection{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+ .account-purchase-content #accountOrder .purchase-choice-grid>*{grid-column:1/-1!important;width:100%!important;min-width:0!important}
+ .account-purchase-content #accountOrder .purchase-method-block .player-id-panel,
+ .account-purchase-content #accountOrder .player-id-panel{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;width:100%!important}
+ .account-purchase-content #accountOrder .player-id-panel .player-copy-row{display:flex!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:8px!important}
+ .account-purchase-content #accountOrder .purchase-footer{width:100%!important;margin-top:12px!important;padding:12px!important}
+ .account-purchase-content #accountOrder .purchase-submit{width:100%!important;min-height:50px!important;white-space:normal!important}
+ .account-purchase-content #accountOrder .recharge-row{width:100%!important;min-width:0!important}
+}
+@media(max-width:390px){
+ .account-purchase-topbar{gap:6px!important;padding-inline:10px!important}
+ .account-purchase-brand{font-size:11px!important}
+ .account-purchase-back{font-size:11px!important;padding:7px 8px!important}
+ .account-purchase-content{padding-inline:10px!important}
+ .account-purchase-content #accountOrder .purchase-block{padding:12px!important}
+ .account-purchase-content #accountOrder .purchase-section-title{font-size:13px!important;flex-wrap:wrap!important}
+ .account-purchase-content #accountOrder .field label{font-size:12px!important}
+ .account-purchase-content #accountOrder input,
+ .account-purchase-content #accountOrder select{font-size:14px!important;min-width:0!important}
+}
