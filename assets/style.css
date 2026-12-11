@@ -6005,3 +6005,29 @@ body.dark-mode .rima-notice-empty p{color:#c2b3ca}
  .rima-notice-actions{align-items:stretch}
  .rima-notice-actions>*{justify-content:center}
 }
+
+
+/* Refined customer notification cards */
+.rima-notice-hero{padding:20px 16px!important;margin-bottom:16px!important}
+.rima-notice-hero h1{margin-bottom:4px!important;font-size:clamp(20px,4vw,27px)!important}
+.rima-notice-hero>p{margin:0!important;font-size:11px!important;line-height:1.7!important}
+.rima-notice-account{border:1px solid transparent!important;border-right:3px solid #a78acb!important;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(115deg,#d9b86e,#a88acb,#79a9df) border-box!important;box-shadow:0 8px 22px rgba(91,70,122,.08)!important}
+.rima-notice-account:before{height:2px;background:linear-gradient(90deg,#d9b86e,#aa8bcf,#7ba9dd)!important}
+.rima-notice-account.announcement-unread{border-right-color:#8b6bb6!important}
+.rima-notice-account .rima-notice-icon{border-color:#c8b5dc;background:linear-gradient(145deg,#f9f1ff,#eaf2ff);color:#8065a4}
+.rima-notice-card .notification-new{padding:4px 9px;border-radius:999px;font-size:9px;font-weight:900}
+.rima-order-labels{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-right:auto}
+.rima-order-status{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:999px;font-size:10px;font-weight:900;white-space:nowrap}
+.rima-order-status.is-accepted{border:1px solid #b8dfc3;background:#eaf8ee;color:#287a45}
+.rima-order-status.is-rejected{border:1px solid #efc0c5;background:#fff0f1;color:#b43b49}
+.rima-notice-card.order-accepted{border-right:4px solid #55a875!important}
+.rima-notice-card.order-rejected{border-right:4px solid #d66b75!important}
+.rima-notice-card [data-notification-id]{cursor:pointer}
+.rima-notice-card{transition:border-color .2s,box-shadow .2s}
+.rima-notice-card:active{box-shadow:0 4px 12px rgba(78,51,91,.1)!important}
+body.dark-mode .rima-notice-account{background:linear-gradient(#302638,#302638) padding-box,linear-gradient(115deg,#b99a5c,#a88acb,#79a9df) border-box!important}
+body.dark-mode .rima-notice-account .rima-notice-icon{border-color:#6d5b83;background:linear-gradient(145deg,#45354f,#30445a);color:#dfc9f2}
+body.dark-mode .rima-order-status.is-accepted{border-color:#477d59;background:#203c2b;color:#a8e0b7}
+body.dark-mode .rima-order-status.is-rejected{border-color:#874c55;background:#482b32;color:#ffb7bf}
+body.dark-mode .rima-notice-card.order-accepted{border-right-color:#64b982!important}
+body.dark-mode .rima-notice-card.order-rejected{border-right-color:#dc7b85!important}
