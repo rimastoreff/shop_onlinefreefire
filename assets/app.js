@@ -740,6 +740,31 @@ function loadAccountCategories(){
     `;
 }
 
+/* Same manual scroll control for both account categories */
+function startRimaCategoryAutoScroll(){
+    const notice=$('#rimaCategoryAutoScrollNotice');
+    if(!notice)return;
+    const arrow=notice.querySelector('.rima-auto-scroll-arrow');
+    const label=notice.querySelector('b');
+    let direction='down';
+    const update=()=>{
+        const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+        const nearBottom=max>30&&(window.scrollY||window.pageYOffset)>=max-70;
+        direction=nearBottom?'up':'down';
+        arrow.textContent=direction==='down'?'⌄':'⌃';
+        label.textContent=direction==='down'?'شاهد جميع الحسابات':'ارجع إلى أعلى الصفحة';
+        notice.setAttribute('aria-label',direction==='down'?'شاهد جميع الحسابات':'ارجع إلى أعلى الصفحة');
+        notice.dataset.direction=direction;
+    };
+    notice.addEventListener('click',()=>{
+        const target=direction==='down'?Math.max(0,document.documentElement.scrollHeight-window.innerHeight):0;
+        window.scrollTo({top:target,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    });
+    window.addEventListener('scroll',update,{passive:true});
+    window.addEventListener('resize',update);
+    update();
+}
+
 async function loadCategory(category){
     const started=Date.now();
 
@@ -750,6 +775,7 @@ async function loadCategory(category){
         <section class="section">
             <a href="#home">← الرئيسية</a>
             <h1>${category==='girls'?'حسابات فري فاير بنات':'حسابات فري فاير شباب'}</h1>
+            <button type="button" id="rimaCategoryAutoScrollNotice" class="rima-detail-auto-scroll-notice" aria-label="شاهد جميع الحسابات"><span class="rima-auto-scroll-arrow">↓</span><b>شاهد جميع الحسابات</b></button>
             <div id="categoryCards" class="dynamic-account-grid"></div>
         </section>
     `;
@@ -777,6 +803,7 @@ async function loadCategory(category){
         $('#categoryCards').innerHTML='<p class="muted">تعذر تحميل الحسابات. تحقق من الاتصال وحاول مجدداً.</p>';
     }finally{
         hideStoreLoading();
+        startRimaCategoryAutoScroll();
     }
 }
 
