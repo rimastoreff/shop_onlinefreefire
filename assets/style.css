@@ -6354,3 +6354,28 @@ body.dark-mode .account-action-buttons .rima-reservation-unavailable{background:
 body.dark-mode .rima-reservation-unavailable-icon{background:#493653;color:#e4c9f2}
 body.dark-mode .rima-reservation-unavailable small{color:#cdbbd4}
 @media(max-width:600px){.account-action-buttons .rima-reservation-unavailable{min-height:58px;padding:10px 12px}.rima-reservation-unavailable strong{font-size:12px}}
+
+
+/* Reservation availability status on account cards */
+.reservation-available,
+.reservation-unavailable{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  padding:5px 10px;border-radius:20px;font-size:10px;font-weight:900;
+  line-height:1.5;white-space:nowrap
+}
+.reservation-available{
+  background:linear-gradient(110deg,#f5e9c9,#eee4fb);
+  color:#735a9a;border:1px solid #e8d7a8
+}
+.reservation-unavailable{
+  background:linear-gradient(110deg,#fff0f0,#ffe5e8);
+  color:#b42335;border:1px solid #f2b9c0
+}
+body.dark-mode .reservation-available{
+  background:linear-gradient(110deg,#3b3325,#342c40);
+  color:#e8d39b;border-color:#75613b
+}
+body.dark-mode .reservation-unavailable{
+  background:linear-gradient(110deg,#402329,#38232b);
+  color:#ff9ba7;border-color:#85404b
+}
