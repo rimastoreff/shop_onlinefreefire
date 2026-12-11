@@ -6948,3 +6948,26 @@ body.dark-mode .rima-reservation-features strong{color:#e7d8f3!important}
 @media(prefers-reduced-motion:reduce){
   .nav-center-actions>#reservationTopBtn{animation:none!important}
 }
+
+
+/* V21.11 — refined sparkle symbol for the compact header tile */
+.nav-center-actions>.rima-kiss-inline-button{
+  color:#a879bd!important;
+  background:linear-gradient(145deg,#fff8fc,#f0eaff)!important;
+  border:1px solid rgba(177,139,205,.48)!important;
+  box-shadow:0 3px 10px rgba(130,91,157,.13),inset 0 1px 0 rgba(255,255,255,.95)!important;
+}
+.rima-header-sparkle{
+  display:block!important;width:22px!important;height:22px!important;
+  fill:rgba(216,170,226,.25)!important;stroke:#9c70b8!important;
+  stroke-width:1.45!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+  filter:drop-shadow(0 1px 1px rgba(112,75,137,.16))!important;
+}
+.nav-center-actions>.rima-kiss-inline-button:active .rima-header-sparkle{transform:scale(.9)!important}
+body.dark-mode .nav-center-actions>.rima-kiss-inline-button{
+  background:linear-gradient(145deg,#382b40,#292c40)!important;
+  border-color:#685176!important;
+}
+body.dark-mode .rima-header-sparkle{
+  fill:rgba(207,168,231,.18)!important;stroke:#d8b4ed!important;
+}
