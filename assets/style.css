@@ -2168,3 +2168,11 @@ a,button,[role="button"],input[type="submit"]{
 .category-picker-page .gender-choice-card:focus-visible{outline:3px solid rgba(157,130,190,.55);outline-offset:5px}
 @media(max-width:620px){.category-picker-page .gender-choice-grid{grid-template-columns:1fr;gap:17px;margin-top:25px}.category-picker-page .gender-choice-card{min-height:285px;padding:27px 20px;border-radius:25px}.category-picker-page .gender-choice-card .gender-choice-icon{width:88px;height:88px;border-radius:27px;margin-bottom:14px}.category-picker-page .gender-choice-card .gender-choice-icon svg{width:56px;height:56px}}
 @media(prefers-reduced-motion:reduce){.category-picker-page .gender-choice-card,.category-picker-page .gender-choice-card .gender-choice-icon,.category-picker-page .gender-choice-card .account-explore-button{transition:none!important}}
+
+
+/* Hidden emoji: final playful surprise screen */
+.rima-emoji-final-card{min-height:390px;gap:8px}
+.rima-emoji-final-card .rima-welcome-emblem span{font-family:inherit;font-size:47px}
+.rima-emoji-boo{margin-top:8px;font-size:clamp(31px,7vw,43px)!important;color:#ffe5b8!important}
+.rima-emoji-final-message{display:block;margin-top:2px;padding:13px 20px;border:1px solid rgba(255,255,255,.28);border-radius:18px;color:#fff;background:rgba(255,255,255,.12);font-size:clamp(18px,4.5vw,23px);line-height:1.8;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+@media(max-width:520px){.rima-emoji-final-card{min-height:340px;padding:48px 18px 35px}.rima-emoji-final-card .rima-welcome-emblem{width:76px;height:76px}}
