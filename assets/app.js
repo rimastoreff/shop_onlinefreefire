@@ -665,26 +665,29 @@ async function register(e){
 }
 
 $('#profileBtn').onclick=()=>{
-    if(!profile){
-        showRegister();
-        return;
-    }
-
-    openModal(`
-        <h2>حسابي</h2>
-        <div class="notice">اسم المتجر: <b>${esc(profile.name)}</b><br>الاختيار: <b>${profile.gender==='girl'?'بنت 🎀':'ولد ⚡'}</b></div>
-        <p class="muted">احتفظ بهذا المتصفح حتى تتمكن من متابعة طلباتك.</p>
-        <button id="logout" class="btn ghost">تسجيل الخروج من هذا الجهاز</button>
-    `);
-
+    if(!profile){showRegister();return;}
+    openModal('<h2>حسابي</h2>'+
+        '<div class="notice">اسم المتجر: <b>'+esc(profile.name)+'</b><br>الاختيار: <b>'+(profile.gender==='girl'?'بنت 🎀':'ولد ⚡')+'</b></div>'+
+        '<p class="muted">حجوزاتك المقبولة تبقى مرتبطة بحسابك وهذا الجهاز، حتى بعد تسجيل الخروج.</p>'+
+        '<button id="openMyReservations" class="btn ghost" type="button">✦ حساباتي المحجوزة</button>'+
+        '<button id="logout" class="btn ghost" type="button">تسجيل الخروج من هذا الجهاز</button>');
+    $('#openMyReservations').onclick=()=>{closeModal();location.hash='#reservations';};
     $('#logout').onclick=()=>{
-        safeStorage.removeItem(profileKey);
-        profile=null;
-        closeModal();
-        toast('تم تسجيل الخروج من هذا الجهاز');
+        openModal('<section class="rima-logout-confirm" dir="rtl"><div class="rima-logout-icon">↪</div>'+
+            '<h2>هل أنت متأكد من تسجيل الخروج؟</h2>'+
+            '<p>سيتم تسجيل الخروج من حساب المتجر على هذا الجهاز، لكن الحجوزات المقبولة ستبقى محفوظة لهذا الجهاز.</p>'+
+            '<div class="actions"><button id="cancelLogout" class="btn" type="button">إلغاء</button>'+
+            '<button id="confirmLogout" class="btn danger" type="button">نعم، تسجيل الخروج</button></div></section>');
+        $('#cancelLogout').onclick=closeModal;
+        $('#confirmLogout').onclick=()=>{
+            safeStorage.removeItem(profileKey);
+            profile=null;
+            closeModal();
+            location.hash='#home';
+            toast('تم تسجيل الخروج من حساب المتجر');
+        };
     };
 };
-
 function accountCard(a){
     const img=a.cover_image_url||'';
     const reservationBadge=a.reservation_options?.enabled===true?'<span class="tag reservation-available">✦ الحجز متاح</span>':'';
@@ -1742,6 +1745,8 @@ async function loadNotifications(){
             admin_note:n.admin_note||'',
             tracking_order_id:n.tracking_order_id,
             order_kind:n.order_kind,
+            order_id:n.order_id,
+            event_type:n.event_type,
             is_read:n.is_read===true||seenCustomer.has(String(n.id??n.notification_id??`${n.created_at||''}-${n.tracking_order_id||''}`))
         }))
     ].sort((a,b)=>{
@@ -1790,6 +1795,13 @@ async function loadNotifications(){
         const statusMarkup=rejected
             ?'<span class="rima-order-status is-rejected">✕ مرفوض</span>'
             :accepted?'<span class="rima-order-status is-accepted">✓ مقبول</span>':'';
+        if(n.order_kind==='account_reservation'){
+            return '<article class="status-card notification-card notification-order rima-notice-card rima-notice-order rima-reservation-notice '+(unread?'notification-unread':'')+' '+(rejected?'order-rejected':'order-accepted')+'" data-notification-kind="orders" data-notification-id="'+esc(n.id)+'">'+
+                '<div class="rima-notice-card-top"><span class="rima-notice-icon rima-notice-order-icon" aria-hidden="true">✦</span><div class="rima-notice-top-copy"><span class="notification-kind">تحديث حجز الحساب</span><small>RIMA STORE</small></div><div class="rima-order-labels">'+statusMarkup+label+'</div></div>'+
+                '<div class="rima-notice-card-content"><h3>'+esc(n.title)+'</h3><p class="rima-notice-message">'+esc(n.message||'يوجد تحديث بخصوص حجزك.')+'</p>'+
+                (n.admin_note?'<div class="rima-notice-admin-message"><strong>رسالة الإدارة</strong><p>'+esc(n.admin_note)+'</p></div>':'')+'</div>'+
+                dateMarkup+'<div class="rima-notice-actions">'+(accepted?'<a class="announcement-open" href="#reservations">عرض حساباتي المحجوزة ←</a>':'')+'</div></article>';
+        }
         return `<article class="status-card notification-card notification-order rima-notice-card rima-notice-order ${unread?'notification-unread':''} ${rejected?'order-rejected':accepted?'order-accepted':''}" data-notification-kind="orders" data-notification-id="${esc(n.id)}">
             <div class="rima-notice-card-top"><span class="rima-notice-icon rima-notice-order-icon" aria-hidden="true">♧</span><div class="rima-notice-top-copy"><span class="notification-kind">تحديث الطلب</span><small>RIMA STORE</small></div><div class="rima-order-labels">${statusMarkup}${label}</div></div>
             <div class="rima-notice-card-content">
