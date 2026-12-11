@@ -964,7 +964,7 @@ async function loadAccount(id){
 
                 <div class="account-action-buttons">
                     <button id="buyAccount" class="primary-button">شراء الحساب ✦</button>
-                    ${reservationEnabled?'<button id="reserveAccount" class="reserve-account-button" type="button">حجز الحساب ✦</button>':''}
+                    ${reservationEnabled?'<button id="reserveAccount" class="reserve-account-button" type="button">حجز الحساب ✦</button>':'<div class="rima-reservation-unavailable" role="status"><span class="rima-reservation-unavailable-icon" aria-hidden="true">ⓘ</span><span><strong>الحجز غير متوفر لهذا الحساب حالياً</strong><small>يمكنك شراء الحساب مباشرة من الزر أعلاه.</small></span></div>'}
                     <button id="exchangeAccount" class="exchange-account-button" type="button">🔄 تبديل الحساب</button>
                 </div>
             </article>
