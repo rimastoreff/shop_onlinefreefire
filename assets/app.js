@@ -872,30 +872,30 @@ function showAccountPurchase(a){
             <p>${esc(a.title)}</p>
         </div>
         <div class="purchase-steps">
-            <span>١. معلوماتك</span><span>٢. طريقة الدفع</span><span>٣. تأكيد الطلب</span>
+            <span>١. معلومات التواصل</span><span>٢. طريقة الدفع</span><span>٣. معلومات الشحن</span>
         </div>
         ${unavailableMessage}
         <form id="accountOrder" aria-label="نموذج شراء الحساب">
             <div class="purchase-layout">
                 <section class="purchase-col purchase-main-col">
                     <div class="purchase-block purchase-contact-block">
-                        <h3 class="purchase-section-title"><span>01</span> معلومات التواصل</h3>
+                        <h3 class="purchase-section-title"><span>01</span> معلومات التواصل <small class="required-mark">إجباري</small></h3>
                         <div class="purchase-contact-grid">
                             <div class="field">
-                                <label>طريقة التواصل</label>
+                                <label>طريقة التواصل <b class="required-star">*</b></label>
                                 <select name="contactType" required>
                                     <option value="instagram">📸 Instagram</option>
                                     <option value="whatsapp">🟢 WhatsApp</option>
                                 </select>
                             </div>
                             <div class="field">
-                                <label id="contactLabel">اسم المستخدم على Instagram</label>
+                                <label id="contactLabel">اسم المستخدم على Instagram <b class="required-star">*</b></label>
                                 <input name="contact" maxlength="100" placeholder="@username" required>
                             </div>
                         </div>
                     </div>
                     <div class="purchase-block purchase-method-block">
-                        <h3 class="purchase-section-title"><span>02</span> اختر طريقة الدفع</h3>
+                        <h3 class="purchase-section-title"><span>02</span> اختر طريقة الدفع <small class="required-mark">اختيار إجباري</small></h3>
                         <p class="purchase-mini-hint">اختَر طريقة واحدة فقط لإكمال الطلب.</p>
                         <div class="purchase-choice-grid">
                             ${choices||'<p class="muted">لا توجد اختيارات شراء مفعّلة لهذا الحساب حالياً.</p>'}
@@ -918,21 +918,21 @@ function showAccountPurchase(a){
                         <button type="button" class="secondary-button" id="addRecharge">＋ إضافة كود آخر</button>
                     </div>
                     <div id="proofArea" class="field hidden proof-field">
-                        <label class="proof-field-title">إثبات الشحن</label>
+                        <label class="proof-field-title">إثبات الشحن <small class="optional-mark">اختياري</small></label>
                         <label class="proof-upload-card" for="accountProofInput">
                             <span class="proof-upload-icon" aria-hidden="true">↥</span>
                             <span class="proof-upload-copy"><strong id="proofFileName">أرفق صورة إثبات الشحن</strong><small>JPG أو PNG أو WEBP · حتى 8MB</small></span>
                             <span class="proof-upload-action">اختيار صورة</span>
                             <input id="accountProofInput" class="proof-file-input" name="proof" type="file" accept="image/jpeg,image/png,image/webp">
                         </label>
-                        <p class="proof-hint">الصورة اختيارية، لكنها تساعد الإدارة على التحقق من الشحن.</p>
+                        <p class="proof-hint">إرفاق الصورة اختياري، لكنه يساعدنا على التحقق من عملية الشحن.</p>
                     </div>
                     <div id="paymentInfo" class="notice hidden purchase-review-note">راجع معلوماتك واختيارك، ثم اضغط على «تأكيد شراء الحساب» لإرسال طلبك.</div>
                 </section>
             </div>
             <div class="purchase-footer">
                 <button class="primary-button purchase-submit" type="submit" ${choices?'':'disabled'}>تأكيد شراء الحساب ✦</button>
-                <p class="muted purchase-security">لا ترسل كلمة المرور أو بيانات تسجيل الدخول الخاصة بحسابك.</p>
+                <p class="muted purchase-security">تأكد من صحة معلوماتك قبل الإرسال. لا ترسل كلمة مرور حسابك أبداً.</p>
             </div>
         </form>
     `);
