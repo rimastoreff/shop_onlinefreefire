@@ -949,7 +949,7 @@ function showAccountPurchase(a){
     }
     const playerId=String(a.player_id||a.target_player_id||'1455230212');
     openPurchasePage(
-        '<div class="purchase-modal-head rima-purchase-heading"><h2>اختر طريقة الشراء</h2></div>'
+        '<div class="purchase-modal-head rima-purchase-heading"><h2>اختر طريقة الشراء</h2><p>إنزل للأسفل لإتمام العملية</p></div>'
         +'<form id="accountOrder" aria-label="نموذج شراء الحساب" data-player-id="'+esc(playerId)+'">'
         +'<section id="purchaseMethodStep" class="purchase-block rima-method-step"><p class="purchase-mini-hint">اختَر الطريقة المناسبة للمتابعة.</p><div class="purchase-choice-grid rima-method-grid">'+(choices||'<p class="muted">لا توجد طرق شراء مفعّلة لهذا الحساب حالياً.</p>')+'</div>'
         +(!choices?'<div class="notice">يمكنك الرجوع واختيار حساب آخر.</div>':'')+'</section>'
