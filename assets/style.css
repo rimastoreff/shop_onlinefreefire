@@ -7213,3 +7213,36 @@ body.dark-mode .rima-header-sparkle .rima-crown-gem{
 body.dark-mode .rima-header-sparkle .rima-crown-base{
   stroke:#e2baf9!important;
 }
+
+
+/* V21.19 — center the crown precisely inside its header button */
+.nav-center-actions>.rima-kiss-inline-button{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:visible!important;
+}
+.nav-center-actions>.rima-kiss-inline-button>.rima-header-sparkle{
+  position:relative!important;
+  inset:auto!important;
+  display:block!important;
+  flex:0 0 34px!important;
+  width:34px!important;height:34px!important;
+  margin:0 auto!important;
+  padding:0!important;
+  transform:none!important;
+  translate:0 0!important;
+}
+@media(max-width:760px){
+  .nav-center-actions>.rima-kiss-inline-button>.rima-header-sparkle{
+    flex-basis:32px!important;width:32px!important;height:32px!important;
+  }
+}
+@media(max-width:390px){
+  .nav-center-actions>.rima-kiss-inline-button>.rima-header-sparkle{
+    flex-basis:30px!important;width:30px!important;height:30px!important;
+  }
+}
