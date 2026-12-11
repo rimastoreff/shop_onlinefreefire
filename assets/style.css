@@ -7637,3 +7637,11 @@ body.dark-mode .rima-proof-confirm-no{background:#39313f;border-color:#65576d;co
 #proofArea{margin-top:22px!important}
 body.dark-mode .proof-add-more{background:linear-gradient(110deg,#302638,#393027);border-color:#806b91;color:#e8d9f2}
 body.dark-mode .proof-file-chip{background:#302a36;border-color:#5d4d66;color:#eee4f2}
+
+.proof-add-more{display:block;width:100%;margin:13px 0 5px;padding:13px 16px;border:1px dashed #b79bca;border-radius:14px;background:linear-gradient(110deg,#fbf5ff,#fff9ed);color:#76578d;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.proof-selected-files{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 5px}
+.proof-file-chip{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid #e2d6e9;border-radius:10px;background:#fff;color:#695a70;font-size:11px;max-width:100%;overflow-wrap:anywhere}
+.reserve-proof-field,#proofArea{margin-top:24px!important}
+.reserve-proof-upload{margin-bottom:8px!important}
+body.dark-mode .proof-add-more{background:linear-gradient(110deg,#302638,#393027);border-color:#806b91;color:#e8d9f2}
+body.dark-mode .proof-file-chip{background:#302a36;border-color:#5d4d66;color:#eee4f2}
