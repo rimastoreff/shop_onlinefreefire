@@ -1088,8 +1088,34 @@ function showAccountPurchase(a){
             extraCol.prepend(rechargeArea);
         }
 
-        // Keep the review note and final confirmation together at the bottom.
+        // Keep the confirmation directly after the fields required by the selected method.
         purchaseFooter.prepend(paymentInfo);
+        const finalStep=needsPlayerId?proofArea:needsRecharge?rechargeArea:selectedChoice;
+        if(finalStep)finalStep.after(purchaseFooter);
+        else form.appendChild(purchaseFooter);
+
+        // A fixed side arrow guides the visitor until the next section enters view.
+        let scrollCue=$('#rimaPurchaseScrollCue');
+        if(!scrollCue){
+            scrollCue=document.createElement('span');
+            scrollCue.id='rimaPurchaseScrollCue';
+            scrollCue.className='rima-purchase-scroll-cue';
+            scrollCue.textContent='↓';
+            scrollCue.setAttribute('aria-hidden','true');
+            document.body.appendChild(scrollCue);
+        }
+        scrollCue.classList.toggle('is-visible',!!selectedChoice);
+        if(window.rimaPurchaseCueObserver)window.rimaPurchaseCueObserver.disconnect();
+        const cueTarget=needsPlayerId?playerArea:needsRecharge?rechargeArea:null;
+        if(cueTarget&&'IntersectionObserver' in window){
+            window.rimaPurchaseCueObserver=new IntersectionObserver(entries=>{
+                const reached=entries.some(entry=>entry.isIntersecting&&entry.intersectionRatio>=0.2);
+                scrollCue.classList.toggle('is-visible',!reached);
+            },{threshold:[0,0.2,0.5]});
+            window.rimaPurchaseCueObserver.observe(cueTarget);
+        }else if(!cueTarget){
+            scrollCue.classList.remove('is-visible');
+        }
 
         if(needsRecharge&&!$('#rechargeRows').children.length){
             $('#rechargeRows').innerHTML=rechargeRow(0,v);
