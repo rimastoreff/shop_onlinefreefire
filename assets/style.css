@@ -6412,3 +6412,5 @@ body.dark-mode .nav-actions #notificationBtn,body.dark-mode .nav-actions .header
  .nav-actions .menu-button{padding:0 6px}
  .menu-button-label{font-size:9px}
 }
+
+.nav-links .menu-profile-button{display:flex;align-items:center;justify-content:flex-start;min-height:42px;width:100%;padding:9px 13px;border:0;border-radius:12px;background:var(--pink-light);color:var(--text);font:800 13px Cairo,sans-serif;text-align:right;cursor:pointer}
