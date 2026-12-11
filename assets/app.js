@@ -978,8 +978,22 @@ function showAccountPurchase(a){
 
     const sync=()=>{
         const v=form.querySelector('[name=option]:checked')?.value||'';
-        $('#playerArea').classList.toggle('hidden',!['diamonds','membership'].includes(v));
-        $('#proofArea').classList.toggle('hidden',!['diamonds','membership'].includes(v));
+        const playerArea=$('#playerArea');
+        const choiceGrid=$('.purchase-choice-grid');
+        const selectedChoice=form.querySelector('[name=option]:checked')?.closest('.purchase-choice');
+        const needsPlayerId=['diamonds','membership'].includes(v);
+
+        playerArea.classList.toggle('hidden',!needsPlayerId);
+        form.querySelectorAll('.purchase-choice').forEach(choice=>choice.classList.remove('player-id-anchor'));
+        if(needsPlayerId&&selectedChoice){
+            selectedChoice.classList.add('player-id-anchor');
+            playerArea.classList.add('player-id-inline');
+            choiceGrid.appendChild(playerArea);
+        }else{
+            playerArea.classList.remove('player-id-inline');
+            $('.purchase-method-block').appendChild(playerArea);
+        }
+        $('#proofArea').classList.toggle('hidden',!needsPlayerId);
         $('#rechargeArea').classList.toggle('hidden',!['orange','inwi'].includes(v));
         $('#paymentInfo').classList.toggle('hidden',!v);
 
