@@ -980,7 +980,7 @@ function showAccountPurchase(a){
         const currency=cfg.currency||a.currency||'DH';
         const methodLabel=selected==='orange'?'🍋 Orange':selected==='inwi'?'🍇 Inwi':selected==='diamonds'?'شحن الجواهر':'العضوية';
         const quantityLabel=selected==='diamonds'?quantity.toLocaleString('fr-MA')+' جوهرة':selected==='membership'?quantity+' عضوية '+(cfg.period==='monthly'?'شهرية':'أسبوعية'):'';
-        $('#selectedPurchaseSummary').innerHTML='<span class="rima-summary-label">الخدمة المطلوبة</span><strong>'+methodLabel+'</strong><div class="rima-summary-meta">
+        $('#selectedPurchaseSummary').innerHTML='<span class="rima-summary-label">الخدمة المطلوبة</span><strong>'+methodLabel+'</strong><div class="rima-summary-meta">'
             +(quantityLabel?'<span>الكمية المطلوبة: <b>'+quantityLabel+'</b></span>':'')
             +'<span>المبلغ: <b>'+(price>0?money(price,currency):'حسب الاتفاق')+'</b></span></div>';
         $('#rimaQuantitySummary').textContent=quantityLabel?'الكمية المطلوبة: '+quantityLabel:'';
