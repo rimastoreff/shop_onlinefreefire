@@ -3974,3 +3974,124 @@ footer{background:var(--rima-card)!important;border-top:1px solid var(--rima-lin
     .dynamic-offer-grid .offer-price strong{font-size:14px}
     .dynamic-offer-grid .offer-card .btn{font-size:10px;padding:9px 5px;min-height:38px}
 }
+
+
+/* RIMA — account catalogue: two clear cards per row */
+.dynamic-account-grid{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:18px!important;
+    align-items:stretch!important;
+}
+.dynamic-account-grid .account-showcase-card{
+    display:flex!important;
+    flex-direction:column!important;
+    min-width:0!important;
+    padding:0!important;
+    border:1px solid #eadfea!important;
+    border-radius:19px!important;
+    background:#fff!important;
+    box-shadow:0 8px 24px rgba(72,48,83,.07)!important;
+    overflow:hidden!important;
+}
+.dynamic-account-grid .account-showcase-card>img,
+.dynamic-account-grid .account-card-placeholder{
+    width:100%!important;
+    height:clamp(125px,22vw,220px)!important;
+    object-fit:cover!important;
+    border-radius:0!important;
+}
+.dynamic-account-grid .account-card-body{
+    display:flex!important;
+    flex:1!important;
+    flex-direction:column!important;
+    gap:9px!important;
+    padding:15px!important;
+    min-width:0!important;
+}
+.dynamic-account-grid .account-card-top h3{
+    color:#514258!important;
+    font-size:clamp(13px,1.7vw,18px)!important;
+    line-height:1.6!important;
+    overflow-wrap:anywhere;
+}
+.dynamic-account-grid .account-card-price{
+    margin:2px 0!important;
+    padding:10px 11px!important;
+    border:1px solid #eaddec!important;
+    border-radius:12px!important;
+    background:linear-gradient(110deg,#fff7fb,#f5f0fb)!important;
+}
+.dynamic-account-grid .account-card-price span{
+    font-size:11px!important;
+    color:#817488!important;
+}
+.dynamic-account-grid .account-card-price strong{
+    font-size:clamp(13px,1.8vw,18px)!important;
+    color:#875b91!important;
+}
+.account-options-list{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    padding:10px;
+    border:1px solid #eee6f0;
+    border-radius:12px;
+    background:#fcfafd;
+}
+.account-options-title{
+    margin-bottom:2px;
+    color:#68566f;
+    font-size:11px;
+    font-weight:900;
+}
+.account-option-row{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:7px;
+    padding-top:6px;
+    border-top:1px solid #f0eaf2;
+    color:#75677b;
+    font-size:10px;
+    line-height:1.7;
+}
+.account-option-row strong{
+    flex:0 0 auto;
+    color:#8a6294;
+    font-size:11px;
+    font-weight:900;
+}
+.dynamic-account-grid .account-card-description{
+    margin:0!important;
+    color:#786d7e!important;
+    font-size:11px!important;
+    line-height:1.85!important;
+    white-space:pre-line!important;
+    overflow-wrap:anywhere;
+}
+.dynamic-account-grid .account-card-body>.primary-button{
+    width:100%!important;
+    margin-top:auto!important;
+    padding:10px 7px!important;
+    font-size:11px!important;
+    line-height:1.6!important;
+}
+@media(max-width:480px){
+    .dynamic-account-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+    .dynamic-account-grid .account-showcase-card{border-radius:14px!important}
+    .dynamic-account-grid .account-showcase-card>img,
+    .dynamic-account-grid .account-card-placeholder{height:112px!important}
+    .dynamic-account-grid .account-card-body{padding:9px!important;gap:7px!important}
+    .dynamic-account-grid .account-card-top{gap:5px!important}
+    .dynamic-account-grid .account-card-top h3{font-size:11px!important}
+    .dynamic-account-grid .account-card-price{padding:7px!important;gap:4px!important}
+    .dynamic-account-grid .account-card-price span{font-size:9px!important}
+    .dynamic-account-grid .account-card-price strong{font-size:12px!important}
+    .account-options-list{padding:7px!important;gap:5px!important}
+    .account-options-title{font-size:9px!important}
+    .account-option-row{font-size:9px!important;gap:4px!important}
+    .account-option-row strong{font-size:9px!important}
+    .dynamic-account-grid .account-card-description{font-size:9px!important;line-height:1.7!important}
+    .dynamic-account-grid .account-card-body>.primary-button{font-size:9px!important;padding:8px 4px!important}
+}
