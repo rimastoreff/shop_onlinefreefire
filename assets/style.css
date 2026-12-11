@@ -5133,3 +5133,60 @@ body.purchase-page-open{overflow:hidden!important}
  .account-purchase-content #accountOrder .purchase-contact-grid{grid-template-columns:minmax(0,1fr)!important}
  .account-purchase-content #accountOrder .purchase-choice-grid{grid-template-columns:minmax(0,1fr)!important}
 }
+
+
+/* Keep the selected top-up option and Player ID side by side */
+.account-purchase-content #accountOrder .purchase-choice-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ align-items:stretch!important;
+}
+.account-purchase-content #accountOrder .purchase-choice.player-id-anchor{
+ grid-column:1!important;grid-row:1!important;
+ border-color:#bda0c7!important;background:#f8f2fa!important;
+ box-shadow:0 0 0 2px rgba(177,143,190,.10)!important;
+}
+.account-purchase-content #accountOrder .purchase-method-block .player-id-panel.player-id-inline{
+ grid-column:2!important;grid-row:1!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:center!important;gap:7px!important;min-width:0!important;
+ min-height:58px!important;margin:0!important;padding:9px 10px!important;
+ border:1px solid #e6d8eb!important;border-radius:13px!important;
+ background:linear-gradient(145deg,#faf5fc,#f3ebf6)!important;
+ box-shadow:none!important;
+}
+.account-purchase-content #accountOrder .player-id-inline .player-id-heading{
+ display:flex!important;align-items:center!important;gap:6px!important;min-width:0!important;
+}
+.account-purchase-content #accountOrder .player-id-inline .player-id-icon{
+ width:25px!important;height:25px!important;flex:0 0 25px!important;font-size:13px!important;
+}
+.account-purchase-content #accountOrder .player-id-inline .player-id-heading b{
+ display:block!important;font-size:10px!important;line-height:1.35!important;
+}
+.account-purchase-content #accountOrder .player-id-inline .player-id-heading small{
+ display:block!important;font-size:8px!important;line-height:1.3!important;
+}
+.account-purchase-content #accountOrder .player-id-inline .player-copy-row{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:5px!important;min-width:0!important;
+}
+.account-purchase-content #accountOrder .player-id-inline .player-copy-row strong{
+ font-size:12px!important;letter-spacing:.2px!important;
+}
+.account-purchase-content #accountOrder .player-id-inline .player-copy-row .btn{
+ min-height:27px!important;padding:4px 7px!important;font-size:9px!important;white-space:nowrap!important;
+}
+@media(max-width:370px){
+ .account-purchase-content #accountOrder .purchase-choice-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
+ .account-purchase-content #accountOrder .purchase-choice.player-id-anchor{
+  grid-column:1!important;grid-row:1!important;
+ }
+ .account-purchase-content #accountOrder .purchase-method-block .player-id-panel.player-id-inline{
+  grid-column:2!important;grid-row:1!important;padding:7px!important;
+ }
+ .account-purchase-content #accountOrder .player-id-inline .player-copy-row{
+  flex-wrap:wrap!important;
+ }
+}
