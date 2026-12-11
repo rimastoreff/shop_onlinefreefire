@@ -58,7 +58,7 @@ function showWelcome(name,isFirstVisit=false,gender=''){
     if(previous)previous.remove();
     clearTimeout(window.rimaWelcomeTimer);
     const safeName=String(name||'').trim().slice(0,24)||'زائرنا';
-    const title=isFirstVisit?`مرحباً، ${safeName} ✨`:(gender==='girl'?'مرحباً بعودتك يا حبيبتي 🎀':'مرحباً بعودتك يا أسطورة ⚡');
+    const title=isFirstVisit?(gender==='girl'?'مرحباً يا حبيبتي 🎀':'مرحباً يا أسطورة ⚡'):(gender==='girl'?'مرحباً بعودتك يا حبيبتي 🎀':'مرحباً بعودتك يا أسطورة ⚡');
     const subtitle=isFirstVisit?'أهلاً بك في RIMA STORE FF':'سعداء بعودتك إلى RIMA STORE FF';
     const el=document.createElement('section');
     el.id='rimaWelcomeToast';el.className='rima-welcome-toast';
