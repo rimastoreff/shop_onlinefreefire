@@ -53,8 +53,9 @@ function toast(msg){
     window.toastTimer=setTimeout(()=>{t.style.display='none'},3500);
 }
 
-function showKissMessage(){
-    const message=profile?.gender==='girl'?'موااااح خدي قبلة حبيبتي 💋':'موااااح خد قبلة اسطورتي 💋';
+let rimaHiddenEmojiClicks=0;
+function showKissMessage(messageOverride){
+    const message=messageOverride||(profile?.gender==='girl'?'موااااح خدي قبلة حبيبتي 💋':'موااااح خد قبلة اسطورتي 💋');
     let notice=$('#rimaKissNotice');
     if(!notice){
         notice=document.createElement('div');
@@ -71,45 +72,26 @@ function showKissMessage(){
     clearTimeout(window.rimaKissTimer);
     window.rimaKissTimer=setTimeout(()=>notice.classList.remove('rima-kiss-show'),3200);
 }
-let rimaCornerClickCount=0;
-function showCornerClickMessage(){
-    const isGirl=profile?.gender==='girl';
-    rimaCornerClickCount++;
-    if(rimaCornerClickCount===1){
-        toast(isGirl?'ماذا تريد يا حبيبتي🥰 (اضغطي مرة ثانية)':'ماذا تريد يا اسطورتي🥰 (اضغط مرة ثانية)');
-        return;
-    }
-    if(rimaCornerClickCount===2){
-        toast(isGirl?'هممم ايش بدك حبي🙃؟؟ (اضغطي مرة ثالثة)':'هممم ايش بدك🙃؟؟ (اضغط مرة ثالثة)');
-        return;
-    }
-    if(rimaCornerClickCount===3){
-        toast('راح أخيفك في المرة القادمة 😒');
-        return;
-    }
-    rimaCornerClickCount=0;
-    showSpookyStoreWelcome();
-}
-function showSpookyStoreWelcome(){
-    const previous=$('#rimaSpookyWelcome');
+function showEmojiFinalScreen(){
+    const previous=$('#rimaEmojiFinalScreen');
     if(previous)previous.remove();
     const el=document.createElement('section');
-    el.id='rimaSpookyWelcome';
-    el.className='rima-welcome-overlay';
+    el.id='rimaEmojiFinalScreen';
+    el.className='rima-welcome-overlay rima-emoji-final-overlay';
     el.setAttribute('role','dialog');
     el.setAttribute('aria-modal','true');
     el.setAttribute('aria-live','polite');
     el.setAttribute('dir','rtl');
     el.innerHTML=`
-        <div class="rima-welcome-card">
+        <div class="rima-welcome-card rima-emoji-final-card">
             <button class="rima-welcome-close" type="button" aria-label="إغلاق">×</button>
             <div class="rima-welcome-orbit rima-welcome-orbit-one"></div>
             <div class="rima-welcome-orbit rima-welcome-orbit-two"></div>
             <div class="rima-welcome-emblem" aria-hidden="true"><span>👻</span><i>✦</i></div>
             <span class="rima-welcome-kicker">RIMA STORE FF</span>
-            <strong class="rima-welcome-brand">بووووووه👻</strong>
+            <strong class="rima-welcome-title rima-emoji-boo">بووووووه👻</strong>
             <span class="rima-welcome-divider"><i>✦</i></span>
-            <strong class="rima-welcome-title">روح اشتري حساب الحين🙂</strong>
+            <strong class="rima-emoji-final-message">روح اشتري حساب الحين🙂</strong>
             <span class="rima-welcome-bottom-mark" aria-hidden="true">✧　✦　✧</span>
         </div>`;
     document.body.appendChild(el);
@@ -120,6 +102,24 @@ function showSpookyStoreWelcome(){
     el.querySelector('.rima-welcome-close').addEventListener('click',close);
     el.addEventListener('click',event=>{if(event.target===el)close()});
 }
+function handleKissCornerClick(){
+    const girl=profile?.gender==='girl';
+    rimaHiddenEmojiClicks++;
+    if(rimaHiddenEmojiClicks===1){
+        showKissMessage(girl?'ماذا تريد يا حبيبتي🥰 (اضغطي مرة ثانية)':'ماذا تريد يا اسطورتي🥰 (اضغط مرة ثانية)');
+        return;
+    }
+    if(rimaHiddenEmojiClicks===2){
+        showKissMessage(girl?'همممم ايش بدك حبي🙃؟؟ (اضغطي مرة ثالثة)':'همممم ايش بدك🙃؟؟ (اضغط مرة ثالثة)');
+        return;
+    }
+    if(rimaHiddenEmojiClicks===3){
+        showKissMessage('راح أخيفك في المرة القادمة 😒');
+        return;
+    }
+    rimaHiddenEmojiClicks=0;
+    showEmojiFinalScreen();
+}
 function ensureKissCornerButton(){
     if($('#rimaKissCornerButton'))return;
     const button=document.createElement('button');
@@ -127,9 +127,9 @@ function ensureKissCornerButton(){
     button.className='rima-kiss-corner-button';
     button.type='button';
     button.textContent='🫣';
-    button.setAttribute('aria-label','اضغط لعرض رسائل المتجر');
+    button.setAttribute('aria-label','اضغط لعرض رسالة لطيفة');
     button.title='اضغط هنا';
-    button.addEventListener('click',showCornerClickMessage);
+    button.addEventListener('click',handleKissCornerClick);
     document.body.appendChild(button);
 }
 function showWelcome(name,isFirstVisit=false,gender=''){
