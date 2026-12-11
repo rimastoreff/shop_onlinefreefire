@@ -7386,3 +7386,50 @@ body.dark-mode #accountReservationForm .reserve-recharge-details .field label{co
 body.dark-mode #accountReservationForm .reserve-recharge-details input,body.dark-mode #accountReservationForm .reserve-recharge-details select{background:#211f26!important;color:#f5edf6!important;border-color:#806f49!important}
 body.dark-mode #accountReservationForm .reserve-recharge-details .proof-hint{background:#393222!important;color:#f2dfac!important;border-color:#79683f!important}
 @media(max-width:480px){#accountReservationForm .rima-method-grid .reserve-method-choice{min-height:136px!important;padding:15px 13px!important}#accountReservationForm .rima-method-grid .reserve-method-choice .reserve-method-copy b{font-size:18px!important}#accountReservationForm .reserve-player-copy-row{align-items:stretch!important}#accountReservationForm .reserve-copy-button{width:100%!important}}
+
+
+/* Reservation details: clear step controls, guided scroll and proof image layout */
+#reservationDetailsStep{display:flex;flex-direction:column;gap:14px;scroll-margin-top:18px}
+#reservationDetailsStep.hidden{display:none!important}
+.rima-reservation-step-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 3px}
+.rima-reservation-step-controls .rima-back-arrow{position:static!important;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:82px;min-height:46px;padding:9px 13px;border-radius:14px;font-weight:900}
+.rima-reservation-step-controls .rima-back-arrow span{font-size:12px}
+.rima-reservation-scroll-down{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:9px 16px;border:1px solid #c7a957;border-radius:14px;background:linear-gradient(120deg,#fff9e8,#f4f9ed);color:#547b46;font:900 12px Cairo,sans-serif;box-shadow:0 5px 14px rgba(69,105,61,.1);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.rima-reservation-scroll-down:active{transform:translateY(1px);box-shadow:0 2px 7px rgba(69,105,61,.12)}
+.rima-reservation-scroll-down span{display:grid;place-items:center;width:25px;height:25px;border-radius:9px;background:linear-gradient(135deg,#d9edc9,#fff0bd);color:#39794c;font-size:18px;line-height:1}
+.reserve-proof-field{display:flex;flex-direction:column;gap:11px;padding:16px!important;border:1px solid #d7c38d!important;border-radius:19px!important;background:linear-gradient(145deg,#fffdf7,#f2f9f3)!important;min-width:0}
+.reserve-proof-field .proof-field-title{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:14px;line-height:1.8}
+.reserve-proof-field .optional-mark{display:inline-flex;align-items:center;padding:3px 9px;border-radius:30px;background:#eef7e9;color:#4d7d43;font-size:10px;font-weight:900}
+.reserve-proof-upload{display:grid!important;grid-template-columns:48px minmax(0,1fr);grid-template-areas:"icon copy" "action action";align-items:center;gap:10px 12px;width:100%;min-height:unset!important;padding:14px!important;border:1.5px dashed #bca45f!important;border-radius:16px!important;background:linear-gradient(125deg,#fff,#f5faf3)!important;box-sizing:border-box;overflow:hidden}
+.reserve-proof-upload .proof-upload-icon{grid-area:icon;width:46px!important;height:46px!important;display:grid;place-items:center;border-radius:14px!important;background:linear-gradient(135deg,#e4f2dc,#fff0c8)!important;color:#477d4c!important;font-size:23px}
+.reserve-proof-upload .proof-upload-copy{grid-area:copy;display:flex;flex-direction:column;gap:5px;min-width:0}
+.reserve-proof-upload .proof-upload-copy strong{font-size:12px;line-height:1.8;overflow-wrap:anywhere;color:#3f6348}
+.reserve-proof-upload .proof-upload-copy small{font-size:10px;line-height:1.8;color:#7d806e;white-space:normal}
+.reserve-proof-upload .proof-upload-action{grid-area:action;display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;padding:8px 12px;border:1px solid #b8cda9!important;border-radius:12px!important;background:linear-gradient(110deg,#eaf5e5,#fff4d8)!important;color:#3f7548!important;font-size:12px;font-weight:900;box-sizing:border-box}
+.reserve-proof-upload.has-file{border-style:solid!important;border-color:#64a476!important;background:linear-gradient(120deg,#f1fbf2,#fffaf0)!important}
+.reserve-proof-preview{display:flex;justify-content:center;align-items:center;width:100%;min-height:100px;padding:9px;border:1px solid #c6d8bd;border-radius:16px;background:#f8fcf5;box-sizing:border-box;overflow:hidden}
+.reserve-proof-preview img{display:block;width:auto;max-width:100%;max-height:240px;object-fit:contain;border-radius:10px;box-shadow:0 4px 15px rgba(31,67,42,.13)}
+.reserve-proof-field .proof-hint{margin:0;padding:9px 11px;border-radius:11px;background:#fff9e9;color:#806b3f;font-size:11px;line-height:1.9}
+.reserve-proof-field .reserve-proof-error{line-height:1.9}
+#reservationRechargeDetails{display:flex;flex-direction:column;gap:13px;min-width:0}
+#reservationRechargeDetails.hidden{display:none!important}
+#reservationRechargeDetails .field{margin:0;min-width:0}
+#reservationRechargeDetails input,#reservationRechargeDetails select{width:100%;min-width:0;min-height:54px;box-sizing:border-box;border-radius:14px}
+#reservationDetailsStep .purchase-footer{position:static!important;margin:0!important;padding-bottom:8px}
+body.dark-mode .rima-reservation-scroll-down{background:linear-gradient(120deg,#26382a,#3b3421);border-color:#9d8548;color:#d4e7c9}
+body.dark-mode .rima-reservation-scroll-down span{background:linear-gradient(135deg,#38513b,#594a2a);color:#d9edce}
+body.dark-mode .reserve-proof-field{background:linear-gradient(145deg,#202b22,#2e2b20)!important;border-color:#907a45!important}
+body.dark-mode .reserve-proof-upload{background:#252e27!important;border-color:#927f4e!important}
+body.dark-mode .reserve-proof-upload .proof-upload-copy strong{color:#d7e8d5}
+body.dark-mode .reserve-proof-upload .proof-upload-copy small{color:#b8c3b5}
+body.dark-mode .reserve-proof-upload .proof-upload-action{background:linear-gradient(110deg,#2c4430,#44391f)!important;border-color:#718c63!important;color:#d9ebd0!important}
+body.dark-mode .reserve-proof-preview{background:#202a22;border-color:#627b60}
+body.dark-mode .reserve-proof-field .proof-hint{background:#393321;color:#e4d4a5}
+@media(max-width:480px){
+ .rima-reservation-step-controls{gap:9px}
+ .rima-reservation-step-controls .rima-back-arrow,.rima-reservation-scroll-down{min-height:44px;padding:8px 11px;font-size:11px}
+ .reserve-proof-field{padding:12px!important}
+ .reserve-proof-upload{grid-template-columns:42px minmax(0,1fr);gap:9px;padding:11px!important}
+ .reserve-proof-upload .proof-upload-icon{width:40px!important;height:40px!important}
+ .reserve-proof-preview img{max-height:200px}
+}
