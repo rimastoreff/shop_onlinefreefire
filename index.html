@@ -217,7 +217,7 @@
         appStarted=true;
         if(watchdog)clearTimeout(watchdog);
         var script=document.createElement('script');
-        script.src='assets/app.js?v=20261211-newday';
+        script.src='assets/app.js?v=20261212-48h-buttons';
         script.async=false;
         script.onload=function(){console.info('RIMA STORE: storefront interactions script loaded');};
         script.onerror=function(){
@@ -244,7 +244,7 @@
     }
 
     // Never let a slow/blocked third-party CDN leave every storefront button inactive.
-    watchdog=setTimeout(loadApp,3500);
+    watchdog=setTimeout(loadApp,12000);
     trySupabase();
 })();
 </script>
