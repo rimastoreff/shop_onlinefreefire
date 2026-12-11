@@ -59,32 +59,37 @@ function showWelcome(name,isFirstVisit=false,gender=''){
     clearTimeout(window.rimaWelcomeTimer);
     const safeName=String(name||'').trim().slice(0,24)||'زائرنا';
     const title=isFirstVisit?(gender==='girl'?'مرحباً يا حبيبتي 🎀':'مرحباً يا أسطورة ⚡'):(gender==='girl'?'مرحباً بعودتك يا حبيبتي 🎀':'مرحباً بعودتك يا أسطورة ⚡');
-    const subtitle=isFirstVisit?'أهلاً بك في RIMA STORE FF':'سعداء بعودتك إلى RIMA STORE FF';
+    const subtitle=isFirstVisit?'أهلاً بك لأول مرة في RIMA STORE FF':'سعداء بعودتك إلى عائلة RIMA STORE FF';
     const el=document.createElement('section');
-    el.id='rimaWelcomeToast';el.className='rima-welcome-toast';
-    el.setAttribute('role','status');el.setAttribute('aria-live','polite');el.setAttribute('dir','rtl');
+    el.id='rimaWelcomeToast';el.className='rima-welcome-overlay';
+    el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-live','polite');el.setAttribute('dir','rtl');
     el.innerHTML=`
-        <button class="rima-welcome-close" type="button" aria-label="إغلاق رسالة الترحيب">×</button>
-        <div class="rima-welcome-emblem" aria-hidden="true"><span>R</span><i>✦</i></div>
-        <div class="rima-welcome-copy">
-            <span class="rima-welcome-kicker">RIMA STORE FF · ✦</span>
+        <div class="rima-welcome-card">
+            <button class="rima-welcome-close" type="button" aria-label="إغلاق رسالة الترحيب">×</button>
+            <div class="rima-welcome-orbit rima-welcome-orbit-one"></div>
+            <div class="rima-welcome-orbit rima-welcome-orbit-two"></div>
+            <div class="rima-welcome-emblem" aria-hidden="true"><span>R</span><i>✦</i></div>
+            <span class="rima-welcome-kicker">WELCOME TO</span>
+            <strong class="rima-welcome-brand">RIMA STORE FF</strong>
+            <span class="rima-welcome-divider"><i>✦</i></span>
             <strong class="rima-welcome-title"></strong>
+            <span class="rima-welcome-name"></span>
             <small class="rima-welcome-subtitle"></small>
-        </div>
-        <span class="rima-welcome-spark" aria-hidden="true">✧</span>
-        <span class="rima-welcome-progress" aria-hidden="true"></span>`;
+            <span class="rima-welcome-bottom-mark" aria-hidden="true">✧　✦　✧</span>
+            <span class="rima-welcome-progress" aria-hidden="true"></span>
+        </div>`;
     el.querySelector('.rima-welcome-title').textContent=title;
+    el.querySelector('.rima-welcome-name').textContent=safeName;
     el.querySelector('.rima-welcome-subtitle').textContent=subtitle;
     document.body.appendChild(el);
     const close=()=>{
         clearTimeout(window.rimaWelcomeTimer);
         el.classList.add('rima-welcome-leaving');
-        setTimeout(()=>el.remove(),260);
+        setTimeout(()=>el.remove(),360);
     };
     el.querySelector('.rima-welcome-close').addEventListener('click',close);
-    window.rimaWelcomeTimer=setTimeout(close,2000);
+    window.rimaWelcomeTimer=setTimeout(close,5000);
 }
-
 function welcomeSessionKey(){
     return 'rima_welcome_shown_' + String(profile?.token||'guest');
 }
