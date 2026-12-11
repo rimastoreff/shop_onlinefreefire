@@ -5848,7 +5848,7 @@ body.dark-mode .rima-help-step strong{color:#f5edf8}
 .rima-success-order-box{padding:14px 15px;border:1px solid #e4d7e9;border-radius:18px;background:linear-gradient(140deg,#fcf8fd,#f5edf8);text-align:center}
 .rima-success-order-box>span{display:block;color:#85718e;font-size:11px;font-weight:800}
 .rima-success-order-number{margin:7px 0 9px;color:#49305f;font-size:25px;font-weight:900;letter-spacing:1.3px;overflow-wrap:anywhere}
-.rima-copy-order{min-height:34px;padding:6px 13px;border:1px solid #d9c8e2;border-radius:10px;background:#fff;color:#6e4b83;font:800 11px inherit;cursor:pointer}
+.rima-copy-order{min-height:34px;padding:6px 13px;border:1px solid #d9c8e2;border-radius:10px;background:#fff;color:#6e4b83;font-family:inherit;font-size:11px;font-weight:800;cursor:pointer}
 .rima-copy-order.is-copied{border-color:#b9d8c3;background:#eff8f1;color:#39764b}
 .rima-success-next-step{display:flex;align-items:flex-start;gap:10px;margin:13px 0;padding:11px 12px;border:1px solid #e9e2ed;border-radius:13px;background:var(--surface,#fff);text-align:right}
 .rima-success-next-icon{display:grid;place-items:center;flex:0 0 23px;width:23px;height:23px;border-radius:50%;background:#eee5f3;color:#76518c;font-size:13px;font-weight:900}
