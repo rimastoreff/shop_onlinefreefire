@@ -71,7 +71,7 @@ function getSeenCustomerNotifications(){try{return new Set(JSON.parse(safeStorag
 function saveSeenCustomerNotifications(ids){safeStorage.setItem(customerNotificationSeenKey,JSON.stringify([...ids].slice(-1000)))}
 function markAnnouncementSeen(id){const seen=getSeenAnnouncements();seen.add(String(id));saveSeenAnnouncements(seen)}
 function markCustomerNotificationSeen(id){const seen=getSeenCustomerNotifications();seen.add(String(id));saveSeenCustomerNotifications(seen)}
-async function fetchStoreAnnouncements(){try{const {data,error}=await db.from('store_announcements').select('id,account_id,account_title,category,title,message,category_label,created_at').order('created_at',{ascending:false}).limit(100);if(error)throw error;return data||[]}catch(e){console.warn('Store announcements unavailable',e);return []}}
+async function fetchStoreAnnouncements(){try{const {data,error}=await db.rpc('get_customer_store_announcements_v1',{p_customer_token:getToken()});if(error)throw error;return data||[]}catch(e){console.warn('Store announcements unavailable',e);return []}}
 
 async function combineProofImages(files){
  const list=[...files];if(!list.length)return null;if(list.length>8)throw new Error('يمكنك اختيار 8 صور كحد أقصى.');
