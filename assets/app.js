@@ -44,14 +44,14 @@ try{
     window.scrollTo(0,0);
 }catch(_){}
 const hideWelcomeKey='rima_store_hide_welcome_v1';
-const versionIntroKey='rima_store_version_intro_v1';
+const versionIntroKey='rima_store_version_intro_v2';
 function isWelcomeHidden(){return safeStorage.getItem(hideWelcomeKey)==='1'}
 async function showRegisteredVersionIntro(){
     if(!profile?.token)return;
     const key=versionIntroKey+'_'+String(profile.token);
     if(safeStorage.getItem(key)==='1')return;
     const overlay=showStoreLoading('جاري تحميل آخر إصدار للموقع...');
-    await new Promise(resolve=>setTimeout(resolve,1900));
+    await new Promise(resolve=>setTimeout(resolve,3000));
     hideStoreLoading();
     safeStorage.setItem(key,'1');
 }
@@ -387,6 +387,27 @@ document.addEventListener('keydown',event=>{
 $('#closeModal')?.addEventListener('click',closeModal);
 $('#modal')?.addEventListener('click',event=>{
     if(event.target?.id==='modal')closeModal();
+});
+
+// Polished help panel; keep the original help guidance text intact.
+$('#helpBtn')?.addEventListener('click',()=>{
+    openModal(`
+        <section class="rima-help-panel" dir="rtl">
+            <div class="rima-help-emblem" aria-hidden="true">ⓘ</div>
+            <span class="rima-help-kicker">RIMA STORE FF</span>
+            <h2>المساعدة والدعم</h2>
+            <p class="rima-help-intro">نحن هنا لمساعدتك على استخدام المتجر بسهولة.</p>
+            <div class="rima-help-step">
+                <span class="rima-help-step-icon">↻</span>
+                <div><strong>تحديث الصفحة</strong><p>إذا لم تظهر لك المعلومات أو التغييرات، جرّب تحديث الصفحة.</p></div>
+            </div>
+            <div class="rima-help-step">
+                <span class="rima-help-step-icon">♡</span>
+                <div><strong>هل ما زالت المشكلة؟</strong><p>إذا واجهت مشكلاً، يمكنك تحديث الصفحة. وإذا استمر المشكل تواصل معنا عبر Instagram.</p></div>
+            </div>
+            <a class="rima-help-contact" href="https://www.instagram.com/rima.store.freefire/" target="_blank" rel="noopener noreferrer">التواصل عبر Instagram <span aria-hidden="true">↗</span></a>
+        </section>
+    `);
 });
 
 function getToken(){return profile?.token||''}
