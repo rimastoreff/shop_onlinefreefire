@@ -36,6 +36,27 @@ let pendingPaymentMethod=null;
 const announcementSeenKey='rima_store_seen_announcements_v1';
 const customerNotificationSeenKey='rima_store_seen_customer_notifications_v1';
 
+// Always open the storefront at its home page after a full page re-entry.
+// In-site navigation still uses the hash normally without reloading.
+try{
+    if('scrollRestoration' in history)history.scrollRestoration='manual';
+    if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+    window.scrollTo(0,0);
+}catch(_){}
+const hideWelcomeKey='rima_store_hide_welcome_v1';
+const versionIntroKey='rima_store_version_intro_v1';
+function isWelcomeHidden(){return safeStorage.getItem(hideWelcomeKey)==='1'}
+async function showRegisteredVersionIntro(){
+    if(!profile?.token)return;
+    const key=versionIntroKey+'_'+String(profile.token);
+    if(safeStorage.getItem(key)==='1')return;
+    const overlay=showStoreLoading('جاري تحميل آخر إصدار للموقع...');
+    await new Promise(resolve=>setTimeout(resolve,1900));
+    hideStoreLoading();
+    safeStorage.setItem(key,'1');
+}
+
+
 function getSeenAnnouncements(){try{return new Set(JSON.parse(safeStorage.getItem(announcementSeenKey)||'[]').map(String))}catch(_){return new Set()}}
 function saveSeenAnnouncements(ids){safeStorage.setItem(announcementSeenKey,JSON.stringify([...ids].slice(-500)))}
 function getSeenCustomerNotifications(){try{return new Set(JSON.parse(safeStorage.getItem(customerNotificationSeenKey)||'[]').map(String))}catch(_){return new Set()}}
@@ -144,21 +165,52 @@ function showKissMessage(messageOverride){
     showKissSurprise();
 }
 function ensureKissCornerButton(){
-    let button=$('#rimaKissCornerButton');
-    if(button)return button;
-    button=document.createElement('button');
-    button.id='rimaKissCornerButton';
-    button.className='rima-kiss-corner-button';
-    button.type='button';
-    button.textContent='🫣';
-    button.setAttribute('aria-label','اضغط لعرض رسالة الترحيب');
-    button.title='رسالة صغيرة لك';
-    button.addEventListener('click',()=>showKissMessage());
-    document.body.appendChild(button);
-    return button;
+    let tools=$('#rimaGreetingTools');
+    if(tools)return $('#rimaKissCornerButton');
+    tools=document.createElement('div');
+    tools.id='rimaGreetingTools';
+    tools.className='rima-greeting-tools';
+    tools.innerHTML=`
+        <button id="rimaKissCornerButton" class="rima-kiss-corner-button" type="button" aria-label="عرض الرسالة الترحيبية" title="رسالة صغيرة لك">🫣</button>
+        <button id="rimaGreetingSettingsButton" class="rima-greeting-settings-button" type="button" aria-label="إعدادات الترحيب" title="إعدادات الترحيب">⚙</button>
+        <section id="rimaGreetingSettingsPanel" class="rima-greeting-settings-panel hidden" dir="rtl" aria-label="إعدادات الترحيب">
+            <strong>إعدادات الترحيب</strong>
+            <label class="rima-hide-welcome-option">
+                <input id="rimaHideWelcomeToggle" type="checkbox">
+                <span><b>إخفاء الترحيب</b><small>إذا كان الترحيب يزعجك، يمكنك تعطيل هذه الميزة.</small></span>
+            </label>
+        </section>`;
+    document.body.appendChild(tools);
+    const emoji=$('#rimaKissCornerButton');
+    const settings=$('#rimaGreetingSettingsButton');
+    const panel=$('#rimaGreetingSettingsPanel');
+    const toggle=$('#rimaHideWelcomeToggle');
+    toggle.checked=isWelcomeHidden();
+    emoji.addEventListener('click',()=>showKissMessage());
+    settings.addEventListener('click',()=>{
+        panel.classList.toggle('hidden');
+        settings.setAttribute('aria-expanded',panel.classList.contains('hidden')?'false':'true');
+    });
+    toggle.addEventListener('change',()=>{
+        safeStorage.setItem(hideWelcomeKey,toggle.checked?'1':'0');
+        const current=$('#rimaWelcomeToast');
+        if(toggle.checked&&current){
+            clearTimeout(window.rimaWelcomeTimer);
+            current.remove();
+        }
+        toast(toggle.checked?'تم إخفاء رسائل الترحيب.':'تم تفعيل رسائل الترحيب.');
+    });
+    document.addEventListener('click',event=>{
+        if(!tools.contains(event.target)){
+            panel.classList.add('hidden');
+            settings.setAttribute('aria-expanded','false');
+        }
+    });
+    return emoji;
 }
 
 function showWelcome(name,isFirstVisit=false,gender=''){
+    if(isWelcomeHidden())return;
     const previous=$('#rimaWelcomeToast');
     if(previous)previous.remove();
     clearTimeout(window.rimaWelcomeTimer);
@@ -1688,6 +1740,7 @@ Promise.all([
 
     if(profile?.name){
         await ensureProfileGender();
+        await showRegisteredVersionIntro();
         if(!hasShownWelcomeThisSession()){
             markWelcomeShownThisSession();
             showWelcome(profile.name,false,profile.gender);
