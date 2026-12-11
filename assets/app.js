@@ -1533,11 +1533,13 @@ async function loadNotifications(){
     $('#app').innerHTML=`
         <section class="container notifications-page" style="padding:35px 0">
             <a href="#home">← الرئيسية</a>
-            <div class="section-heading">
-                <div class="section-tag">YOUR UPDATES</div>
-                <h1>إشعاراتك 🔔</h1>
-                <p>آخر أخبار الحسابات وتحديثات طلباتك، مرتبة من الأحدث إلى الأقدم.</p>
+            <div class="section-heading rima-notice-hero">
+                <div class="section-tag">RIMA STORE · NOTIFICATIONS</div>
+                <h1>مركز إشعاراتك <span aria-hidden="true">✦</span></h1>
+                <p>كل جديد يخص طلباتك والحسابات المضافة، مع التفاصيل والتاريخ في مكان واحد.</p>
+                <div class="rima-notice-hero-foot"><span>✧ إشعارات مرتبة حسب الأحدث</span><span>✧ تفاصيل واضحة ومباشرة</span></div>
             </div>
+            <div id="rimaNoticeSummary" class="rima-notice-summary" aria-live="polite"></div>
             <div class="notification-tabs" role="group" aria-label="تصفية الإشعارات">
                 <button type="button" class="notification-tab active" data-notification-filter="all">الكل</button>
                 <button type="button" class="notification-tab" data-notification-filter="orders">الطلبات</button>
@@ -1588,41 +1590,58 @@ async function loadNotifications(){
 
     const renderItem=n=>{
         const unread=!n.is_read;
-        const label=unread?'<span class="notification-new">جديد</span>':'<span class="notification-read-label">تمت القراءة</span>';
+        const label=unread?'<span class="notification-new"><i aria-hidden="true"></i> جديد</span>':'<span class="notification-read-label">✓ تمت القراءة</span>';
         const parsedDate=n.created_at?new Date(n.created_at):null;
-        const date=n.created_at?`<small class="muted notification-date">${esc(parsedDate&&!Number.isNaN(parsedDate.getTime())?parsedDate.toLocaleString('ar-MA',{dateStyle:'medium',timeStyle:'short'}):n.created_at)}</small>`:'';
+        const date=n.created_at?esc(parsedDate&&!Number.isNaN(parsedDate.getTime())?parsedDate.toLocaleString('ar-MA',{dateStyle:'full',timeStyle:'short'}):n.created_at):'التاريخ غير متوفر';
+        const dateMarkup=`<div class="rima-notice-date"><span aria-hidden="true">◷</span><span>${date}</span></div>`;
 
         if(n.kind==='announcement'){
-            return `<article class="status-card store-announcement notification-card ${unread?'announcement-unread':''}" data-notification-kind="accounts" data-notification-id="${esc(n.id)}">
-                <div class="notification-card-head"><span class="notification-kind">🎮 حساب جديد</span>${label}</div>
-                <b>${esc(n.title)}</b>
-                <p>${esc(n.message)}</p>
-                <p><b>القسم:</b> ${esc(n.category_label)}</p>
-                <p><b>الحساب:</b> ${esc(n.account_title)}</p>
-                ${date}
-                <a class="announcement-open" data-open-announcement="${esc(n.id)}" href="#account/${encodeURIComponent(n.account_id)}">عرض الحساب ←</a>
-                ${unread?`<button type="button" class="notification-mark-read" data-mark-announcement="${esc(n.id)}">تم الاطلاع</button>`:''}
+            return `<article class="status-card store-announcement notification-card rima-notice-card rima-notice-account ${unread?'announcement-unread':''}" data-notification-kind="accounts" data-notification-id="${esc(n.id)}">
+                <div class="rima-notice-card-top"><span class="rima-notice-icon" aria-hidden="true">✧</span><div class="rima-notice-top-copy"><span class="notification-kind">إعلان حساب جديد</span><small>أخبار المتجر وإضافاته</small></div>${label}</div>
+                <div class="rima-notice-card-content">
+                    <h3>${esc(n.title)}</h3>
+                    <p class="rima-notice-message">${esc(n.message)}</p>
+                    <div class="rima-notice-info-grid">
+                        <div><small>القسم</small><strong>${esc(n.category_label)}</strong></div>
+                        <div><small>الحساب</small><strong>${esc(n.account_title)}</strong></div>
+                    </div>
+                </div>
+                ${dateMarkup}
+                <div class="rima-notice-actions">
+                    <a class="announcement-open" data-open-announcement="${esc(n.id)}" href="#account/${encodeURIComponent(n.account_id)}">استكشف الحساب <span aria-hidden="true">←</span></a>
+                    ${unread?`<button type="button" class="notification-mark-read" data-mark-announcement="${esc(n.id)}">✓ تم الاطلاع</button>`:''}
+                </div>
             </article>`;
         }
 
-        return `<article class="status-card notification-card notification-order ${unread?'notification-unread':''}" data-notification-kind="orders" data-notification-id="${esc(n.id)}">
-            <div class="notification-card-head"><span class="notification-kind">📦 تحديث طلب</span>${label}</div>
-            <b>${esc(n.title)}</b>
-            <p>${esc(n.message)}</p>
-            ${n.admin_note?`<p><b>رسالة الإدارة:</b> ${esc(n.admin_note)}</p>`:''}
-            ${date}
-            ${n.tracking_order_id?`<a class="announcement-open" data-open-customer-notification="${esc(n.id)}" href="#${n.order_kind==='service_order'?'service-track':'track'}/${encodeURIComponent(n.tracking_order_id)}/${getToken()}">متابعة الطلب ←</a>`:''}
-            ${unread?`<button type="button" class="notification-mark-read" data-mark-customer-notification="${esc(n.id)}">تم الاطلاع</button>`:''}
+        return `<article class="status-card notification-card notification-order rima-notice-card rima-notice-order ${unread?'notification-unread':''}" data-notification-kind="orders" data-notification-id="${esc(n.id)}">
+            <div class="rima-notice-card-top"><span class="rima-notice-icon rima-notice-order-icon" aria-hidden="true">♧</span><div class="rima-notice-top-copy"><span class="notification-kind">تحديث بخصوص طلبك</span><small>رسالة من إدارة المتجر</small></div>${label}</div>
+            <div class="rima-notice-card-content">
+                <h3>${esc(n.title)}</h3>
+                <p class="rima-notice-message">${esc(n.message||'يوجد تحديث جديد بخصوص طلبك.')}</p>
+                ${n.admin_note?`<div class="rima-notice-admin-message"><strong><span aria-hidden="true">✦</span> تفاصيل ورسالة الإدارة</strong><p>${esc(n.admin_note)}</p></div>`:''}
+            </div>
+            ${dateMarkup}
+            <div class="rima-notice-actions">
+                ${n.tracking_order_id?`<a class="announcement-open" data-open-customer-notification="${esc(n.id)}" href="#${n.order_kind==='service_order'?'service-track':'track'}/${encodeURIComponent(n.tracking_order_id)}/${getToken()}">عرض تفاصيل الطلب <span aria-hidden="true">←</span></a>`:''}
+                ${unread?`<button type="button" class="notification-mark-read" data-mark-customer-notification="${esc(n.id)}">✓ تم الاطلاع</button>`:''}
+            </div>
         </article>`;
     };
 
     const list=$('#noticeList');
+    const unreadCount=items.filter(item=>!item.is_read).length;
+    const summary=$('#rimaNoticeSummary');
+    if(summary)summary.innerHTML=`
+        <div class="rima-notice-stat"><span class="rima-notice-stat-icon">✉</span><div><strong>${items.length}</strong><small>إجمالي الإشعارات</small></div></div>
+        <div class="rima-notice-stat"><span class="rima-notice-stat-icon rima-notice-stat-new">✦</span><div><strong>${unreadCount}</strong><small>إشعارات جديدة</small></div></div>
+        <div class="rima-notice-stat"><span class="rima-notice-stat-icon rima-notice-stat-done">✓</span><div><strong>${items.length-unreadCount}</strong><small>تمت قراءتها</small></div></div>`;
     if(items.length){
         list.innerHTML=items.map(renderItem).join('');
     }else{
         list.innerHTML=error
-            ?`<p class="muted">تعذر تحميل إشعارات الطلبات: ${esc(error.message)}</p><p class="muted">لا توجد إشعارات حسابات جديدة حالياً.</p>`
-            :'<p class="muted">لا توجد إشعارات حالياً.</p>';
+            ?`<div class="rima-notice-empty"><span>✧</span><h3>لم نتمكن من تحميل الإشعارات</h3><p>${esc(error.message)}</p><small>حاول تحديث الصفحة بعد قليل.</small></div>`
+            :'<div class="rima-notice-empty"><span>✧</span><h3>لا توجد إشعارات حالياً</h3><p>عندما يصلك تحديث جديد أو تتم إضافة حساب، ستجده هنا بتفاصيله.</p><small>نحن هنا لإبقائك على اطلاع دائم.</small></div>';
     }
 
     const applyFilter=filter=>{
