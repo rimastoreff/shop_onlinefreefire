@@ -1999,28 +1999,9 @@ document.addEventListener('click',e=>{
     }
 });
 
-// Restore theme, menu, RedotPay information, and notification badge interactions.
-const themeToggle=$('#themeToggle');
-
-if(themeToggle){
-    const savedTheme=safeStorage.getItem('rima_theme_v1');
-
-    if(savedTheme==='dark')document.body.classList.add('dark-mode');
-
-    themeToggle.textContent=document.body.classList.contains('dark-mode')?'☀️':'🌙';
-    themeToggle.setAttribute('aria-pressed',document.body.classList.contains('dark-mode')?'true':'false');
-    themeToggle.title=document.body.classList.contains('dark-mode')?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن';
-
-    themeToggle.onclick=()=>{
-        document.body.classList.toggle('dark-mode');
-        const dark=document.body.classList.contains('dark-mode');
-
-        safeStorage.setItem('rima_theme_v1',dark?'dark':'light');
-        themeToggle.textContent=dark?'☀️':'🌙';
-        themeToggle.setAttribute('aria-pressed',dark?'true':'false');
-        themeToggle.title=dark?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن';
-    };
-}
+// Restore saved theme; the theme control now lives inside the hamburger menu.
+const savedTheme=safeStorage.getItem('rima_theme_v1');
+if(savedTheme==='dark')document.body.classList.add('dark-mode');
 
 const menuButton=$('#menuButton');
 const navMenu=$('#navLinks');
@@ -2040,12 +2021,15 @@ if(hideWelcomeMenuToggle){
     });
 }
 if(menuThemeToggle){
+    const syncMenuThemeLabel=()=>{
+        menuThemeToggle.textContent=document.body.classList.contains('dark-mode')?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن';
+    };
+    syncMenuThemeLabel();
     menuThemeToggle.addEventListener('click',()=>{
-        $('#themeToggle')?.click();
         document.body.classList.toggle('dark-mode');
         const dark=document.body.classList.contains('dark-mode');
         safeStorage.setItem('rima_theme_v1',dark?'dark':'light');
-        menuThemeToggle.textContent=dark?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن';
+        syncMenuThemeLabel();
     });
 }
 if(menuButton&&navMenu){
