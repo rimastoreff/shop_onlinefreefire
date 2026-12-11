@@ -123,7 +123,7 @@ function showWelcome(name,isFirstVisit=false,gender=''){
     };
     el.querySelector('.rima-welcome-close').addEventListener('click',close);
     el.querySelector('.rima-welcome-kiss-button').addEventListener('click',showKissMessage);
-    window.rimaWelcomeTimer=setTimeout(close,10000);
+    window.rimaWelcomeTimer=setTimeout(close,7000);
 }
 function welcomeSessionKey(){
     return 'rima_welcome_shown_' + String(profile?.token||'guest');
