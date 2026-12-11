@@ -7690,3 +7690,24 @@ body.dark-mode .rima-broadcast-footer{border-color:#5b4d61}
  .rima-broadcast-content h3{font-size:15px}
  .rima-broadcast-content .rima-notice-message{font-size:12px}
 }
+
+
+/* New account label — automatically visible for 48 hours after account creation */
+.rima-new-account-badge{
+ display:inline-flex;align-items:center;justify-content:center;gap:5px;
+ flex:0 0 auto;min-height:27px;padding:5px 11px;box-sizing:border-box;
+ border:1px solid #83c9bd;border-radius:999px;
+ background:linear-gradient(125deg,#e2fff5 0%,#c8f4e9 52%,#dff8ff 100%);
+ color:#167b70;font-size:11px;font-weight:1000;line-height:1.2;
+ box-shadow:0 4px 12px rgba(52,166,145,.16);
+ white-space:nowrap;
+}
+.rima-new-account-badge i{font-style:normal;color:#259f91;font-size:12px}
+body.dark-mode .rima-new-account-badge{
+ border-color:#4d9e91;background:linear-gradient(125deg,#24483f,#294c59);
+ color:#c9fff0;box-shadow:0 4px 13px rgba(0,0,0,.22)
+}
+body.dark-mode .rima-new-account-badge i{color:#9cebdc}
+@media(max-width:480px){
+ .rima-new-account-badge{min-height:24px;padding:4px 9px;font-size:10px}
+}
