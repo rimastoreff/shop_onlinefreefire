@@ -949,7 +949,7 @@ function showAccountPurchase(a){
     }
     const playerId=String(a.player_id||a.target_player_id||'1455230212');
     openPurchasePage(
-        '<div class="purchase-modal-head rima-purchase-heading"><div class="rima-heading-main"><h2 id="rimaPurchaseHeading">اختر طريقة الشراء</h2></div><div id="rimaAutoScrollNotice" class="rima-auto-scroll-notice hidden" role="status" aria-live="polite" aria-hidden="true"><span class="rima-auto-scroll-arrow">↓</span><b>تم اختيار الطريقة · تفاصيل طلبك بالأسفل</b></div></div>'
+        '<div class="purchase-modal-head rima-purchase-heading"><div class="rima-heading-main"><h2 id="rimaPurchaseHeading">اختر طريقة الشراء</h2></div><div id="rimaAutoScrollNotice" class="rima-auto-scroll-notice hidden" role="status" aria-live="polite" aria-hidden="true"><span class="rima-auto-scroll-arrow">↓</span><b>تمرير تلقائي</b></div></div>'
         +'<form id="accountOrder" aria-label="نموذج شراء الحساب" data-player-id="'+esc(playerId)+'">'
         +'<section id="purchaseMethodStep" class="purchase-block rima-method-step"><p class="purchase-mini-hint">اختَر الطريقة المناسبة للمتابعة.</p><div class="purchase-choice-grid rima-method-grid">'+(choices||'<p class="muted">لا توجد طرق شراء مفعّلة لهذا الحساب حالياً.</p>')+'</div>'
         +(!choices?'<div class="notice">يمكنك الرجوع واختيار حساب آخر.</div>':'')+'</section>'
@@ -973,27 +973,39 @@ function showAccountPurchase(a){
         input.pattern=ig?'@?[A-Za-z0-9._]{2,30}':'[+0-9 ()-]{8,20}';
     };
     const smoothScrollPurchaseDetails=()=>{
-        const page=$('#accountPurchasePage');
-        if(!page)return;
-        const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const scroller=$('#accountPurchasePage .account-purchase-content');
+        if(!scroller)return;
+        // The content panel is the dedicated scroll container (the top and bottom bars stay fixed).
         const scrollToBottom=()=>{
-            const end=Math.max(0,page.scrollHeight-page.clientHeight);
-            if(reduceMotion){page.scrollTop=end;return;}
-            const start=page.scrollTop,distance=end-start;
-            if(Math.abs(distance)<3)return;
-            const duration=Math.min(1800,Math.max(1000,Math.abs(distance)*1.05));
+            const end=Math.max(0,scroller.scrollHeight-scroller.clientHeight);
+            const start=scroller.scrollTop;
+            const distance=end-start;
+            if(Math.abs(distance)<3){
+                scroller.scrollTop=end;
+                return;
+            }
+            if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+                scroller.scrollTop=end;
+                return;
+            }
+            const duration=Math.min(1900,Math.max(1100,Math.abs(distance)*1.15));
             const started=performance.now();
             const animate=(now)=>{
                 const progress=Math.min(1,(now-started)/duration);
-                const eased=progress<.5?4*progress*progress*progress:1-Math.pow(-2*progress+2,3)/2;
-                page.scrollTop=start+distance*eased;
-                if(progress<1)requestAnimationFrame(animate);
-                else page.scrollTop=Math.max(0,page.scrollHeight-page.clientHeight);
+                const eased=progress<0.5
+                    ?4*progress*progress*progress
+                    :1-Math.pow(-2*progress+2,3)/2;
+                scroller.scrollTop=start+distance*eased;
+                if(progress<1){
+                    requestAnimationFrame(animate);
+                }else{
+                    scroller.scrollTop=Math.max(0,scroller.scrollHeight-scroller.clientHeight);
+                }
             };
             requestAnimationFrame(animate);
         };
-        // Wait for the selected-method details and conditional fields to finish layout.
-        requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(scrollToBottom,180)));
+        // Allow the selected payment fields to render before measuring the real scroll height.
+        requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(scrollToBottom,220)));
     };
     const updateSelectedMethod=()=>{
         const selected=form.querySelector('[name=option]:checked')?.value||'';
@@ -1052,7 +1064,8 @@ function showAccountPurchase(a){
         const notice=$('#rimaAutoScrollNotice');
         notice.classList.remove('rima-auto-scroll-active');notice.classList.add('hidden');
         notice.setAttribute('aria-hidden','true');
-        methodStep.scrollIntoView({behavior:'smooth',block:'start'});
+        const purchaseContent=$('#accountPurchasePage .account-purchase-content');
+        if(purchaseContent)purchaseContent.scrollTo({top:0,behavior:'smooth'});
     };
     $('#addRecharge').onclick=()=>{
         if($('#rechargeRows').children.length>=10){toast('الحد الأقصى 10 أكواد');return;}
