@@ -1092,7 +1092,7 @@ function showAccountReservation(a){
         '<div class="rima-reservation-step-controls"><button type="button" id="reservationBack" class="rima-back-arrow" aria-label="الرجوع">← <span>رجوع</span></button><button type="button" id="reservationScrollDown" class="rima-reservation-scroll-down" aria-label="التمرير إلى الأسفل"><span>↓</span> انزل للتفاصيل</button></div>'+
         '<div id="reservationPlayerCard" class="reserve-player-card reserve-player-card-copy hidden"><div class="reserve-player-heading"><small>معرّف الحساب داخل اللعبة</small><span>Player ID</span></div><div class="reserve-player-copy-row"><strong dir="ltr">'+esc(playerId)+'</strong><button type="button" id="copyReservationPlayer" class="reserve-copy-button"><span aria-hidden="true">⧉</span> نسخ ID</button></div><small class="reserve-player-note">خاص بحجز الجواهر فقط. اضغط على «نسخ ID» لنسخ المعرّف بسهولة.</small></div>'+
         '<div id="reservationSelectedSummary" class="rima-selected-summary"></div>'+
-         '<div id="reservationRechargeDetails" class="purchase-block reserve-recharge-details hidden"><div class="field"><label for="reservationRechargeCode">كود التعبئة <b class="required-star">*</b></label><input id="reservationRechargeCode" inputmode="numeric" autocomplete="off" maxlength="40" pattern="[0-9]{4,40}" placeholder="أدخل كود Orange أو Inwi" dir="ltr" required></div><div class="field"><label for="reservationRechargeAmount">قيمة التعبئة <b class="required-star">*</b></label><select id="reservationRechargeAmount" required></select></div><p class="proof-hint">اختر القيمة المطابقة للكود الذي أدخلته.</p></div>' +
+         '<div id="reservationRechargeDetails" class="purchase-block reserve-recharge-details hidden"><div class="field"><label id="reservationRechargeCodeLabel" for="reservationRechargeCode">كود التعبئة <b class="required-star">*</b></label><input id="reservationRechargeCode" inputmode="numeric" autocomplete="off" maxlength="40" pattern="[0-9]{4,40}" placeholder="أدخل كود التعبئة" dir="ltr" required></div><div class="field"><label for="reservationRechargeAmount">قيمة التعبئة <b class="required-star">*</b></label><select id="reservationRechargeAmount" required></select></div><p class="proof-hint">اختر القيمة المطابقة للكود الذي أدخلته.</p></div>' +
         '<div class="field proof-field reserve-proof-field"><label class="proof-field-title">صورة إثبات الحجز <small class="optional-mark">اختيارية</small></label>'+
         '<label class="proof-upload-card reserve-proof-upload" for="reservationProofInput"><span class="proof-upload-icon" aria-hidden="true">↥</span>'+
         '<span class="proof-upload-copy"><strong id="reservationProofName">اضغط هنا لاختيار صورة الإثبات</strong><small>صورة واضحة · JPG أو PNG أو WEBP · حتى 8MB</small></span>'+
@@ -1122,6 +1122,9 @@ function showAccountReservation(a){
             $('#reservationRechargeCode').disabled=!needsRecharge;
             $('#reservationRechargeAmount').disabled=!needsRecharge;
             if(needsRecharge){
+                const networkName=method.key==='inwi'?'Inwi':'Orange';
+                $('#reservationRechargeCode').placeholder='أدخل كود تعبئة '+networkName;
+                $('#reservationRechargeCodeLabel').innerHTML='كود تعبئة '+networkName+' <b class="required-star">*</b>';
                 const values=method.key==='inwi'?[10,20,30,50,100]:[10,20,50,100];
                 $('#reservationRechargeAmount').innerHTML=values.map(n=>'<option value="'+n+'">'+n+' DH</option>').join('');
                 $('#reservationRechargeCode').value='';
