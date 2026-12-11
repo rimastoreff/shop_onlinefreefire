@@ -636,7 +636,7 @@ function loadAccountCategories(){
                 <p>اختَر القسم المناسب لمشاهدة الحسابات المتوفرة.</p>
             </div>
             <div class="gender-choice-grid">
-                <a class="gender-choice-card girls-choice" href="#girls">
+                <a class="gender-choice-card girls-choice" href="#girls" data-category-target="girls" aria-label="فتح قسم حسابات البنات">
                     <span class="gender-choice-icon" aria-hidden="true">
                         <svg viewBox="0 0 96 96" focusable="false"><circle cx="48" cy="34" r="17" fill="currentColor" opacity=".9"/><path d="M18 83c2-19 13-29 30-29s28 10 30 29" fill="currentColor" opacity=".9"/><path d="M30 34c0-19 9-28 19-28 12 0 20 10 20 25-5-6-10-9-17-10-5 7-12 11-22 13Z" fill="currentColor"/></svg>
                     </span>
@@ -644,7 +644,7 @@ function loadAccountCategories(){
                     <p>تصفّحي الحسابات المتوفرة واختاري ما يناسبك.</p>
                     <span class="account-explore-button">اكتشفي الحسابات <span aria-hidden="true">←</span></span>
                 </a>
-                <a class="gender-choice-card boys-choice" href="#boys">
+                <a class="gender-choice-card boys-choice" href="#boys" data-category-target="boys" aria-label="فتح قسم حسابات الأولاد">
                     <span class="gender-choice-icon" aria-hidden="true">
                         <svg viewBox="0 0 96 96" focusable="false"><circle cx="48" cy="34" r="17" fill="currentColor" opacity=".9"/><path d="M18 83c2-19 13-29 30-29s28 10 30 29" fill="currentColor" opacity=".9"/><path d="M31 29c2-15 9-23 19-23 9 0 16 7 18 20-10-6-24-6-37 3Z" fill="currentColor"/></svg>
                     </span>
@@ -1585,6 +1585,31 @@ async function route(){
     if(page==='track')return loadTracking(id,token);
     if(page==='service-track')return loadTracking(id,token,true);
 }
+
+// Make the gender category cards respond reliably to clicks/taps on every device.
+document.addEventListener('click',event=>{
+    const categoryCard=event.target.closest('[data-category-target]');
+    if(!categoryCard)return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    const category=categoryCard.dataset.categoryTarget;
+    if(!['girls','boys'].includes(category))return;
+
+    const destination='#'+category;
+    if(!profile){
+        pendingDestination=destination;
+        showRegister();
+        return;
+    }
+
+    if(location.hash===destination){
+        route();
+    }else{
+        location.hash=destination;
+    }
+},true);
 
 // Ask customers to save their name before opening account or payment actions.
 document.addEventListener('click',e=>{
