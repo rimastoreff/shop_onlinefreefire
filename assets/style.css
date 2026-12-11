@@ -6280,3 +6280,33 @@ body.dark-mode .rima-reservations-top>span:first-child{color:#ffdf91}
   .navbar>.container:first-child>#helpBtn{padding:4px 7px!important;font-size:8px!important}
   .navbar>.container:first-child>.rima-reservations-top{padding:4px 8px!important;font-size:9px!important}
 }
+
+
+/* V21.1 — keep greeting settings on the opposite side of the top utility row */
+.rima-greeting-tools{
+  left:18px!important;
+  right:auto!important;
+  top:18px!important;
+  flex-direction:row-reverse!important;
+}
+.rima-greeting-settings-panel{
+  left:0!important;
+  right:auto!important;
+}
+@media(max-width:600px){
+  .rima-greeting-tools{
+    left:10px!important;
+    right:auto!important;
+    top:10px!important;
+    gap:5px!important;
+  }
+  .rima-greeting-tools .rima-kiss-corner-button{
+    width:35px!important;height:35px!important;border-radius:11px!important;
+  }
+  .rima-greeting-settings-button{
+    width:35px!important;height:35px!important;border-radius:11px!important;font-size:16px!important;
+  }
+  .rima-greeting-settings-panel{
+    left:0!important;right:auto!important;
+  }
+}
