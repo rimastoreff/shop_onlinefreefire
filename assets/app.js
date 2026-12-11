@@ -975,11 +975,11 @@ function showAccountPurchase(a){
                         </label>
                         <p class="proof-hint">الصورة اختيارية، لكنها تساعد الإدارة على التحقق من الشحن.</p>
                     </div>
-                    <div id="paymentInfo" class="notice hidden purchase-review-note">✓ راجع معلوماتك ثم اضغط على تأكيد وإرسال الطلب.</div>
+                    <div id="paymentInfo" class="notice hidden purchase-review-note">✓ راجع معلوماتك ثم اضغط على «تأكيد وشراء».</div>
                 </section>
             </div>
             <div class="purchase-footer">
-                <button class="primary-button purchase-submit" type="submit" ${choices?'':'disabled'}>تأكيد وإرسال الطلب ✦</button>
+                <button class="primary-button purchase-submit" type="submit" ${choices?'':'disabled'}>تأكيد وشراء ✦</button>
                 <p class="muted purchase-security">لا ترسل كلمة المرور أو بيانات تسجيل الدخول الخاصة بحسابك.</p>
             </div>
         </form>
