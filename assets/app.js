@@ -1055,15 +1055,15 @@ function showAccountReservation(a){
         '<div class="purchase-choice-grid rima-method-grid">'+choices+'</div></section>'+
         '<section id="reservationDetailsStep" class="purchase-block hidden">'+
         '<button type="button" id="reservationBack" class="rima-back-arrow" aria-label="الرجوع">←</button>'+
-        '<div class="reserve-player-card reserve-player-card-copy"><div class="reserve-player-heading"><small>معرّف الحساب داخل اللعبة</small><span>Player ID</span></div><div class="reserve-player-copy-row"><strong dir="ltr">'+esc(playerId)+'</strong><button type="button" id="copyReservationPlayer" class="reserve-copy-button"><span aria-hidden="true">⧉</span> نسخ ID</button></div><small class="reserve-player-note">اضغط على «نسخ ID» لنسخ المعرّف بسهولة.</small></div>'+
+        '<div id="reservationPlayerCard" class="reserve-player-card reserve-player-card-copy hidden"><div class="reserve-player-heading"><small>معرّف الحساب داخل اللعبة</small><span>Player ID</span></div><div class="reserve-player-copy-row"><strong dir="ltr">'+esc(playerId)+'</strong><button type="button" id="copyReservationPlayer" class="reserve-copy-button"><span aria-hidden="true">⧉</span> نسخ ID</button></div><small class="reserve-player-note">خاص بحجز الجواهر فقط. اضغط على «نسخ ID» لنسخ المعرّف بسهولة.</small></div>'+
         '<div id="reservationSelectedSummary" class="rima-selected-summary"></div>'+
-        '<div class="field proof-field reserve-proof-field"><label class="proof-field-title">صورة إثبات الحجز <b class="required-star">*</b></label>'+
+        '<div class="field proof-field reserve-proof-field"><label class="proof-field-title">صورة إثبات الحجز <small class="optional-mark">اختيارية</small></label>'+
         '<label class="proof-upload-card reserve-proof-upload" for="reservationProofInput"><span class="proof-upload-icon" aria-hidden="true">↥</span>'+
         '<span class="proof-upload-copy"><strong id="reservationProofName">اضغط هنا لاختيار صورة الإثبات</strong><small>صورة واضحة · JPG أو PNG أو WEBP · حتى 8MB</small></span>'+
         '<span class="proof-upload-action">اختيار صورة</span><input id="reservationProofInput" class="proof-file-input" type="file" accept="image/jpeg,image/png,image/webp"></label>'+
-        '<div id="reservationProofPreview" class="reserve-proof-preview hidden"></div><p id="reservationProofError" class="reserve-proof-error" role="alert">⚠️ يجب إرفاق صورة إثبات الحجز قبل إرسال الطلب.</p>'+
-        '<p class="proof-hint">تأكد من أن الصورة واضحة وتُظهر إثبات عملية الحجز.</p></div>'+
-        '<div class="notice purchase-review-note">لن يتم إرسال طلب الحجز إلا بعد إرفاق صورة الإثبات. سيبقى الحساب ظاهراً إلى أن تراجع الإدارة الطلب.</div>'+
+        '<div id="reservationProofPreview" class="reserve-proof-preview hidden"></div><p id="reservationProofError" class="reserve-proof-error" role="alert">لم تُرفق صورة الإثبات. يمكنك إرسال الطلب بدونها، لكن إرفاقها يساعد الإدارة على مراجعته بسرعة أكبر.</p>'+
+        '<p class="proof-hint">الصورة اختيارية، لكن يُفضّل إرفاق صورة واضحة لتسريع المراجعة.</p></div>'+
+        '<div class="notice purchase-review-note">يمكنك تأكيد الطلب بدون صورة إثبات. إذا أرفقتها، ستساعد الإدارة على مراجعة طلبك بسرعة أكبر. سيبقى الحساب ظاهراً إلى أن تراجع الإدارة الطلب.</div>'+
         '<div class="purchase-footer"><button class="primary-button purchase-submit" type="submit">تأكيد طلب الحجز ✦</button></div></section></form>'
     );
     const form=$('#accountReservationForm');
@@ -1076,6 +1076,8 @@ function showAccountReservation(a){
         detailsStep.classList.remove('hidden');
         $('#reservationHeading').textContent='تأكيد تفاصيل الحجز';
         $('#reservationSelectedSummary').innerHTML='<span class="rima-summary-label">طريقة الحجز</span><strong>'+method.label+'</strong><div class="rima-summary-meta"><span>قيمة الحجز: <b>'+method.amount.toLocaleString('fr-MA')+' '+method.unit+'</b></span></div>';
+        const playerCard=$('#reservationPlayerCard');
+        if(playerCard)playerCard.classList.toggle('hidden',method.key!=='diamonds');
     };
     form.querySelectorAll('[name="reservationMethod"]').forEach(radio=>radio.addEventListener('change',()=>showDetails(radio)));
     form.addEventListener('click',event=>{
@@ -1124,22 +1126,22 @@ function showAccountReservation(a){
         if(!selected){toast('اختر طريقة الحجز أولاً');return;}
         if(!file){
             $('#reservationProofError').classList.add('visible');
-            $('#reservationProofInput').closest('.proof-upload-card').classList.add('proof-missing');
-            toast('لم تُرفق صورة الإثبات. أضف الصورة قبل تأكيد الطلب.');
-            $('#reservationProofInput').focus();
-            return;
+            if(!window.confirm('لم تُرفق صورة إثبات الحجز. يمكنك إرسال الطلب بدونها، لكن المراجعة قد تستغرق وقتاً أطول. هل تريد المتابعة؟'))return;
         }
-        if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>8*1024*1024){
+        if(file&&(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>8*1024*1024)){
             toast('الصورة يجب أن تكون JPG أو PNG أو WEBP وأقل من 8MB');return;
         }
         form.dataset.submitting='true';
         submit.disabled=true;
         submit.textContent='جاري إرسال طلب الحجز...';
         try{
-            const ext=file.name.split('.').pop().toLowerCase();
-            const proofPath='order-proofs/reservation-'+createStoreId()+'.'+ext;
-            const upload=await db.storage.from('account-proofs').upload(proofPath,file,{contentType:file.type,upsert:false});
-            if(upload.error)throw upload.error;
+            let proofPath=null;
+            if(file){
+                const ext=file.name.split('.').pop().toLowerCase();
+                proofPath='order-proofs/reservation-'+createStoreId()+'.'+ext;
+                const upload=await db.storage.from('account-proofs').upload(proofPath,file,{contentType:file.type,upsert:false});
+                if(upload.error)throw upload.error;
+            }
             const {data,error}=await db.rpc('create_account_reservation_v1',{
                 p_account_id:a.id,p_customer_token:getToken(),p_device_id:deviceId,
                 p_payment_method:selected,p_proof_path:proofPath
@@ -1151,7 +1153,7 @@ function showAccountReservation(a){
                 '<span class="rima-success-kicker">RIMA STORE FF</span><h2>تم إرسال طلب الحجز بنجاح</h2>'+
                 '<p>وصل طلبك إلى الإدارة، وهو الآن في انتظار المراجعة.</p>'+
                 '<div class="rima-success-status"><span class="rima-success-status-dot"></span> الحجز قيد المراجعة</div>'+
-                '<p class="rima-reservation-success-note">سيبقى الحساب ظاهراً إلى أن يتم قبول الحجز. سنرسل لك إشعاراً عند اتخاذ القرار.</p>'+
+                '<p class="rima-reservation-success-note">'+(file?'تم إرفاق صورة الإثبات، وهذا يساعد على مراجعة الطلب بسرعة أكبر. ':'لم تُرفق صورة الإثبات؛ إذا طُلب منك ذلك يمكنك التواصل مع المتجر لإرسالها. ')+'سيبقى الحساب ظاهراً إلى أن يتم قبول الحجز. سنرسل لك إشعاراً عند اتخاذ القرار.</p>'+
                 '<button type="button" id="reservationDone" class="primary-button">حسناً</button></section>');
             $('#reservationDone').onclick=closeModal;
         }catch(error){
