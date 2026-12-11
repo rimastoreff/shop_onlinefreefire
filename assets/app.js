@@ -949,7 +949,7 @@ function showAccountPurchase(a){
     }
     const playerId=String(a.player_id||a.target_player_id||'1455230212');
     openPurchasePage(
-        '<div class="purchase-modal-head rima-purchase-heading"><div class="rima-heading-main"><h2 id="rimaPurchaseHeading">اختر طريقة الشراء</h2><button type="button" class="rima-scroll-hint" id="rimaScrollToMethods"><span>↓</span> إنزل للأسفل لإتمام العملية</button></div><div id="rimaAutoScrollNotice" class="rima-auto-scroll-notice hidden" role="status" aria-live="polite"><span class="rima-auto-scroll-arrow">↓</span><b>تم الاختيار · أكمل بالأسفل</b></div></div>'
+        '<div class="purchase-modal-head rima-purchase-heading"><div class="rima-heading-main"><h2 id="rimaPurchaseHeading">اختر طريقة الشراء</h2></div><div id="rimaAutoScrollNotice" class="rima-auto-scroll-notice hidden" role="status" aria-live="polite" aria-hidden="true"><span class="rima-auto-scroll-arrow">↓</span><b>تم اختيار الطريقة · أكمل طلبك</b></div></div>'
         +'<form id="accountOrder" aria-label="نموذج شراء الحساب" data-player-id="'+esc(playerId)+'">'
         +'<section id="purchaseMethodStep" class="purchase-block rima-method-step"><p class="purchase-mini-hint">اختَر الطريقة المناسبة للمتابعة.</p><div class="purchase-choice-grid rima-method-grid">'+(choices||'<p class="muted">لا توجد طرق شراء مفعّلة لهذا الحساب حالياً.</p>')+'</div>'
         +(!choices?'<div class="notice">يمكنك الرجوع واختيار حساب آخر.</div>':'')+'</section>'
@@ -963,7 +963,6 @@ function showAccountPurchase(a){
     if(!choices)return;
     const methodStep=$('#purchaseMethodStep'),detailsStep=$('#purchaseDetailsStep');
     const purchasePage=$('#accountPurchasePage');
-    $('#rimaScrollToMethods')?.addEventListener('click',()=>methodStep.scrollIntoView({behavior:'smooth',block:'center'}));
     const playerArea=$('#playerArea'),rechargeArea=$('#rechargeArea'),proofArea=$('#proofArea');
     form.elements.namedItem('contactType').onchange=()=>{
         const ig=form.elements.namedItem('contactType').value==='instagram';
@@ -972,6 +971,26 @@ function showAccountPurchase(a){
         input.placeholder=ig?'@username':'رقم الهاتف مع مفتاح الدولة';
         input.type=ig?'text':'tel';input.inputMode=ig?'text':'tel';
         input.pattern=ig?'@?[A-Za-z0-9._]{2,30}':'[+0-9 ()-]{8,20}';
+    };
+    const smoothScrollPurchaseDetails=(target)=>{
+        const scroller=$('.account-purchase-content');
+        if(!scroller||!target)return;
+        const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const start=scroller.scrollTop;
+        const targetTop=target.getBoundingClientRect().top-scroller.getBoundingClientRect().top+start-12;
+        const max=Math.max(0,scroller.scrollHeight-scroller.clientHeight);
+        const end=Math.max(0,Math.min(targetTop,max));
+        const distance=end-start;
+        if(reduceMotion||Math.abs(distance)<3){scroller.scrollTop=end;return;}
+        const duration=Math.min(1250,Math.max(850,Math.abs(distance)*1.05));
+        const started=performance.now();
+        const animate=(now)=>{
+            const progress=Math.min(1,(now-started)/duration);
+            const eased=progress<.5?4*progress*progress*progress:1-Math.pow(-2*progress+2,3)/2;
+            scroller.scrollTop=start+distance*eased;
+            if(progress<1)requestAnimationFrame(animate);
+        };
+        requestAnimationFrame(animate);
     };
     const updateSelectedMethod=()=>{
         const selected=form.querySelector('[name=option]:checked')?.value||'';
@@ -988,7 +1007,6 @@ function showAccountPurchase(a){
         $('#rimaQuantitySummary').textContent=quantityLabel?'الكمية المطلوبة: '+quantityLabel:'';
         methodStep.classList.add('hidden');detailsStep.classList.remove('hidden');
         $('#rimaPurchaseHeading').textContent='أكمل طلبك';
-        $('#rimaScrollToMethods').classList.add('hidden');
         const autoScrollNotice=$('#rimaAutoScrollNotice');
         autoScrollNotice.classList.remove('hidden','rima-auto-scroll-active');
         autoScrollNotice.setAttribute('aria-hidden','false');
@@ -997,8 +1015,8 @@ function showAccountPurchase(a){
                 autoScrollNotice.classList.add('rima-auto-scroll-active');
                 setTimeout(()=>{
                     const contactBlock=$('.rima-details-top');
-                    if(contactBlock)contactBlock.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-                },220);
+                    if(contactBlock)smoothScrollPurchaseDetails(contactBlock);
+                },320);
             });
         });
         playerArea.classList.toggle('hidden',!needsPlayer);rechargeArea.classList.toggle('hidden',!needsRecharge);proofArea.classList.toggle('hidden',!needsPlayer);
@@ -1016,7 +1034,6 @@ function showAccountPurchase(a){
     $('#changePurchaseMethod').onclick=()=>{
         detailsStep.classList.add('hidden');methodStep.classList.remove('hidden');
         $('#rimaPurchaseHeading').textContent='اختر طريقة الشراء';
-        $('#rimaScrollToMethods').classList.remove('hidden');
         const notice=$('#rimaAutoScrollNotice');
         notice.classList.remove('rima-auto-scroll-active');notice.classList.add('hidden');
         notice.setAttribute('aria-hidden','true');
