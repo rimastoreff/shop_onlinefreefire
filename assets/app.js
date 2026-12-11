@@ -412,8 +412,8 @@ $('#helpBtn')?.addEventListener('click',()=>{
 
 function getToken(){return profile?.token||''}
 
-// Accepted reservations are scoped to the saved profile or this browser marker.
-// The device marker is intentionally retained after logout.
+// Accepted reservations are hidden on this browser/device marker only.
+// Reservation details and notifications remain linked to the customer's store profile.
 async function getMyReservedAccountIds(){
     if(!db||!deviceId)return new Set();
     try{
