@@ -810,24 +810,45 @@ async function loadCustomerReservations(){
     if(!profile){showRegister();return;}
     $('#app').innerHTML='<section class="container rima-customer-reservations" style="padding:35px 0">'+
         '<a class="back-link" href="#accounts">← العودة إلى الحسابات</a>'+
-        '<div class="section-heading"><div class="section-tag">RIMA STORE · MY RESERVATIONS</div><h1>حساباتي المحجوزة ✦</h1><p>الحسابات التي تمت الموافقة على حجزها لك.</p></div>'+
+        '<div class="section-heading"><div class="section-tag">RIMA STORE · MY RESERVATIONS</div><h1>حساباتي المحجوزة ✦</h1><p>طلبات الحجز التي تمت مراجعتها، سواء بالقبول أو الرفض، مع جميع تفاصيلها.</p></div>'+
         '<div id="customerReservationList"><p class="muted">جاري تحميل حجوزاتك...</p></div></section>';
     try{
         const {data,error}=await db.rpc('get_customer_reservations_v1',{p_customer_token:getToken(),p_device_id:deviceId});
         if(error)throw error;
         const rows=Array.isArray(data)?data:(data?[data]:[]);
         const list=$('#customerReservationList');
-        list.innerHTML=rows.length?rows.map(r=>
-            '<article class="rima-customer-reservation-card">'+
-            '<div class="rima-customer-reservation-top"><span>✓ تم قبول الحجز</span><small>'+esc(r.account_category==='girls'?'حسابات البنات':'حسابات الشباب')+'</small></div>'+
-            '<h3>'+esc(r.account_title)+'</h3><div class="rima-customer-reservation-details">'+
-            '<div><small>طريقة الحجز</small><strong>'+esc(r.payment_method==='diamonds'?'💎 الجواهر':r.payment_method==='orange'?'Orange':'Inwi')+'</strong></div>'+
-            '<div><small>قيمة الحجز</small><strong>'+esc(r.payment_amount)+' '+esc(r.payment_unit)+'</strong></div>'+
-            '<div><small>Player ID</small><strong dir="ltr">'+esc(r.player_id)+'</strong></div>'+
-            '<div><small>تاريخ القبول</small><strong>'+esc(r.reviewed_at||r.created_at||'—')+'</strong></div></div>'+
-            (r.admin_note?'<p class="rima-reservation-admin-note">'+esc(r.admin_note)+'</p>':'')+
-            '<div class="rima-reservation-owner-message">تمت الموافقة على حجز هذا الحساب، وتجد تفاصيل الحجز محفوظة هنا.</div></article>'
-        ).join(''):'<div class="rima-reservations-empty"><span>✧</span><h3>لا توجد حسابات محجوزة حالياً</h3><p>عند قبول أحد طلبات الحجز، سيظهر الحساب هنا.</p></div>';
+        const dateLabel=value=>{
+            if(!value)return '—';
+            const d=new Date(value);
+            return Number.isNaN(d.getTime())?esc(value):esc(new Intl.DateTimeFormat('ar-MA',{dateStyle:'medium',timeStyle:'short'}).format(d));
+        };
+        list.innerHTML=rows.length?rows.map(r=>{
+            const accepted=r.status==='accepted';
+            const method=r.payment_method==='diamonds'?'💎 الجواهر':r.payment_method==='orange'?'Orange':r.payment_method==='inwi'?'Inwi':r.payment_method||'—';
+            const opts=r.account_features||{};
+            const features=[];
+            if(opts.diamonds?.enabled===true)features.push('💎 '+(opts.diamonds.quantity||0)+' جوهرة');
+            if(opts.membership?.enabled===true)features.push('👑 '+(opts.membership.quantity||1)+' عضوية '+(opts.membership.period==='monthly'?'شهرية':'أسبوعية'));
+            const featureHtml=features.length?'<div class="rima-reservation-features"><small>محتويات الحساب</small><strong>'+features.map(esc).join(' · ')+'</strong></div>':'';
+            const imageHtml=r.account_cover_image?'<img class="rima-reservation-account-image" src="'+esc(r.account_cover_image)+'" alt="'+esc(r.account_title)+'" loading="lazy">':'';
+            const rechargeHtml=(r.payment_method==='orange'||r.payment_method==='inwi')?'<div><small>كود التعبئة</small><strong dir="ltr">'+esc(r.recharge_code||'—')+'</strong></div>':'';
+            const playerHtml=r.payment_method==='diamonds'?'<div><small>Player ID</small><strong dir="ltr">'+esc(r.player_id||'—')+'</strong></div>':'';
+            return '<article class="rima-customer-reservation-card '+(accepted?'is-accepted':'is-rejected')+'">'+
+                '<div class="rima-customer-reservation-top"><span class="rima-reservation-status">'+(accepted?'✓ تم قبول الحجز':'✕ تم رفض الحجز')+'</span><small>'+esc(r.account_category==='girls'?'حسابات البنات':'حسابات الشباب')+'</small></div>'+
+                imageHtml+
+                '<h3>'+esc(r.account_title||'حساب فري فاير')+'</h3>'+
+                (r.account_description?'<p class="rima-reservation-description">'+esc(r.account_description)+'</p>':'')+
+                featureHtml+
+                '<div class="rima-customer-reservation-details">'+
+                '<div><small>طريقة الحجز</small><strong>'+esc(method)+'</strong></div>'+
+                '<div><small>القيمة المختارة</small><strong>'+esc(r.payment_amount??'—')+' '+esc(r.payment_unit||'')+'</strong></div>'+
+                playerHtml+rechargeHtml+
+                '<div><small>تاريخ إرسال الطلب</small><strong>'+dateLabel(r.created_at)+'</strong></div>'+
+                '<div><small>تاريخ '+(accepted?'القبول':'الرفض')+'</small><strong>'+dateLabel(r.reviewed_at)+'</strong></div>'+
+                '</div>'+
+                (r.admin_note?'<p class="rima-reservation-admin-note"><strong>'+(accepted?'ملاحظة الإدارة':'سبب الرفض')+': </strong>'+esc(r.admin_note)+'</p>':'')+
+                '<div class="rima-reservation-owner-message '+(accepted?'is-accepted':'is-rejected')+'">'+(accepted?'تمت الموافقة على طلب الحجز. احتفظ بهذه التفاصيل للرجوع إليها.':'تم رفض طلب الحجز. يمكنك مراجعة سبب الرفض الموضح أعلاه.')+'</div></article>';
+        }).join(''):'<div class="rima-reservations-empty"><span>✧</span><h3>لا توجد طلبات تمت مراجعتها حالياً</h3><p>بعد قبول طلب الحجز أو رفضه، ستظهر نتيجته وتفاصيله هنا.</p></div>';
     }catch(error){
         console.error('Could not load customer reservations:',error);
         $('#customerReservationList').innerHTML='<div class="rima-reservations-empty"><h3>تعذر تحميل الحجوزات</h3><p>حاول تحديث الصفحة بعد قليل.</p></div>';
