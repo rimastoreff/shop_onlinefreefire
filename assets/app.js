@@ -1000,9 +1000,6 @@ function showAccountPurchase(a){
     });
 
     form.onsubmit=e=>{
-        const contact=form.elements.namedItem('contact');
-        const type=form.elements.namedItem('contactType').value;
-        contact.value=`${type==='instagram'?'Instagram':'WhatsApp'}: ${contact.value.trim()}`;
         submitAccountOrder(e,a).catch(error=>{
             console.error('Purchase request failed:',error);
             const button=form.querySelector('.purchase-submit');
@@ -1017,7 +1014,10 @@ async function submitAccountOrder(e,a){
     const f=e.currentTarget;
     const selected=f.elements.namedItem('option')?.value;
     const cfg=(a.purchase_options||{})[selected]||{};
-    const contact=f.elements.namedItem('contact').value.trim();
+    const contactInput=f.elements.namedItem('contact');
+    const rawContact=contactInput.value.trim();
+    const contactType=f.elements.namedItem('contactType').value;
+    const contact=`${contactType==='instagram'?'Instagram':'WhatsApp'}: ${rawContact}`;
 
     const submitButton=f.querySelector('.purchase-submit');
     const restoreSubmitButton=()=>{if(submitButton){submitButton.disabled=false;submitButton.textContent='تأكيد وشراء ✦';}};
@@ -1596,6 +1596,8 @@ if(themeToggle){
     if(savedTheme==='dark')document.body.classList.add('dark-mode');
 
     themeToggle.textContent=document.body.classList.contains('dark-mode')?'☀️':'🌙';
+    themeToggle.setAttribute('aria-pressed',document.body.classList.contains('dark-mode')?'true':'false');
+    themeToggle.title=document.body.classList.contains('dark-mode')?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن';
 
     themeToggle.onclick=()=>{
         document.body.classList.toggle('dark-mode');
@@ -1603,6 +1605,8 @@ if(themeToggle){
 
         safeStorage.setItem('rima_theme_v1',dark?'dark':'light');
         themeToggle.textContent=dark?'☀️':'🌙';
+        themeToggle.setAttribute('aria-pressed',dark?'true':'false');
+        themeToggle.title=dark?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن';
     };
 }
 
@@ -1619,11 +1623,13 @@ document.querySelectorAll('#navLinks a').forEach(a=>
 const redot=$('#redotpayCard');
 
 if(redot){
-    redot.onclick=()=>openModal(`
+    const openRedotInfo=()=>openModal(`
         <h2>💳 RedotPay</h2>
         <p class="muted">طريقة الدفع هذه غير متاحة حالياً. المرجو اختيار Orange المغرب أو Inwi المغرب عند إتمام الطلب.</p>
         <button class="primary-button" id="redotOk">حسناً</button>
     `);
+    redot.onclick=openRedotInfo;
+    redot.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openRedotInfo();}};
 }
 
 document.addEventListener('click',e=>{
