@@ -120,6 +120,18 @@ function showSpookyStoreWelcome(){
     el.querySelector('.rima-welcome-close').addEventListener('click',close);
     el.addEventListener('click',event=>{if(event.target===el)close()});
 }
+function ensureKissCornerButton(){
+    if($('#rimaKissCornerButton'))return;
+    const button=document.createElement('button');
+    button.id='rimaKissCornerButton';
+    button.className='rima-kiss-corner-button';
+    button.type='button';
+    button.textContent='🫣';
+    button.setAttribute('aria-label','اضغط لعرض رسائل المتجر');
+    button.title='اضغط هنا';
+    button.addEventListener('click',showCornerClickMessage);
+    document.body.appendChild(button);
+}
 function showWelcome(name,isFirstVisit=false,gender=''){
     const previous=$('#rimaWelcomeToast');
     if(previous)previous.remove();
