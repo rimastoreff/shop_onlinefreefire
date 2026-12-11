@@ -5543,3 +5543,30 @@ body.dark-mode .account-purchase-content .rima-auto-scroll-notice{background:lin
 }
 body.dark-mode .account-purchase-content .rima-auto-scroll-notice{background:linear-gradient(115deg,#35234f,#52336f 55%,#70468c);border-color:#d3aa61;color:#fff}
 @media(prefers-reduced-motion:reduce){.account-purchase-content .rima-auto-scroll-notice,.account-purchase-content .rima-auto-scroll-arrow{transition:none;animation:none}}
+
+
+/* V15.18 — make the inner purchase content the ONLY scroll container */
+.account-purchase-page{
+  height:100vh!important;
+  height:100dvh!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  display:flex!important;
+  flex-direction:column!important;
+}
+.account-purchase-page>.account-purchase-topbar,
+.account-purchase-page>.account-purchase-bottom{
+  flex:0 0 auto!important;
+}
+.account-purchase-page>.account-purchase-content{
+  flex:1 1 0%!important;
+  min-height:0!important;
+  height:auto!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior-y:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  scroll-behavior:auto!important;
+  touch-action:pan-y!important;
+  padding-bottom:max(22px,env(safe-area-inset-bottom,0px))!important;
+}
