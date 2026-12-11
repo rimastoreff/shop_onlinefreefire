@@ -207,34 +207,4 @@
     ];
     function loadApp(){
         var app = document.createElement('script');
-        app.src = 'assets/app.js?v=20261212-78';
-        app.async = false;
-        app.onerror = function(){
-            var errorBox = document.createElement('div');
-            errorBox.setAttribute('role','alert');
-            errorBox.style.cssText = 'position:fixed;z-index:100000;bottom:16px;left:16px;right:16px;padding:14px 18px;border-radius:14px;background:#7b263d;color:#fff;text-align:center;font:700 14px Cairo,sans-serif';
-            errorBox.textContent = 'تعذر تشغيل المتجر. تحقق من الاتصال ثم حدّث الصفحة.';
-            document.body.appendChild(errorBox);
-        };
-        document.body.appendChild(app);
-    }
-    function loadSupabase(index){
-        if(window.supabase && typeof window.supabase.createClient === 'function'){
-            loadApp();
-            return;
-        }
-        if(index >= cdns.length){
-            loadApp();
-            return;
-        }
-        var library = document.createElement('script');
-        library.src = cdns[index];
-        library.async = true;
-        library.onload = loadApp;
-        library.onerror = function(){ loadSupabase(index + 1); };
-        document.head.appendChild(library);
-    }
-    loadSupabase(0);
-})();
-</script>
-</body></html>
+        app.src = 'assets/app.js?v=20261212-96
