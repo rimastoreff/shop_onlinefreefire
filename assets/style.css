@@ -5367,3 +5367,27 @@ body.purchase-page-open{overflow:hidden!important}
  .rima-summary-meta{flex-direction:column;gap:6px}
  .rima-player-card .player-copy-row{flex-wrap:wrap}
 }
+
+
+/* V15.9 — greeting preferences and clean home-page re-entry */
+.rima-greeting-tools{position:fixed;z-index:99990;top:18px;right:18px;display:flex;align-items:center;gap:7px}
+.rima-greeting-tools .rima-kiss-corner-button{position:static;flex:none}
+.rima-greeting-settings-button{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.88);border-radius:15px;color:#765681;background:rgba(255,255,255,.94);box-shadow:0 8px 22px rgba(55,30,65,.16);font-size:19px;cursor:pointer;transition:transform .18s,background .18s}
+.rima-greeting-settings-button:hover{transform:translateY(-2px);background:#fff}
+.rima-greeting-settings-panel{position:absolute;top:calc(100% + 10px);right:0;width:min(300px,calc(100vw - 28px));padding:16px;border:1px solid rgba(177,145,190,.35);border-radius:18px;background:rgba(255,255,255,.98);color:#493752;box-shadow:0 18px 45px rgba(35,18,45,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.rima-greeting-settings-panel>strong{display:block;margin-bottom:12px;font-size:14px;font-weight:900}
+.rima-hide-welcome-option{display:flex;align-items:flex-start;gap:10px;padding:12px;border-radius:13px;background:#faf5fc;cursor:pointer}
+.rima-hide-welcome-option input{width:18px;height:18px;flex:none;margin:2px 0 0;accent-color:#a77ab5}
+.rima-hide-welcome-option span{display:grid;gap:4px}
+.rima-hide-welcome-option b{font-size:13px}
+.rima-hide-welcome-option small{font-size:11px;line-height:1.7;color:#88788e}
+body.dark-mode .rima-greeting-settings-button{color:#f4e8fa;background:#30243a;border-color:#65516e}
+body.dark-mode .rima-greeting-settings-panel{color:#f3eaf6;background:rgba(39,29,48,.98);border-color:#695273}
+body.dark-mode .rima-hide-welcome-option{background:#49364f}
+body.dark-mode .rima-hide-welcome-option small{color:#d3bfd9}
+@media(max-width:520px){
+ .rima-greeting-tools{top:12px;right:12px;gap:6px}
+ .rima-greeting-tools .rima-kiss-corner-button{width:43px;height:43px;border-radius:15px}
+ .rima-greeting-settings-button{width:39px;height:39px;border-radius:14px}
+ .rima-greeting-settings-panel{right:0}
+}
