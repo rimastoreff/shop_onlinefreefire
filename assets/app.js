@@ -844,6 +844,34 @@ async function loadCategory(category){
     }
 }
 
+async function loadCustomerReservations(){
+    if(!profile){showRegister();return;}
+    $('#app').innerHTML='<section class="container rima-customer-reservations" style="padding:35px 0">'+
+        '<a class="back-link" href="#accounts">← العودة إلى الحسابات</a>'+
+        '<div class="section-heading"><div class="section-tag">RIMA STORE · MY RESERVATIONS</div><h1>حساباتي المحجوزة ✦</h1><p>الحسابات التي تمت الموافقة على حجزها لك.</p></div>'+
+        '<div id="customerReservationList"><p class="muted">جاري تحميل حجوزاتك...</p></div></section>';
+    try{
+        const {data,error}=await db.rpc('get_customer_reservations_v1',{p_customer_token:getToken(),p_device_id:deviceId});
+        if(error)throw error;
+        const rows=Array.isArray(data)?data:(data?[data]:[]);
+        const list=$('#customerReservationList');
+        list.innerHTML=rows.length?rows.map(r=>
+            '<article class="rima-customer-reservation-card">'+
+            '<div class="rima-customer-reservation-top"><span>✓ تم قبول الحجز</span><small>'+esc(r.account_category==='girls'?'حسابات البنات':'حسابات الشباب')+'</small></div>'+
+            '<h3>'+esc(r.account_title)+'</h3><div class="rima-customer-reservation-details">'+
+            '<div><small>طريقة الحجز</small><strong>'+esc(r.payment_method==='diamonds'?'💎 الجواهر':r.payment_method==='orange'?'Orange':'Inwi')+'</strong></div>'+
+            '<div><small>قيمة الحجز</small><strong>'+esc(r.payment_amount)+' '+esc(r.payment_unit)+'</strong></div>'+
+            '<div><small>Player ID</small><strong dir="ltr">'+esc(r.player_id)+'</strong></div>'+
+            '<div><small>تاريخ القبول</small><strong>'+esc(r.reviewed_at||r.created_at||'—')+'</strong></div></div>'+
+            (r.admin_note?'<p class="rima-reservation-admin-note">'+esc(r.admin_note)+'</p>':'')+
+            '<div class="rima-reservation-owner-message">هذا الحساب محجوز لك. لن يظهر ضمن الحسابات العادية على هذا الجهاز.</div></article>'
+        ).join(''):'<div class="rima-reservations-empty"><span>✧</span><h3>لا توجد حسابات محجوزة حالياً</h3><p>عند قبول أحد طلبات الحجز، سيظهر الحساب هنا.</p></div>';
+    }catch(error){
+        console.error('Could not load customer reservations:',error);
+        $('#customerReservationList').innerHTML='<div class="rima-reservations-empty"><h3>تعذر تحميل الحجوزات</h3><p>حاول تحديث الصفحة بعد قليل.</p></div>';
+    }
+}
+
 async function loadServices(kind=null){
     $('#app').classList.remove('hidden');
 
@@ -1007,6 +1035,116 @@ async function loadAccount(id){
         $('#exchangeOk').onclick=closeModal;
     };
     startRimaDetailAutoScroll();
+}
+
+function showAccountReservation(a){
+    if(!profile){showRegister();toast('أنشئ حساب المتجر أولاً لإرسال طلب الحجز');return;}
+    const options=a.reservation_options||{};
+    if(options.enabled!==true){toast('الحجز غير متاح لهذا الحساب حالياً');return;}
+    const playerId=String(a.player_id||'').trim();
+    if(!playerId){toast('معرّف الحساب غير مضبوط حالياً. تواصل مع المتجر.');return;}
+    const methods=[];
+    let choices='';
+    for(const key of ['diamonds','orange','inwi']){
+        const cfg=options[key]||{};
+        if(cfg.enabled!==true)continue;
+        const amount=key==='diamonds'?Number(cfg.quantity||0):Number(cfg.amount||0);
+        if(amount<=0)continue;
+        const label=key==='diamonds'?'💎 الجواهر':key==='orange'?'🍊 Orange':'🟣 Inwi';
+        const unit=key==='diamonds'?'جوهرة':'DH';
+        methods.push({key,amount,label,unit});
+        choices+='<label class="choice purchase-choice reserve-method-choice"><input type="radio" name="reservationMethod" value="'+key+'" required><span><b>'+label+'</b><small>قيمة الحجز: '+amount.toLocaleString('fr-MA')+' '+unit+'</small></span></label>';
+    }
+    if(!methods.length){toast('لا توجد طريقة حجز مفعّلة لهذا الحساب حالياً');return;}
+    openPurchasePage(
+        '<div class="purchase-modal-head rima-purchase-heading"><div class="rima-heading-main"><h2 id="reservationHeading">اختر طريقة الحجز</h2></div></div>'+
+        '<form id="accountReservationForm" aria-label="نموذج حجز الحساب">'+
+        '<section id="reservationMethodStep" class="purchase-block">'+
+        '<div class="reserve-account-summary"><span>الحساب المطلوب</span><strong>'+esc(a.title)+'</strong></div>'+
+        '<p class="purchase-mini-hint">اختر طريقة الحجز التي تناسبك. العضويات غير متاحة ضمن الحجز.</p>'+
+        '<div class="purchase-choice-grid rima-method-grid">'+choices+'</div></section>'+
+        '<section id="reservationDetailsStep" class="purchase-block hidden">'+
+        '<button type="button" id="reservationBack" class="rima-back-arrow" aria-label="الرجوع">←</button>'+
+        '<div class="reserve-player-card"><small>معرّف الحساب داخل اللعبة</small><strong dir="ltr">'+esc(playerId)+'</strong></div>'+
+        '<div id="reservationSelectedSummary" class="rima-selected-summary"></div>'+
+        '<div class="field proof-field"><label class="proof-field-title">صورة إثبات الحجز <b class="required-star">*</b></label>'+
+        '<label class="proof-upload-card" for="reservationProofInput"><span class="proof-upload-icon" aria-hidden="true">↥</span>'+
+        '<span class="proof-upload-copy"><strong id="reservationProofName">أرفق صورة إثبات الحجز</strong><small>JPG أو PNG أو WEBP · حتى 8MB</small></span>'+
+        '<span class="proof-upload-action">اختيار صورة</span><input id="reservationProofInput" class="proof-file-input" type="file" accept="image/jpeg,image/png,image/webp" required></label>'+
+        '<p class="proof-hint">أرفق صورة واضحة لإثبات الحجز حتى تتمكن الإدارة من مراجعة طلبك.</p></div>'+
+        '<div class="notice purchase-review-note">سيبقى الحساب ظاهراً كالمعتاد إلى أن تراجع الإدارة طلب الحجز وتقبله.</div>'+
+        '<div class="purchase-footer"><button class="primary-button purchase-submit" type="submit">تأكيد طلب الحجز ✦</button></div></section></form>'
+    );
+    const form=$('#accountReservationForm');
+    const methodStep=$('#reservationMethodStep');
+    const detailsStep=$('#reservationDetailsStep');
+    const showDetails=radio=>{
+        const method=methods.find(x=>x.key===radio.value);
+        if(!method)return;
+        methodStep.classList.add('hidden');
+        detailsStep.classList.remove('hidden');
+        $('#reservationHeading').textContent='تأكيد تفاصيل الحجز';
+        $('#reservationSelectedSummary').innerHTML='<span class="rima-summary-label">طريقة الحجز</span><strong>'+method.label+'</strong><div class="rima-summary-meta"><span>قيمة الحجز: <b>'+method.amount.toLocaleString('fr-MA')+' '+method.unit+'</b></span></div>';
+    };
+    form.querySelectorAll('[name="reservationMethod"]').forEach(radio=>radio.addEventListener('change',()=>showDetails(radio)));
+    form.addEventListener('click',event=>{
+        const choice=event.target.closest('.reserve-method-choice');
+        if(!choice)return;
+        const radio=choice.querySelector('[name="reservationMethod"]');
+        if(radio&&!radio.checked){radio.checked=true;radio.dispatchEvent(new Event('change',{bubbles:true}));}
+    });
+    $('#reservationBack').onclick=()=>{
+        detailsStep.classList.add('hidden');
+        methodStep.classList.remove('hidden');
+        $('#reservationHeading').textContent='اختر طريقة الحجز';
+    };
+    $('#reservationProofInput').addEventListener('change',event=>{
+        const file=event.currentTarget.files?.[0];
+        $('#reservationProofName').textContent=file?file.name:'أرفق صورة إثبات الحجز';
+        event.currentTarget.closest('.proof-upload-card')?.classList.toggle('has-file',!!file);
+    });
+    form.onsubmit=async event=>{
+        event.preventDefault();
+        if(form.dataset.submitting==='true')return;
+        const submit=form.querySelector('.purchase-submit');
+        const selected=form.querySelector('[name="reservationMethod"]:checked')?.value;
+        const file=$('#reservationProofInput').files?.[0];
+        if(!selected){toast('اختر طريقة الحجز أولاً');return;}
+        if(!file){toast('أرفق صورة إثبات الحجز أولاً');return;}
+        if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>8*1024*1024){
+            toast('الصورة يجب أن تكون JPG أو PNG أو WEBP وأقل من 8MB');return;
+        }
+        form.dataset.submitting='true';
+        submit.disabled=true;
+        submit.textContent='جاري إرسال طلب الحجز...';
+        try{
+            const ext=file.name.split('.').pop().toLowerCase();
+            const proofPath='order-proofs/reservation-'+createStoreId()+'.'+ext;
+            const upload=await db.storage.from('account-proofs').upload(proofPath,file,{contentType:file.type,upsert:false});
+            if(upload.error)throw upload.error;
+            const {data,error}=await db.rpc('create_account_reservation_v1',{
+                p_account_id:a.id,p_customer_token:getToken(),p_device_id:deviceId,
+                p_payment_method:selected,p_proof_path:proofPath
+            });
+            if(error||!data)throw (error||new Error('تعذر تسجيل الحجز.'));
+            closePurchasePage();
+            openModal('<section class="rima-reservation-success" dir="rtl">'+
+                '<div class="rima-success-emblem" aria-hidden="true"><span>✓</span></div>'+
+                '<span class="rima-success-kicker">RIMA STORE FF</span><h2>تم إرسال طلب الحجز بنجاح</h2>'+
+                '<p>وصل طلبك إلى الإدارة، وهو الآن في انتظار المراجعة.</p>'+
+                '<div class="rima-success-status"><span class="rima-success-status-dot"></span> الحجز قيد المراجعة</div>'+
+                '<p class="rima-reservation-success-note">سيبقى الحساب ظاهراً إلى أن يتم قبول الحجز. سنرسل لك إشعاراً عند اتخاذ القرار.</p>'+
+                '<button type="button" id="reservationDone" class="primary-button">حسناً</button></section>');
+            $('#reservationDone').onclick=closeModal;
+        }catch(error){
+            console.error('Account reservation failed:',error);
+            toast(error?.message||'تعذر إرسال طلب الحجز. حاول مرة أخرى.');
+            submit.disabled=false;
+            submit.textContent='تأكيد طلب الحجز ✦';
+        }finally{
+            form.dataset.submitting='false';
+        }
+    };
 }
 
 function rechargeRow(index,network='orange'){
