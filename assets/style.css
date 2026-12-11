@@ -4591,3 +4591,187 @@ footer{background:var(--rima-card)!important;border-top:1px solid var(--rima-lin
     #accountOrder .purchase-choice-grid{grid-template-columns:minmax(0,1fr)!important}
     .purchase-steps span{font-size:8px!important}
 }
+
+
+/* RIMA STORE FF — compact purchase form, especially for phones */
+#accountOrder .purchase-modal-head{
+    margin-bottom:10px!important;
+}
+#accountOrder .purchase-modal-head .purchase-kicker{
+    display:inline-block!important;
+    margin-bottom:3px!important;
+    font-size:9px!important;
+    letter-spacing:.3px!important;
+}
+#accountOrder .purchase-modal-head h2{
+    margin:0 0 3px!important;
+    font-size:20px!important;
+    line-height:1.45!important;
+}
+#accountOrder .purchase-modal-head p{
+    font-size:11px!important;
+    line-height:1.5!important;
+}
+#accountOrder .purchase-steps{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:5px!important;
+    margin:0 0 10px!important;
+}
+#accountOrder .purchase-steps span{
+    min-height:31px!important;
+    padding:4px!important;
+    font-size:9px!important;
+}
+#accountOrder .purchase-layout{
+    gap:9px!important;
+}
+#accountOrder .purchase-col{
+    gap:9px!important;
+}
+#accountOrder .purchase-block,
+#accountOrder .player-id-panel,
+#accountOrder .proof-field{
+    padding:12px!important;
+    border-radius:13px!important;
+    box-shadow:none!important;
+}
+#accountOrder .purchase-section-title{
+    gap:6px!important;
+    margin-bottom:8px!important;
+    font-size:13px!important;
+}
+#accountOrder .purchase-section-title>span{
+    width:25px!important;
+    height:25px!important;
+    flex-basis:25px!important;
+}
+#accountOrder .required-mark{
+    padding:2px 6px!important;
+    font-size:9px!important;
+}
+#accountOrder .purchase-contact-grid{
+    gap:8px!important;
+}
+#accountOrder .field>label,
+#accountOrder .purchase-contact-grid label{
+    margin-bottom:4px!important;
+    font-size:11px!important;
+}
+#accountOrder .field input,
+#accountOrder .field select,
+#accountOrder input:not([type=radio]):not([type=file]),
+#accountOrder select{
+    min-height:40px!important;
+    padding:7px 9px!important;
+    font-size:12px!important;
+}
+#accountOrder .purchase-mini-hint{
+    margin-bottom:7px!important;
+    font-size:10px!important;
+    line-height:1.6!important;
+}
+#accountOrder .purchase-choice-grid{
+    gap:7px!important;
+}
+#accountOrder .purchase-choice{
+    min-height:49px!important;
+    padding:8px!important;
+    gap:7px!important;
+    border-radius:10px!important;
+}
+#accountOrder .purchase-choice input[type=radio]{
+    width:15px!important;
+    height:15px!important;
+    flex-basis:15px!important;
+}
+#accountOrder .purchase-choice b{font-size:11px!important}
+#accountOrder .purchase-choice small{font-size:10px!important}
+#accountOrder .player-id-heading{margin-bottom:7px!important}
+#accountOrder .player-copy-row{padding:8px 10px!important}
+#accountOrder .player-copy-row strong{font-size:17px!important}
+#accountOrder .player-id-panel>p{margin-top:6px!important}
+#accountOrder .recharge-row{
+    margin-bottom:7px!important;
+    padding:9px!important;
+}
+#accountOrder .recharge-row>div:first-child{margin-bottom:7px!important}
+#accountOrder .recharge-row .grid-two{
+    grid-template-columns:minmax(0,1fr) 105px!important;
+    gap:7px!important;
+}
+#accountOrder #addRecharge{
+    min-height:36px!important;
+}
+#accountOrder .proof-upload-card{
+    padding:9px!important;
+    gap:8px!important;
+}
+#accountOrder .proof-hint{
+    margin-top:5px!important;
+    font-size:9px!important;
+}
+#accountOrder .purchase-review-note{
+    padding:8px 10px!important;
+    font-size:10px!important;
+}
+#accountOrder .purchase-footer{
+    gap:5px!important;
+    margin-top:9px!important;
+    padding-top:9px!important;
+}
+#accountOrder .purchase-submit{
+    min-height:45px!important;
+    font-size:13px!important;
+}
+#accountOrder .purchase-security{
+    font-size:9px!important;
+}
+@media(max-width:600px){
+    .modal:has(#accountOrder){
+        padding:5px!important;
+        align-items:center!important;
+    }
+    .modal-box:has(#accountOrder){
+        width:100%!important;
+        max-width:520px!important;
+        max-height:calc(100dvh - 10px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;
+        padding:11px!important;
+        border-radius:15px!important;
+    }
+    #accountOrder .purchase-modal-head{margin-bottom:7px!important}
+    #accountOrder .purchase-modal-head h2{font-size:18px!important}
+    #accountOrder .purchase-steps{display:none!important}
+    #accountOrder .purchase-layout{gap:7px!important}
+    #accountOrder .purchase-col{gap:7px!important}
+    #accountOrder .purchase-block,
+    #accountOrder .player-id-panel,
+    #accountOrder .proof-field{padding:9px!important}
+    #accountOrder .purchase-contact-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr))!important;
+        gap:7px!important;
+    }
+    #accountOrder .purchase-choice-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr))!important;
+        gap:6px!important;
+    }
+    #accountOrder .purchase-choice{min-height:45px!important;padding:7px!important}
+    #accountOrder .purchase-choice b{font-size:10px!important}
+    #accountOrder .purchase-choice small{font-size:9px!important}
+    #accountOrder .purchase-section-title{font-size:12px!important;margin-bottom:6px!important}
+    #accountOrder .recharge-row .grid-two{
+        grid-template-columns:minmax(0,1fr) 92px!important;
+        gap:6px!important;
+    }
+    #accountOrder .purchase-footer{
+        position:sticky!important;
+        bottom:-1px!important;
+        z-index:5!important;
+        padding:8px 0 calc(4px + env(safe-area-inset-bottom,0px))!important;
+        background:linear-gradient(180deg,rgba(255,255,255,.94),#fff 30%)!important;
+    }
+    #accountOrder .purchase-submit{min-height:43px!important}
+}
+@media(max-width:350px){
+    #accountOrder .purchase-contact-grid{grid-template-columns:minmax(0,1fr)!important}
+    #accountOrder .recharge-row .grid-two{grid-template-columns:minmax(0,1fr)!important}
+}
