@@ -3649,3 +3649,8 @@ body.dark-mode #accountOrder .player-id-panel .btn{background:#34445b!important;
 body.dark-mode .modal-box:has(#accountOrder) .close{background:#352d3d!important;color:#f5edf8!important;border:1px solid #51465a!important}
 @media(max-width:760px){#accountOrder .purchase-submit{min-height:56px!important;font-size:16px!important}#accountOrder .purchase-choice{min-height:58px!important}#accountOrder .purchase-choice input{width:18px;height:18px;flex:0 0 18px}}
 @media(hover:hover){#accountOrder .purchase-choice:hover{transform:translateY(-1px);border-color:var(--purchase-accent)!important}#accountOrder button:hover:not(:disabled){filter:brightness(1.04)}}
+
+
+/* V24.0 — keep the welcome card interactive without blocking the storefront */
+.rima-welcome-overlay{pointer-events:none!important}
+.rima-welcome-card{pointer-events:auto!important}
