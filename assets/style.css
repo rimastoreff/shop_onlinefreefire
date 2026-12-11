@@ -5245,3 +5245,23 @@ body.purchase-page-open{overflow:hidden!important}
  .account-purchase-content #accountOrder .purchase-footer{padding:13px!important}
  .account-purchase-content #accountOrder .purchase-submit{min-height:52px!important}
 }
+
+
+/* Small scroll cue on the selected purchase option */
+.account-purchase-content #accountOrder .purchase-choice.player-id-anchor{
+ position:relative!important;padding-left:48px!important;
+}
+.account-purchase-content #accountOrder .purchase-choice.player-id-anchor::after{
+ content:"↓";position:absolute;left:13px;top:50%;transform:translateY(-50%);
+ display:grid;place-items:center;width:25px;height:25px;border-radius:50%;
+ color:#80618d;background:#f0e5f3;border:1px solid #dfcfe5;
+ font:900 16px/1 Arial,sans-serif;animation:rimaPurchaseScrollCue 1.25s ease-in-out infinite;
+ pointer-events:none;
+}
+@keyframes rimaPurchaseScrollCue{
+ 0%,100%{translate:0 -2px;opacity:.75}
+ 50%{translate:0 3px;opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+ .account-purchase-content #accountOrder .purchase-choice.player-id-anchor::after{animation:none}
+}
