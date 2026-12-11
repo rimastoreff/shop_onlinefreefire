@@ -945,6 +945,7 @@ function showAccountPurchase(a){
         }
     };
     form.querySelectorAll('[name=option]').forEach(r=>r.addEventListener('change',updateSelectedMethod));
+    if(pendingPaymentMethod)updateSelectedMethod();
     $('#changePurchaseMethod').onclick=()=>{detailsStep.classList.add('hidden');methodStep.classList.remove('hidden');};
     $('#addRecharge').onclick=()=>{
         if($('#rechargeRows').children.length>=10){toast('الحد الأقصى 10 أكواد');return;}
