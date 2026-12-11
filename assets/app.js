@@ -53,10 +53,41 @@ function toast(msg){
     window.toastTimer=setTimeout(()=>{t.style.display='none'},3500);
 }
 
+function showKissMessage(){
+    const message=profile?.gender==='girl'?'موااااح خدي قبلة 😘':'موااااح خد قبلة 😘';
+    let notice=$('#rimaKissNotice');
+    if(!notice){
+        notice=document.createElement('div');
+        notice.id='rimaKissNotice';
+        notice.className='rima-kiss-notice';
+        notice.setAttribute('role','status');
+        notice.setAttribute('aria-live','polite');
+        document.body.appendChild(notice);
+    }
+    notice.textContent=message;
+    notice.classList.remove('rima-kiss-show');
+    void notice.offsetWidth;
+    notice.classList.add('rima-kiss-show');
+    clearTimeout(window.rimaKissTimer);
+    window.rimaKissTimer=setTimeout(()=>notice.classList.remove('rima-kiss-show'),3200);
+}
+function ensureKissCornerButton(){
+    if($('#rimaKissCornerButton'))return;
+    const button=document.createElement('button');
+    button.id='rimaKissCornerButton';
+    button.className='rima-kiss-corner-button';
+    button.type='button';
+    button.textContent='🫣';
+    button.setAttribute('aria-label','اضغط لعرض رسالة لطيفة');
+    button.title='اضغط هنا';
+    button.addEventListener('click',showKissMessage);
+    document.body.appendChild(button);
+}
 function showWelcome(name,isFirstVisit=false,gender=''){
     const previous=$('#rimaWelcomeToast');
     if(previous)previous.remove();
     clearTimeout(window.rimaWelcomeTimer);
+    ensureKissCornerButton();
     const safeName=String(name||'').trim().slice(0,24)||'زائرنا';
     const title=isFirstVisit?(gender==='girl'?'مرحباً يا حبيبتي 🎀':'مرحباً يا أسطورة ⚡'):(gender==='girl'?'مرحباً بعودتك يا حبيبتي 🎀':'مرحباً بعودتك يا أسطورة ⚡');
     const subtitle=isFirstVisit?'أهلاً بك لأول مرة في RIMA STORE FF':'سعداء بعودتك إلى عائلة RIMA STORE FF';
@@ -72,7 +103,10 @@ function showWelcome(name,isFirstVisit=false,gender=''){
             <span class="rima-welcome-kicker">WELCOME TO</span>
             <strong class="rima-welcome-brand">RIMA STORE FF</strong>
             <span class="rima-welcome-divider"><i>✦</i></span>
-            <strong class="rima-welcome-title"></strong>
+            <div class="rima-welcome-greeting-row">
+                <strong class="rima-welcome-title"></strong>
+                <button class="rima-welcome-kiss-button" type="button">اضغط هنا 💋</button>
+            </div>
             <span class="rima-welcome-name"></span>
             <small class="rima-welcome-subtitle"></small>
             <span class="rima-welcome-bottom-mark" aria-hidden="true">✧　✦　✧</span>
@@ -88,7 +122,8 @@ function showWelcome(name,isFirstVisit=false,gender=''){
         setTimeout(()=>el.remove(),360);
     };
     el.querySelector('.rima-welcome-close').addEventListener('click',close);
-    window.rimaWelcomeTimer=setTimeout(close,5000);
+    el.querySelector('.rima-welcome-kiss-button').addEventListener('click',showKissMessage);
+    window.rimaWelcomeTimer=setTimeout(close,10000);
 }
 function welcomeSessionKey(){
     return 'rima_welcome_shown_' + String(profile?.token||'guest');
