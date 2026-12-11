@@ -3218,3 +3218,33 @@ body.dark-mode .modal-box:has(#accountOrder) .close{background:#352d3d!important
 /* V24.0 — keep the welcome card interactive without blocking the storefront */
 .rima-welcome-overlay{pointer-events:none!important}
 .rima-welcome-card{pointer-events:auto!important}
+
+
+/* RIMA STORE — account purchase colors matched to the storefront palette */
+:root{
+  --purchase-panel:#ffffff;--purchase-panel-soft:#FCEFF5;--purchase-ink:#42364e;
+  --purchase-muted:#958a9e;--purchase-line:#F0E8F0;--purchase-accent:#a58bd1;
+  --purchase-accent-soft:#F5EFF9;--purchase-input:#ffffff;
+}
+body.dark-mode{
+  --purchase-panel:#211e27;--purchase-panel-soft:#292430;--purchase-ink:#F1EDF4;
+  --purchase-muted:#AAA1B3;--purchase-line:#35303B;--purchase-accent:#c0a9df;
+  --purchase-accent-soft:#342631;--purchase-input:#211e27;
+}
+#accountOrder .purchase-modal-head{
+  border-color:var(--purchase-line)!important;
+  background:radial-gradient(circle at 92% 10%,rgba(233,160,197,.22),transparent 40%),linear-gradient(125deg,var(--purchase-panel),var(--purchase-panel-soft))!important;
+}
+#accountOrder .purchase-modal-head h2,#accountOrder .purchase-section-title,#accountOrder .purchase-choice b{color:var(--purchase-ink)!important}
+#accountOrder .purchase-kicker{color:var(--purple-dark);border-color:var(--purchase-line);background:var(--purchase-panel)}
+#accountOrder .purchase-section-title:before{background:linear-gradient(var(--pink),var(--purple))}
+#accountOrder .purchase-choice:has(input:checked){border-color:var(--purple)!important;background:linear-gradient(110deg,var(--pink-light),var(--lavender))!important}
+#accountOrder .purchase-choice small{background:var(--lavender)!important;color:var(--purple-dark)!important}
+#accountOrder .purchase-submit{background:linear-gradient(110deg,var(--pink),var(--purple))!important;box-shadow:0 10px 24px rgba(165,139,209,.22)!important}
+#accountOrder #copyPlayer{background:linear-gradient(120deg,var(--pink),var(--purple))!important}
+#accountOrder .player-id-panel{border-color:var(--purchase-line)!important;background:linear-gradient(135deg,var(--pink-light),var(--lavender))!important;color:var(--purchase-ink)!important}
+#accountOrder .player-id-panel .player-copy-row{border-color:var(--purchase-line)!important;background:var(--purchase-panel)!important}
+#accountOrder .purchase-footer{border-color:var(--purchase-line)!important}
+body.dark-mode #accountOrder .purchase-modal-head{background:linear-gradient(125deg,var(--purchase-panel),var(--purchase-panel-soft))!important}
+body.dark-mode #accountOrder .purchase-choice:has(input:checked){background:var(--purchase-accent-soft)!important}
+body.dark-mode #accountOrder .purchase-submit{background:linear-gradient(110deg,#d995ba,#8f78bd)!important}
