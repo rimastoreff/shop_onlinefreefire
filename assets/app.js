@@ -949,7 +949,7 @@ function showAccountPurchase(a){
     }
     const playerId=String(a.player_id||a.target_player_id||'1455230212');
     openPurchasePage(
-        '<div class="purchase-modal-head rima-purchase-heading"><div class="rima-heading-main"><h2 id="rimaPurchaseHeading">اختر طريقة الشراء</h2></div><div id="rimaAutoScrollNotice" class="rima-auto-scroll-notice hidden" role="status" aria-live="polite" aria-hidden="true"><span class="rima-auto-scroll-arrow">↓</span><b>تم اختيار الطريقة · أكمل طلبك</b></div></div>'
+        '<div class="purchase-modal-head rima-purchase-heading"><div class="rima-heading-main"><h2 id="rimaPurchaseHeading">اختر طريقة الشراء</h2></div><div id="rimaAutoScrollNotice" class="rima-auto-scroll-notice hidden" role="status" aria-live="polite" aria-hidden="true"><span class="rima-auto-scroll-arrow">↓</span><b>تم اختيار الطريقة · تفاصيل طلبك بالأسفل</b></div></div>'
         +'<form id="accountOrder" aria-label="نموذج شراء الحساب" data-player-id="'+esc(playerId)+'">'
         +'<section id="purchaseMethodStep" class="purchase-block rima-method-step"><p class="purchase-mini-hint">اختَر الطريقة المناسبة للمتابعة.</p><div class="purchase-choice-grid rima-method-grid">'+(choices||'<p class="muted">لا توجد طرق شراء مفعّلة لهذا الحساب حالياً.</p>')+'</div>'
         +(!choices?'<div class="notice">يمكنك الرجوع واختيار حساب آخر.</div>':'')+'</section>'
@@ -972,23 +972,23 @@ function showAccountPurchase(a){
         input.type=ig?'text':'tel';input.inputMode=ig?'text':'tel';
         input.pattern=ig?'@?[A-Za-z0-9._]{2,30}':'[+0-9 ()-]{8,20}';
     };
-    const smoothScrollPurchaseDetails=(target)=>{
-        const scroller=$('.account-purchase-content');
-        if(!scroller||!target)return;
+    const smoothScrollPurchaseDetails=()=>{
+        // The actual scroll container is the full-screen purchase page.
+        const scroller=$('.account-purchase-page');
+        if(!scroller)return;
         const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const start=scroller.scrollTop;
-        const targetTop=target.getBoundingClientRect().top-scroller.getBoundingClientRect().top+start-12;
-        const max=Math.max(0,scroller.scrollHeight-scroller.clientHeight);
-        const end=Math.max(0,Math.min(targetTop,max));
+        const end=Math.max(0,scroller.scrollHeight-scroller.clientHeight);
         const distance=end-start;
         if(reduceMotion||Math.abs(distance)<3){scroller.scrollTop=end;return;}
-        const duration=Math.min(1250,Math.max(850,Math.abs(distance)*1.05));
+        const duration=Math.min(1550,Math.max(950,Math.abs(distance)*0.9));
         const started=performance.now();
         const animate=(now)=>{
             const progress=Math.min(1,(now-started)/duration);
             const eased=progress<.5?4*progress*progress*progress:1-Math.pow(-2*progress+2,3)/2;
             scroller.scrollTop=start+distance*eased;
             if(progress<1)requestAnimationFrame(animate);
+            else scroller.scrollTop=Math.max(0,scroller.scrollHeight-scroller.clientHeight);
         };
         requestAnimationFrame(animate);
     };
@@ -1014,8 +1014,7 @@ function showAccountPurchase(a){
             requestAnimationFrame(()=>{
                 autoScrollNotice.classList.add('rima-auto-scroll-active');
                 setTimeout(()=>{
-                    const contactBlock=$('.rima-details-top');
-                    if(contactBlock)smoothScrollPurchaseDetails(contactBlock);
+                    smoothScrollPurchaseDetails();
                 },320);
             });
         });
