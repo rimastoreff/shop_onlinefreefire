@@ -7134,3 +7134,55 @@ body.dark-mode .nav-center-actions>.rima-kiss-inline-button>.rima-header-sparkle
     width:27px!important;height:27px!important;
   }
 }
+
+
+/* V21.17 — RIMA royal crown emblem, replacing the sparkle */
+.nav-center-actions>.rima-kiss-inline-button{
+  width:42px!important;min-width:42px!important;flex-basis:42px!important;
+  height:42px!important;min-height:42px!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;padding:0!important;
+}
+.nav-center-actions>.rima-kiss-inline-button>.rima-header-sparkle{
+  display:block!important;width:36px!important;height:36px!important;
+  overflow:visible!important;fill:none!important;stroke:none!important;
+  transform:translate(2px,-1px)!important;
+  filter:drop-shadow(0 2px 3px rgba(126,61,164,.24))!important;
+}
+.rima-header-sparkle .rima-crown-main{
+  fill:#d9b4ef!important;stroke:#8241ad!important;stroke-width:2.3!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+.rima-header-sparkle .rima-crown-base{
+  fill:none!important;stroke:#8241ad!important;stroke-width:2.5!important;
+  stroke-linecap:round!important;
+}
+.rima-header-sparkle .rima-crown-gem{
+  fill:#fff4ff!important;stroke:#9a58c4!important;stroke-width:1.5!important;
+  stroke-linejoin:round!important;
+}
+.rima-header-sparkle .rima-crown-dot{
+  fill:#a96bd0!important;stroke:#8241ad!important;stroke-width:1!important;
+}
+body.dark-mode .rima-header-sparkle .rima-crown-main{
+  fill:#b98bd7!important;stroke:#e2baf9!important;
+}
+body.dark-mode .rima-header-sparkle .rima-crown-base{
+  stroke:#e2baf9!important;
+}
+body.dark-mode .rima-header-sparkle .rima-crown-gem{
+  fill:#f8eaff!important;stroke:#e2baf9!important;
+}
+body.dark-mode .rima-header-sparkle .rima-crown-dot{
+  fill:#e2baf9!important;stroke:#f8eaff!important;
+}
+@media(max-width:760px){
+  .nav-center-actions>.rima-kiss-inline-button>.rima-header-sparkle{
+    width:34px!important;height:34px!important;
+  }
+}
+@media(max-width:390px){
+  .nav-center-actions>.rima-kiss-inline-button>.rima-header-sparkle{
+    width:32px!important;height:32px!important;
+  }
+}
