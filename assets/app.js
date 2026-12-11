@@ -820,52 +820,28 @@ async function loadServices(kind=null){
         :(data||[]).map(offerCard).join('')||'<p class="muted">لا توجد عروض متاحة حالياً.</p>';
 }
 
-/* RIMA auto-scroll for account detail pages */
+/* Manual scroll guide for account detail pages */
 function startRimaDetailAutoScroll(){
     const notice=$('#rimaDetailAutoScrollNotice');
     if(!notice)return;
-    window.scrollTo(0,0);
     const arrow=notice.querySelector('.rima-auto-scroll-arrow');
-    let direction='down',running=false,frame=0;
-    const getMax=()=>Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
-    const animateTo=(target,nextDirection)=>{
-        if(running)cancelAnimationFrame(frame);
-        running=true;
-        const start=window.scrollY||window.pageYOffset||0;
-        const distance=target-start;
-        const duration=Math.min(2200,Math.max(1000,Math.abs(distance)*1.05));
-        const began=performance.now();
-        const finish=()=>{
-            running=false;
-            direction=nextDirection;
-            arrow.textContent=direction==='down'?'↓':'↑';
-            notice.setAttribute('aria-label',direction==='down'?'التمرير التلقائي إلى الأسفل':'التمرير التلقائي إلى الأعلى');
-        };
-        if(Math.abs(distance)<3||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-            window.scrollTo(0,target);finish();return;
-        }
-        const tick=now=>{
-            const p=Math.min(1,(now-began)/duration);
-            const eased=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
-            window.scrollTo(0,start+distance*eased);
-            if(p<1)frame=requestAnimationFrame(tick);
-            else{window.scrollTo(0,target);finish();}
-        };
-        frame=requestAnimationFrame(tick);
+    const label=notice.querySelector('b');
+    let direction='down';
+    const update=()=>{
+        const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+        const nearBottom=(window.scrollY||window.pageYOffset)>=max-80;
+        direction=nearBottom?'up':'down';
+        arrow.textContent=direction==='down'?'↓':'↑';
+        label.textContent=direction==='down'?'اضغط لمشاهدة باقي التفاصيل':'اضغط للرجوع للأعلى';
+        notice.setAttribute('aria-label',direction==='down'?'انزل لمشاهدة باقي التفاصيل':'ارجع إلى أعلى الصفحة');
     };
-    const run=()=>{
-        const target=direction==='down'?getMax():0;
-        animateTo(target,direction==='down'?'up':'down');
-    };
-    notice.onclick=()=>{
-        if(running){cancelAnimationFrame(frame);running=false;}
-        run();
-    };
-    requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{
-        if(direction==='down')animateTo(getMax(),'up');
-    },260)));
+    notice.addEventListener('click',()=>{
+        const target=direction==='down'?Math.max(0,document.documentElement.scrollHeight-window.innerHeight):0;
+        window.scrollTo({top:target,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    });
+    window.addEventListener('scroll',update,{passive:true});
+    update();
 }
-
 /* Account details + purchase and exchange buttons */
 async function loadAccount(id){
     const result=await db.from('accounts')
@@ -1025,50 +1001,25 @@ function showAccountPurchase(a){
     const smoothScrollPurchaseDetails=()=>{
         const scroller=$('#accountPurchasePage .account-purchase-content');
         if(!scroller)return;
-        // The content panel is the dedicated scroll container (the top and bottom bars stay fixed).
-        const scrollToBottom=()=>{
-            const end=Math.max(0,scroller.scrollHeight-scroller.clientHeight);
-            const start=scroller.scrollTop;
-            const distance=end-start;
-            if(Math.abs(distance)<3){
-                scroller.scrollTop=end;
-                return;
-            }
-            if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-                scroller.scrollTop=end;
-                return;
-            }
-            const duration=Math.min(1900,Math.max(1100,Math.abs(distance)*1.15));
-            const started=performance.now();
-            const animate=(now)=>{
-                const progress=Math.min(1,(now-started)/duration);
-                const eased=progress<0.5
-                    ?4*progress*progress*progress
-                    :1-Math.pow(-2*progress+2,3)/2;
-                scroller.scrollTop=start+distance*eased;
-                if(progress<1){
-                    requestAnimationFrame(animate);
-                }else{
-                    scroller.scrollTop=Math.max(0,scroller.scrollHeight-scroller.clientHeight);
-                    const arrow=$('#rimaAutoScrollNotice .rima-auto-scroll-arrow');
-                    if(arrow)arrow.textContent='↑';
-                }
-            };
-            requestAnimationFrame(animate);
-        };
-        // Allow the selected payment fields to render before measuring the real scroll height.
-        requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(scrollToBottom,220)));
-    };
-    $('#rimaAutoScrollNotice')?.addEventListener('click',()=>{
-        const scroller=$('#accountPurchasePage .account-purchase-content');
-        if(!scroller)return;
         const notice=$('#rimaAutoScrollNotice');
-        const arrow=notice.querySelector('.rima-auto-scroll-arrow');
-        const goingUp=arrow?.textContent==='↑';
+        const arrow=notice?.querySelector('.rima-auto-scroll-arrow');
+        const label=notice?.querySelector('b');
+        if(!notice||!arrow)return;
+        const goingUp=arrow.textContent==='↑';
         const target=goingUp?0:Math.max(0,scroller.scrollHeight-scroller.clientHeight);
         scroller.scrollTo({top:target,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-        if(arrow)arrow.textContent=goingUp?'↓':'↑';
-    });
+    };
+    $('#rimaAutoScrollNotice')?.addEventListener('click',smoothScrollPurchaseDetails);
+    const purchaseScroller=$('#accountPurchasePage .account-purchase-content');
+    purchaseScroller?.addEventListener('scroll',()=>{
+        const notice=$('#rimaAutoScrollNotice');
+        if(!notice||notice.classList.contains('hidden'))return;
+        const arrow=notice.querySelector('.rima-auto-scroll-arrow');
+        const label=notice.querySelector('b');
+        const atBottom=purchaseScroller.scrollTop>=purchaseScroller.scrollHeight-purchaseScroller.clientHeight-50;
+        arrow.textContent=atBottom?'↑':'↓';
+        label.textContent=atBottom?'اضغط للرجوع للأعلى':'اضغط لمشاهدة باقي التفاصيل';
+    },{passive:true});
     const updateSelectedMethod=()=>{
         const selected=form.querySelector('[name=option]:checked')?.value||'';
         if(!selected)return;
@@ -1087,14 +1038,9 @@ function showAccountPurchase(a){
         const autoScrollNotice=$('#rimaAutoScrollNotice');
         autoScrollNotice.classList.remove('hidden','rima-auto-scroll-active');
         autoScrollNotice.setAttribute('aria-hidden','false');
-        requestAnimationFrame(()=>{
-            requestAnimationFrame(()=>{
-                autoScrollNotice.classList.add('rima-auto-scroll-active');
-                setTimeout(()=>{
-                    smoothScrollPurchaseDetails();
-                },320);
-            });
-        });
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{
+            autoScrollNotice.classList.add('rima-auto-scroll-active');
+        }));
         playerArea.classList.toggle('hidden',!needsPlayer);rechargeArea.classList.toggle('hidden',!needsRecharge);proofArea.classList.toggle('hidden',!needsPlayer);
         if(needsRecharge){
             if(!$('#rechargeRows').children.length)$('#rechargeRows').innerHTML=rechargeRow(0,selected);
