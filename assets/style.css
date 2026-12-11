@@ -7186,3 +7186,30 @@ body.dark-mode .rima-header-sparkle .rima-crown-dot{
     width:32px!important;height:32px!important;
   }
 }
+
+
+/* V21.18 — clean white center on the RIMA crown */
+.rima-header-sparkle .rima-crown-main{
+  fill:#ffffff!important;
+  stroke:#8241ad!important;
+  stroke-width:2.5!important;
+}
+.rima-header-sparkle .rima-crown-gem{
+  fill:#a96bd0!important;
+  stroke:#8241ad!important;
+  stroke-width:1.5!important;
+}
+.rima-header-sparkle .rima-crown-base{
+  stroke:#8241ad!important;
+}
+body.dark-mode .rima-header-sparkle .rima-crown-main{
+  fill:#ffffff!important;
+  stroke:#d8a1f5!important;
+}
+body.dark-mode .rima-header-sparkle .rima-crown-gem{
+  fill:#b98bd7!important;
+  stroke:#e2baf9!important;
+}
+body.dark-mode .rima-header-sparkle .rima-crown-base{
+  stroke:#e2baf9!important;
+}
