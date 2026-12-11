@@ -2115,7 +2115,7 @@ a,button,[role="button"],input[type="submit"]{
 @keyframes rimaKissPop{0%{transform:translateY(-8px) scale(.9)}65%{transform:translateY(2px) scale(1.04)}100%{transform:translateY(0) scale(1)}}
 .rima-welcome-progress:after{animation-duration:10s}
 @media(max-width:520px){.rima-kiss-corner-button{top:12px;right:12px;width:43px;height:43px;border-radius:15px}.rima-kiss-notice{top:66px;right:12px;font-size:14px}.rima-welcome-greeting-row{gap:8px}.rima-welcome-greeting-row .rima-welcome-title{font-size:22px}}
-@media(prefers-reduced-motion:reduce){.rima-kiss-notice,.rima-kiss-corner-button,.rima-welcome-kiss-button{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.rima-kiss-notice,.rima-kiss-corner-button{transition:none!important}}
 
 
 /* V15.8 — flowing accent colors and 7-second welcome timer */
@@ -2126,7 +2126,6 @@ a,button,[role="button"],input[type="submit"]{
     animation:rimaWelcomeCardIn .58s cubic-bezier(.2,.85,.25,1.12) both,rimaColorFlow 8s ease-in-out infinite;
 }
 .rima-kiss-corner-button,
-.rima-welcome-kiss-button,
 .register-submit{
     background:linear-gradient(115deg,#d88eb8,#9a82d0,#78a6c9,#d88eb8);
     background-size:280% 280%;
@@ -2143,7 +2142,7 @@ a,button,[role="button"],input[type="submit"]{
     100%{background-position:0% 50%}
 }
 @media(prefers-reduced-motion:reduce){
-    .rima-welcome-card,.rima-kiss-corner-button,.rima-welcome-kiss-button,.register-submit,.rima-kiss-notice{animation:none!important}
+    .rima-welcome-card,.rima-kiss-corner-button,.register-submit,.rima-kiss-notice{animation:none!important}
 }
 
 
