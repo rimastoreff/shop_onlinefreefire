@@ -412,6 +412,17 @@ $('#helpBtn')?.addEventListener('click',()=>{
 
 function getToken(){return profile?.token||''}
 
+// Accepted reservations are scoped to the saved profile or this browser marker.
+// The device marker is intentionally retained after logout.
+async function getMyReservedAccountIds(){
+    if(!db||!deviceId)return new Set();
+    try{
+        const {data,error}=await db.rpc('get_my_reserved_account_ids_v1',{p_customer_token:getToken(),p_device_id:deviceId});
+        if(error)throw error;
+        return new Set((Array.isArray(data)?data:(data?[data]:[])).map(row=>String(row?.account_id||row||'')).filter(Boolean));
+    }catch(error){console.warn('Reserved account list is unavailable:',error);return new Set();}
+}
+
 // Send a page-view record to Supabase. Anonymous visits are linked to the
 // saved customer profile later through the same browser device marker.
 let lastTrackedVisit='';
@@ -676,10 +687,12 @@ $('#profileBtn').onclick=()=>{
 
 function accountCard(a){
     const img=a.cover_image_url||'';
+    const reservationBadge=a.reservation_options?.enabled===true?'<span class="tag reservation-available">✦ الحجز متاح</span>':'';
     return '<article class="dynamic-card account-showcase-card rima-account-teaser">'
         +(img?'<img src="'+esc(img)+'" alt="'+esc(a.title)+'" loading="lazy">':'<div class="account-card-placeholder">🎮</div>')
         +'<div class="account-card-body"><div class="account-card-top"><h3>'+esc(a.title)+'</h3>'
         +(a.recommended?'<span class="tag recommended">⭐ موصى بها</span>':'')
+        +reservationBadge
         +'</div><button class="primary-button" data-account="'+esc(a.id)+'">عرض التفاصيل والشراء ✦</button></div></article>';
 }
 
@@ -739,6 +752,7 @@ function loadAccountCategories(){
                 <h1>اختَر قسم الحسابات</h1>
                 <p>اختَر القسم المناسب لمشاهدة الحسابات المتوفرة.</p>
             </div>
+            <a class="rima-reservations-entry" href="#reservations"><span>✦</span><strong>حساباتي المحجوزة</strong><small>تابع الحسابات التي تمت الموافقة على حجزها</small><b>عرض الحجوزات ←</b></a>
             <div class="gender-choice-grid">
                 <a class="gender-choice-card girls-choice" href="#girls" data-category-target="girls" aria-label="فتح قسم حسابات البنات">
                     <span class="gender-choice-icon" aria-hidden="true">
@@ -813,7 +827,9 @@ async function loadCategory(category){
         );
 
         const {data:raw,error}=await Promise.race([query,timeout]);
-        const data=await attachDiscounts(raw);
+        const reservedIds=error?new Set():await getMyReservedAccountIds();
+        const visibleAccounts=(raw||[]).filter(account=>!reservedIds.has(String(account.id)));
+        const data=await attachDiscounts(visibleAccounts);
 
         $('#categoryCards').innerHTML=error
             ?'<p class="muted">تعذر تحميل الحسابات. راجع إعدادات Supabase.</p>'
@@ -907,6 +923,12 @@ async function loadAccount(id){
         toast('هذا الحساب غير متوفر حالياً');
         return;
     }
+    const reservedIds=await getMyReservedAccountIds();
+    if(reservedIds.has(String(a.id))){
+        toast('هذا الحساب محجوز لك بالفعل. يمكنك العثور عليه في حساباتي المحجوزة.');
+        location.hash='#reservations';
+        return;
+    }
 
     a=(await attachDiscounts([a]))[0];
     currentAccount=a;
@@ -918,6 +940,7 @@ async function loadAccount(id){
 
     const all=[a.cover_image_url,...(imgs||[]).map(x=>x.image_url)].filter(Boolean);
     const opts=a.purchase_options||{};
+    const reservationEnabled=a.reservation_options?.enabled===true;
     const features=[];
 
     if(opts.membership?.enabled===true){
@@ -956,6 +979,7 @@ async function loadAccount(id){
 
                 <div class="account-action-buttons">
                     <button id="buyAccount" class="primary-button">شراء الحساب ✦</button>
+                    ${reservationEnabled?'<button id="reserveAccount" class="reserve-account-button" type="button">حجز الحساب ✦</button>':''}
                     <button id="exchangeAccount" class="exchange-account-button" type="button">🔄 تبديل الحساب</button>
                 </div>
             </article>
@@ -967,6 +991,7 @@ async function loadAccount(id){
     });
 
     $('#buyAccount').onclick=()=>showAccountPurchase(a);
+    $('#reserveAccount')?.addEventListener('click',()=>showAccountReservation(a));
 
     /* Fixed: attach the confirmation button handler after creating the modal */
     $('#exchangeAccount').onclick=()=>{
@@ -1727,7 +1752,7 @@ async function route(){
 
     if(page&&!['accounts','girls','boys','account'].includes(page))pendingPaymentMethod=null;
 
-    if((['accounts','girls','boys','account','offer'].includes(page)||(page==='services'&&id))&&!profile){
+    if((['accounts','girls','boys','account','offer','reservations'].includes(page)||(page==='services'&&id))&&!profile){
         pendingDestination=location.hash;
         showRegister();
         return;
@@ -1751,6 +1776,7 @@ async function route(){
     }
     if(page==='services')return loadServices(id);
     if(page==='notifications')return loadNotifications();
+    if(page==='reservations')return loadCustomerReservations();
     if(page==='account')return loadAccount(id);
     if(page==='offer')return loadOffer(id);
     if(page==='track')return loadTracking(id,token);
