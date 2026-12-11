@@ -1089,7 +1089,7 @@ function showAccountReservation(a){
         '<p class="purchase-mini-hint">اختر طريقة الحجز التي تناسبك. العضويات غير متاحة ضمن الحجز.</p>'+
         '<div class="purchase-choice-grid rima-method-grid">'+choices+'</div></section>'+
         '<section id="reservationDetailsStep" class="purchase-block hidden">'+
-        '<button type="button" id="reservationBack" class="rima-back-arrow" aria-label="الرجوع">←</button>'+
+        '<div class="rima-reservation-step-controls"><button type="button" id="reservationBack" class="rima-back-arrow" aria-label="الرجوع">← <span>رجوع</span></button><button type="button" id="reservationScrollDown" class="rima-reservation-scroll-down" aria-label="التمرير إلى الأسفل"><span>↓</span> انزل للتفاصيل</button></div>'+
         '<div id="reservationPlayerCard" class="reserve-player-card reserve-player-card-copy hidden"><div class="reserve-player-heading"><small>معرّف الحساب داخل اللعبة</small><span>Player ID</span></div><div class="reserve-player-copy-row"><strong dir="ltr">'+esc(playerId)+'</strong><button type="button" id="copyReservationPlayer" class="reserve-copy-button"><span aria-hidden="true">⧉</span> نسخ ID</button></div><small class="reserve-player-note">خاص بحجز الجواهر فقط. اضغط على «نسخ ID» لنسخ المعرّف بسهولة.</small></div>'+
         '<div id="reservationSelectedSummary" class="rima-selected-summary"></div>'+
          '<div id="reservationRechargeDetails" class="purchase-block reserve-recharge-details hidden"><div class="field"><label for="reservationRechargeCode">كود التعبئة <b class="required-star">*</b></label><input id="reservationRechargeCode" inputmode="numeric" autocomplete="off" maxlength="40" pattern="[0-9]{4,40}" placeholder="أدخل كود Orange أو Inwi" dir="ltr" required></div><div class="field"><label for="reservationRechargeAmount">قيمة التعبئة <b class="required-star">*</b></label><select id="reservationRechargeAmount" required></select></div><p class="proof-hint">اختر القيمة المطابقة للكود الذي أدخلته.</p></div>' +
@@ -1135,6 +1135,10 @@ function showAccountReservation(a){
         const radio=choice.querySelector('[name="reservationMethod"]');
         if(radio&&!radio.checked){radio.checked=true;radio.dispatchEvent(new Event('change',{bubbles:true}));}
     });
+    $('#reservationScrollDown').onclick=()=>{
+        const target=$('#reservationDetailsStep .purchase-footer')||$('#reservationProofInput');
+        target?.scrollIntoView({behavior:'smooth',block:'center'});
+    };
     $('#reservationBack').onclick=()=>{
         detailsStep.classList.add('hidden');
         methodStep.classList.remove('hidden');
