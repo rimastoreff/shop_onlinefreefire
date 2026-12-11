@@ -824,6 +824,7 @@ async function loadServices(kind=null){
 function startRimaDetailAutoScroll(){
     const notice=$('#rimaDetailAutoScrollNotice');
     if(!notice)return;
+    window.scrollTo(0,0);
     const arrow=notice.querySelector('.rima-auto-scroll-arrow');
     let direction='down',running=false,frame=0;
     const getMax=()=>Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
