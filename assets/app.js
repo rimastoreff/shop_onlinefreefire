@@ -165,7 +165,7 @@ async function checkAccess(){
             app.innerHTML=`
                 <section class="full-screen-state banned-state" role="alert">
                     <div class="state-symbol">🚫</div>
-                    <h1>تم حظرك من هذا الموقع لأسباب غير طبيعية.</h1>
+                    <h1>تم حظرك من الموقع</h1>
                     <p><b>السبب:</b> ${esc(reason)}</p>
                 </section>
             `;
