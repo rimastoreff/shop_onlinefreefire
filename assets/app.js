@@ -71,17 +71,54 @@ function showKissMessage(){
     clearTimeout(window.rimaKissTimer);
     window.rimaKissTimer=setTimeout(()=>notice.classList.remove('rima-kiss-show'),3200);
 }
-function ensureKissCornerButton(){
-    if($('#rimaKissCornerButton'))return;
-    const button=document.createElement('button');
-    button.id='rimaKissCornerButton';
-    button.className='rima-kiss-corner-button';
-    button.type='button';
-    button.textContent='🫣';
-    button.setAttribute('aria-label','اضغط لعرض رسالة لطيفة');
-    button.title='اضغط هنا';
-    button.addEventListener('click',showKissMessage);
-    document.body.appendChild(button);
+let rimaCornerClickCount=0;
+function showCornerClickMessage(){
+    const isGirl=profile?.gender==='girl';
+    rimaCornerClickCount++;
+    if(rimaCornerClickCount===1){
+        toast(isGirl?'ماذا تريد يا حبيبتي🥰 (اضغطي مرة ثانية)':'ماذا تريد يا اسطورتي🥰 (اضغط مرة ثانية)');
+        return;
+    }
+    if(rimaCornerClickCount===2){
+        toast(isGirl?'هممم ايش بدك حبي🙃؟؟ (اضغطي مرة ثالثة)':'هممم ايش بدك🙃؟؟ (اضغط مرة ثالثة)');
+        return;
+    }
+    if(rimaCornerClickCount===3){
+        toast('راح أخيفك في المرة القادمة 😒');
+        return;
+    }
+    rimaCornerClickCount=0;
+    showSpookyStoreWelcome();
+}
+function showSpookyStoreWelcome(){
+    const previous=$('#rimaSpookyWelcome');
+    if(previous)previous.remove();
+    const el=document.createElement('section');
+    el.id='rimaSpookyWelcome';
+    el.className='rima-welcome-overlay';
+    el.setAttribute('role','dialog');
+    el.setAttribute('aria-modal','true');
+    el.setAttribute('aria-live','polite');
+    el.setAttribute('dir','rtl');
+    el.innerHTML=`
+        <div class="rima-welcome-card">
+            <button class="rima-welcome-close" type="button" aria-label="إغلاق">×</button>
+            <div class="rima-welcome-orbit rima-welcome-orbit-one"></div>
+            <div class="rima-welcome-orbit rima-welcome-orbit-two"></div>
+            <div class="rima-welcome-emblem" aria-hidden="true"><span>👻</span><i>✦</i></div>
+            <span class="rima-welcome-kicker">RIMA STORE FF</span>
+            <strong class="rima-welcome-brand">بووووووه👻</strong>
+            <span class="rima-welcome-divider"><i>✦</i></span>
+            <strong class="rima-welcome-title">روح اشتري حساب الحين🙂</strong>
+            <span class="rima-welcome-bottom-mark" aria-hidden="true">✧　✦　✧</span>
+        </div>`;
+    document.body.appendChild(el);
+    const close=()=>{
+        el.classList.add('rima-welcome-leaving');
+        setTimeout(()=>el.remove(),360);
+    };
+    el.querySelector('.rima-welcome-close').addEventListener('click',close);
+    el.addEventListener('click',event=>{if(event.target===el)close()});
 }
 function showWelcome(name,isFirstVisit=false,gender=''){
     const previous=$('#rimaWelcomeToast');
