@@ -806,6 +806,40 @@ async function loadCategory(category){
     }
 }
 
+
+function openReservedAccountDetails(r){
+    const gallery=Array.isArray(r.account_features?._gallery)?r.account_features._gallery.map(x=>x.image_url).filter(Boolean):[];
+    const photos=[r.account_cover_image,...gallery].filter((url,index,all)=>url&&all.indexOf(url)===index);
+    const features=[];
+    const opts=r.account_features||{};
+    if(opts.diamonds?.enabled===true)features.push('💎 '+(opts.diamonds.quantity||0)+' جوهرة');
+    if(opts.membership?.enabled===true)features.push('👑 '+(opts.membership.quantity||1)+' عضوية '+(opts.membership.period==='monthly'?'شهرية':'أسبوعية'));
+    const modal=document.createElement('div');
+    modal.className='rima-reserved-detail-overlay';
+    modal.innerHTML='<section class="rima-reserved-detail-modal" role="dialog" aria-modal="true" aria-label="تفاصيل الحساب المحجوز">'+
+        '<div class="rima-reserved-detail-head"><h2>تفاصيل الحساب المحجوز</h2><button type="button" class="rima-reserved-detail-close" aria-label="إغلاق">×</button></div>'+
+        '<h3>'+esc(r.account_title||'حساب فري فاير')+'</h3>'+
+        (photos.length?'<img class="rima-reserved-detail-main-photo" id="rimaReservedDetailMainPhoto" src="'+esc(photos[0])+'" alt="'+esc(r.account_title||'صورة الحساب')+'">':'<div class="rima-reserved-detail-no-photo">لا توجد صور لهذا الحساب</div>')+
+        (photos.length>1?'<div class="rima-reserved-detail-gallery">'+photos.map((url,i)=>'<button type="button" data-reserved-photo="'+i+'" aria-label="عرض الصورة '+(i+1)+'"><img src="'+esc(url)+'" alt=""></button>').join('')+'</div>':'')+
+        (r.account_description?'<div class="rima-reserved-detail-section"><h4>وصف الحساب</h4><p>'+esc(r.account_description)+'</p></div>':'')+
+        (features.length?'<div class="rima-reserved-detail-section"><h4>مميزات الحساب</h4><p>'+features.map(esc).join(' · ')+'</p></div>':'')+
+        '<div class="rima-reserved-detail-meta">'+
+        (r.account_price!==null&&r.account_price!==undefined?'<div><small>السعر</small><strong>'+esc(r.account_price)+' '+esc(r.account_currency||'')+'</strong></div>':'')+
+        '<div><small>الفئة</small><strong>'+esc(r.account_category==='girls'?'حسابات البنات':'حسابات الشباب')+'</strong></div>'+
+        '</div>'+
+        (r.account_video_url?'<div class="rima-reserved-detail-section"><h4>فيديو الحساب</h4><video controls playsinline preload="metadata"><source src="'+esc(r.account_video_url)+'"></video></div>':'')+
+        '<button type="button" class="rima-reserved-detail-close-bottom">إغلاق</button></section>';
+    document.body.appendChild(modal);
+    const close=()=>modal.remove();
+    modal.querySelectorAll('.rima-reserved-detail-close,.rima-reserved-detail-close-bottom').forEach(x=>x.addEventListener('click',close));
+    modal.addEventListener('click',event=>{if(event.target===modal)close();});
+    modal.querySelectorAll('[data-reserved-photo]').forEach(button=>button.addEventListener('click',()=>{
+        const photo=photos[Number(button.dataset.reservedPhoto)];
+        const main=modal.querySelector('#rimaReservedDetailMainPhoto');
+        if(main&&photo)main.src=photo;
+    }));
+}
+
 async function loadCustomerReservations(){
     if(!profile){showRegister();return;}
     $('#app').innerHTML='<section class="container rima-customer-reservations" style="padding:35px 0">'+
@@ -847,8 +881,15 @@ async function loadCustomerReservations(){
                 '<div><small>تاريخ '+(accepted?'القبول':'الرفض')+'</small><strong>'+dateLabel(r.reviewed_at)+'</strong></div>'+
                 '</div>'+
                 (r.admin_note?'<p class="rima-reservation-admin-note"><strong>'+(accepted?'ملاحظة الإدارة':'سبب الرفض')+': </strong>'+esc(r.admin_note)+'</p>':'')+
-                '<div class="rima-reservation-owner-message '+(accepted?'is-accepted':'is-rejected')+'">'+(accepted?'تمت الموافقة على طلب الحجز. احتفظ بهذه التفاصيل للرجوع إليها.':'تم رفض طلب الحجز. يمكنك مراجعة سبب الرفض الموضح أعلاه.')+'</div></article>';
+                '<div class="rima-reservation-owner-message '+(accepted?'is-accepted':'is-rejected')+'">'+(accepted?'تمت الموافقة على طلب الحجز. احتفظ بهذه التفاصيل للرجوع إليها.':'تم رفض طلب الحجز. يمكنك مراجعة سبب الرفض الموضح أعلاه.')+'</div>'+
+                '<button type="button" class="rima-reserved-account-detail-btn" data-reserved-account-detail="'+rows.indexOf(r)+'">تفاصيل الحساب المحجوز ✦</button></article>';
         }).join(''):'<div class="rima-reservations-empty"><span>✧</span><h3>لا توجد طلبات تمت مراجعتها حالياً</h3><p>بعد قبول طلب الحجز أو رفضه، ستظهر نتيجته وتفاصيله هنا.</p></div>';
+        list.querySelectorAll('[data-reserved-account-detail]').forEach(button=>{
+            button.addEventListener('click',()=>{
+                const reservation=rows[Number(button.dataset.reservedAccountDetail)];
+                if(reservation)openReservedAccountDetails(reservation);
+            });
+        });
     }catch(error){
         console.error('Could not load customer reservations:',error);
         $('#customerReservationList').innerHTML='<div class="rima-reservations-empty"><h3>تعذر تحميل الحجوزات</h3><p>حاول تحديث الصفحة بعد قليل.</p></div>';
