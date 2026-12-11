@@ -946,13 +946,13 @@ function showAccountPurchase(a){
             </div>
             <h3 class="purchase-section-title">${pendingPaymentMethod?'طريقة الدفع المحددة':'اختر طريقة الدفع'}</h3>
             ${choices||'<p class="muted">لا توجد اختيارات شراء مفعّلة لهذا الحساب حالياً.</p>'}
-            <div id="playerArea" class="notice hidden">
-                <b>معرّف اللاعب للشحن</b>
+            <div id="playerArea" class="notice hidden player-id-panel">
+                <div class="player-id-heading"><span class="player-id-icon">🎮</span><span><b>معرّف اللاعب للشحن</b><small>تأكد من نسخ المعرّف بشكل صحيح</small></span></div>
                 <div class="player-copy-row">
-                    <strong>1455230212</strong>
-                    <button type="button" class="btn ghost" id="copyPlayer">📋 نسخ ID</button>
+                    <strong dir="ltr">1455230212</strong>
+                    <button type="button" class="btn ghost" id="copyPlayer"><span aria-hidden="true">⧉</span> نسخ المعرّف</button>
                 </div>
-                <p class="muted">انسخ المعرّف وأكمل الشحن من اللعبة، ثم أرفق صورة الإثبات لتسهيل مراجعة طلبك.</p>
+                <p class="muted">انسخ هذا المعرّف وأكمل الشحن داخل اللعبة، ثم أرفق صورة الإثبات.</p>
             </div>
             <div id="rechargeArea" class="field hidden">
                 <h3>أكواد التعبئة</h3>
@@ -960,10 +960,15 @@ function showAccountPurchase(a){
                 <div id="rechargeRows"></div>
                 <button type="button" class="secondary-button" id="addRecharge">＋ إضافة كود آخر</button>
             </div>
-            <div id="proofArea" class="field hidden">
-                <label>صورة إثبات الشحن</label>
-                <input name="proof" type="file" accept="image/jpeg,image/png,image/webp">
-                <p class="proof-hint">إرفاق الصورة اختياري، لكنه يُفضّل لتسريع مراجعة الطلب وقبوله.</p>
+            <div id="proofArea" class="field hidden proof-field">
+                <label class="proof-field-title">إثبات الشحن</label>
+                <label class="proof-upload-card" for="accountProofInput">
+                    <span class="proof-upload-icon" aria-hidden="true">↥</span>
+                    <span class="proof-upload-copy"><strong id="proofFileName">أرفق صورة إثبات الشحن</strong><small>JPG أو PNG أو WEBP</small></span>
+                    <span class="proof-upload-action">اختيار صورة</span>
+                    <input id="accountProofInput" class="proof-file-input" name="proof" type="file" accept="image/jpeg,image/png,image/webp">
+                </label>
+                <p class="proof-hint">اختر صورة واضحة لعملية الشحن. إرفاق الصورة اختياري لكنه يساعد على مراجعة الطلب.</p>
             </div>
             <div id="paymentInfo" class="notice hidden">بعد إرسال الطلب، ستتم مراجعته من طرف إدارة المتجر. يمكنك متابعة حالته من الإشعارات.</div>
             <button class="primary-button purchase-submit" type="submit" ${choices?'':'disabled'}>تأكيد وإرسال الطلب ✦</button>
@@ -1032,11 +1037,45 @@ function showAccountPurchase(a){
         }
     });
 
-    $('#copyPlayer').onclick=()=>{
-        navigator.clipboard?.writeText('1455230212')
-            .then(()=>toast('تم نسخ ID'))
-            .catch(()=>toast('تعذر النسخ'));
+    $('#copyPlayer').onclick=async()=>{
+        const value='1455230212';
+        const button=$('#copyPlayer');
+        try{
+            if(navigator.clipboard&&window.isSecureContext){
+                await navigator.clipboard.writeText(value);
+            }else{
+                const temp=document.createElement('textarea');
+                temp.value=value;
+                temp.setAttribute('readonly','');
+                temp.style.position='fixed';
+                temp.style.opacity='0';
+                document.body.appendChild(temp);
+                temp.select();
+                const copied=document.execCommand('copy');
+                temp.remove();
+                if(!copied)throw new Error('Copy command failed');
+            }
+            button.innerHTML='<span aria-hidden="true">✓</span> تم النسخ';
+            button.classList.add('copied');
+            toast('تم نسخ معرّف اللاعب بنجاح');
+            clearTimeout(window.rimaCopyPlayerTimer);
+            window.rimaCopyPlayerTimer=setTimeout(()=>{
+                if(button.isConnected){
+                    button.innerHTML='<span aria-hidden="true">⧉</span> نسخ المعرّف';
+                    button.classList.remove('copied');
+                }
+            },2200);
+        }catch(error){
+            toast('تعذر النسخ تلقائياً، يمكنك تحديد المعرّف ونسخه يدوياً');
+        }
     };
+    $('#accountProofInput').addEventListener('change',event=>{
+        const file=event.currentTarget.files?.[0];
+        const name=$('#proofFileName');
+        const card=event.currentTarget.closest('.proof-upload-card');
+        if(name)name.textContent=file?file.name:'أرفق صورة إثبات الشحن';
+        if(card)card.classList.toggle('has-file',!!file);
+    });
 
     form.onsubmit=e=>{
         const contact=form.elements.namedItem('contact');
