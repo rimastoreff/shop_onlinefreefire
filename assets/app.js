@@ -170,42 +170,10 @@ function ensureKissCornerButton(){
     tools=document.createElement('div');
     tools.id='rimaGreetingTools';
     tools.className='rima-greeting-tools';
-    tools.innerHTML=`
-        <button id="rimaKissCornerButton" class="rima-kiss-corner-button" type="button" aria-label="عرض الرسالة الترحيبية" title="رسالة صغيرة لك">🫣</button>
-        <button id="rimaGreetingSettingsButton" class="rima-greeting-settings-button" type="button" aria-label="إعدادات الترحيب" title="إعدادات الترحيب">⚙</button>
-        <section id="rimaGreetingSettingsPanel" class="rima-greeting-settings-panel hidden" dir="rtl" aria-label="إعدادات الترحيب">
-            <strong>إعدادات الترحيب</strong>
-            <label class="rima-hide-welcome-option">
-                <input id="rimaHideWelcomeToggle" type="checkbox">
-                <span><b>إخفاء الترحيب</b><small>إذا كان الترحيب يزعجك، يمكنك تعطيل هذه الميزة.</small></span>
-            </label>
-        </section>`;
+    tools.innerHTML='<button id="rimaKissCornerButton" class="rima-kiss-corner-button" type="button" aria-label="عرض الرسالة الترحيبية" title="رسالة صغيرة لك">🫣</button>';
     document.body.appendChild(tools);
     const emoji=$('#rimaKissCornerButton');
-    const settings=$('#rimaGreetingSettingsButton');
-    const panel=$('#rimaGreetingSettingsPanel');
-    const toggle=$('#rimaHideWelcomeToggle');
-    toggle.checked=isWelcomeHidden();
     emoji.addEventListener('click',()=>showKissMessage());
-    settings.addEventListener('click',()=>{
-        panel.classList.toggle('hidden');
-        settings.setAttribute('aria-expanded',panel.classList.contains('hidden')?'false':'true');
-    });
-    toggle.addEventListener('change',()=>{
-        safeStorage.setItem(hideWelcomeKey,toggle.checked?'1':'0');
-        const current=$('#rimaWelcomeToast');
-        if(toggle.checked&&current){
-            clearTimeout(window.rimaWelcomeTimer);
-            current.remove();
-        }
-        toast(toggle.checked?'تم إخفاء رسائل الترحيب.':'تم تفعيل رسائل الترحيب.');
-    });
-    document.addEventListener('click',event=>{
-        if(!tools.contains(event.target)){
-            panel.classList.add('hidden');
-            settings.setAttribute('aria-expanded','false');
-        }
-    });
     return emoji;
 }
 
@@ -2055,14 +2023,50 @@ if(themeToggle){
 }
 
 const menuButton=$('#menuButton');
+const navMenu=$('#navLinks');
+const hideWelcomeMenuToggle=$('#menuHideWelcomeToggle');
+const menuThemeToggle=$('#menuThemeToggle');
 
-if(menuButton){
-    menuButton.onclick=()=>$('#navLinks')?.classList.toggle('active');
+if(hideWelcomeMenuToggle){
+    hideWelcomeMenuToggle.checked=isWelcomeHidden();
+    hideWelcomeMenuToggle.addEventListener('change',()=>{
+        safeStorage.setItem(hideWelcomeKey,hideWelcomeMenuToggle.checked?'1':'0');
+        const current=$('#rimaWelcomeToast');
+        if(hideWelcomeMenuToggle.checked&&current){
+            clearTimeout(window.rimaWelcomeTimer);
+            current.remove();
+        }
+        toast(hideWelcomeMenuToggle.checked?'تم إخفاء رسائل الترحيب.':'تم تفعيل رسائل الترحيب.');
+    });
 }
-
+if(menuThemeToggle){
+    menuThemeToggle.addEventListener('click',()=>{
+        $('#themeToggle')?.click();
+        document.body.classList.toggle('dark-mode');
+        const dark=document.body.classList.contains('dark-mode');
+        safeStorage.setItem('rima_theme_v1',dark?'dark':'light');
+        menuThemeToggle.textContent=dark?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن';
+    });
+}
+if(menuButton&&navMenu){
+    menuButton.onclick=()=>{
+        const open=navMenu.classList.toggle('active');
+        menuButton.setAttribute('aria-expanded',open?'true':'false');
+        menuButton.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة');
+    };
+}
 document.querySelectorAll('#navLinks a').forEach(a=>
-    a.addEventListener('click',()=>$('#navLinks')?.classList.remove('active'))
+    a.addEventListener('click',()=>{
+        navMenu?.classList.remove('active');
+        menuButton?.setAttribute('aria-expanded','false');
+    })
 );
+document.addEventListener('click',event=>{
+    if(navMenu&&menuButton&&!navMenu.contains(event.target)&&!menuButton.contains(event.target)){
+        navMenu.classList.remove('active');
+        menuButton.setAttribute('aria-expanded','false');
+    }
+});
 
 const redot=$('#redotpayCard');
 
