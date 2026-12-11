@@ -1536,8 +1536,7 @@ async function loadNotifications(){
             <div class="section-heading rima-notice-hero">
                 <div class="section-tag">RIMA STORE · NOTIFICATIONS</div>
                 <h1>مركز إشعاراتك <span aria-hidden="true">✦</span></h1>
-                <p>كل جديد يخص طلباتك والحسابات المضافة، مع التفاصيل والتاريخ في مكان واحد.</p>
-                <div class="rima-notice-hero-foot"><span>✧ إشعارات مرتبة حسب الأحدث</span><span>✧ تفاصيل واضحة ومباشرة</span></div>
+                <p>آخر تحديثات الطلبات والحسابات.</p>
             </div>
             <div id="rimaNoticeSummary" class="rima-notice-summary" aria-live="polite"></div>
             <div class="notification-tabs" role="group" aria-label="تصفية الإشعارات">
@@ -1608,14 +1607,19 @@ async function loadNotifications(){
                 </div>
                 ${dateMarkup}
                 <div class="rima-notice-actions">
-                    <a class="announcement-open" data-open-announcement="${esc(n.id)}" href="#account/${encodeURIComponent(n.account_id)}">استكشف الحساب <span aria-hidden="true">←</span></a>
-                    ${unread?`<button type="button" class="notification-mark-read" data-mark-announcement="${esc(n.id)}">✓ تم الاطلاع</button>`:''}
+                    <a class="announcement-open" data-open-announcement="${esc(n.id)}" href="#account/${encodeURIComponent(n.account_id)}">عرض الحساب <span aria-hidden="true">←</span></a>
                 </div>
             </article>`;
         }
 
-        return `<article class="status-card notification-card notification-order rima-notice-card rima-notice-order ${unread?'notification-unread':''}" data-notification-kind="orders" data-notification-id="${esc(n.id)}">
-            <div class="rima-notice-card-top"><span class="rima-notice-icon rima-notice-order-icon" aria-hidden="true">♧</span><div class="rima-notice-top-copy"><span class="notification-kind">تحديث بخصوص طلبك</span><small>رسالة من إدارة المتجر</small></div>${label}</div>
+        const orderText=`${n.title||''} ${n.message||''} ${n.admin_note||''}`.toLowerCase();
+        const rejected=/رفض|مرفوض|rejected|declined/.test(orderText);
+        const accepted=!rejected&&/قبول|مقبول|تمت الموافقة|accepted|approved/.test(orderText);
+        const statusMarkup=rejected
+            ?'<span class="rima-order-status is-rejected">✕ مرفوض</span>'
+            :accepted?'<span class="rima-order-status is-accepted">✓ مقبول</span>':'';
+        return `<article class="status-card notification-card notification-order rima-notice-card rima-notice-order ${unread?'notification-unread':''} ${rejected?'order-rejected':accepted?'order-accepted':''}" data-notification-kind="orders" data-notification-id="${esc(n.id)}">
+            <div class="rima-notice-card-top"><span class="rima-notice-icon rima-notice-order-icon" aria-hidden="true">♧</span><div class="rima-notice-top-copy"><span class="notification-kind">تحديث الطلب</span><small>RIMA STORE</small></div><div class="rima-order-labels">${statusMarkup}${label}</div></div>
             <div class="rima-notice-card-content">
                 <h3>${esc(n.title)}</h3>
                 <p class="rima-notice-message">${esc(n.message||'يوجد تحديث جديد بخصوص طلبك.')}</p>
@@ -1624,7 +1628,7 @@ async function loadNotifications(){
             ${dateMarkup}
             <div class="rima-notice-actions">
                 ${n.tracking_order_id?`<a class="announcement-open" data-open-customer-notification="${esc(n.id)}" href="#${n.order_kind==='service_order'?'service-track':'track'}/${encodeURIComponent(n.tracking_order_id)}/${getToken()}">عرض تفاصيل الطلب <span aria-hidden="true">←</span></a>`:''}
-                ${unread?`<button type="button" class="notification-mark-read" data-mark-customer-notification="${esc(n.id)}">✓ تم الاطلاع</button>`:''}
+                
             </div>
         </article>`;
     };
@@ -1655,41 +1659,20 @@ async function loadNotifications(){
         button.onclick=()=>applyFilter(button.dataset.notificationFilter);
     });
 
+    const markCardAsRead=card=>{
+        if(!card||card.dataset.readMarked==='1')return;
+        const id=card.dataset.notificationId;
+        if(card.dataset.notificationKind==='accounts')markAnnouncementSeen(id);
+        else markCustomerNotificationSeen(id);
+        card.dataset.readMarked='1';
+        card.classList.remove('announcement-unread','notification-unread');
+        const fresh=card.querySelector('.notification-new');
+        if(fresh)fresh.replaceWith(Object.assign(document.createElement('span'),{className:'notification-read-label',textContent:'✓ تمت القراءة'}));
+        refreshNotifications();
+    };
     list.addEventListener('click',e=>{
-        const announcementButton=e.target.closest('[data-mark-announcement]');
-        if(announcementButton){
-            const id=announcementButton.dataset.markAnnouncement;
-            markAnnouncementSeen(id);
-            const card=announcementButton.closest('[data-notification-id]');
-            card?.classList.remove('announcement-unread');
-            announcementButton.remove();
-            card?.querySelector('.notification-new')?.replaceWith(Object.assign(document.createElement('span'),{className:'notification-read-label',textContent:'تمت القراءة'}));
-            refreshNotifications();
-            return;
-        }
-
-        const customerButton=e.target.closest('[data-mark-customer-notification]');
-        if(customerButton){
-            const id=customerButton.dataset.markCustomerNotification;
-            markCustomerNotificationSeen(id);
-            const card=customerButton.closest('[data-notification-id]');
-            card?.classList.remove('notification-unread');
-            customerButton.remove();
-            card?.querySelector('.notification-new')?.replaceWith(Object.assign(document.createElement('span'),{className:'notification-read-label',textContent:'تمت القراءة'}));
-            refreshNotifications();
-            return;
-        }
-
-        const openedAnnouncement=e.target.closest('[data-open-announcement]');
-        if(openedAnnouncement){
-            markAnnouncementSeen(openedAnnouncement.dataset.openAnnouncement);
-            refreshNotifications();
-        }
-        const openedCustomer=e.target.closest('[data-open-customer-notification]');
-        if(openedCustomer){
-            markCustomerNotificationSeen(openedCustomer.dataset.openCustomerNotification);
-            refreshNotifications();
-        }
+        const card=e.target.closest('[data-notification-id]');
+        if(card)markCardAsRead(card);
     });
 
     refreshNotifications();
