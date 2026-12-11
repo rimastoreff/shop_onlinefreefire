@@ -506,13 +506,28 @@ $('#profileBtn').onclick=()=>{
 function accountCard(a){
     const img=a.cover_image_url||'';
     const opts=a.purchase_options||{};
-    const enabled=['membership','diamonds'].filter(k=>opts[k]&&opts[k].enabled===true);
+    const currency=a.currency||'DH';
 
-    const qty=enabled.map(k=>
-        k==='membership'
-            ?`👑 ${opts[k].quantity||1} عضوية ${opts[k].period==='monthly'?'شهرية':'أسبوعية'}`
-            :`💎 ${opts[k].quantity||0} جوهرة`
-    );
+    const optionLabels={
+        orange:'🟠 Orange',
+        inwi:'🔴 Inwi',
+        membership:'👑 العضويات',
+        diamonds:'💎 الجواهر'
+    };
+
+    const optionDetails=['orange','inwi','membership','diamonds']
+        .filter(k=>opts[k]?.enabled===true)
+        .map(k=>{
+            const option=opts[k]||{};
+            const price=Number(option.price||0);
+            let detail=optionLabels[k];
+            if(k==='membership'){
+                detail+=` · ${option.quantity||1} ${option.period==='monthly'?'شهرية':'أسبوعية'}`;
+            }else if(k==='diamonds'){
+                detail+=` · ${option.quantity||0} جوهرة`;
+            }
+            return `<div class="account-option-row"><span>${detail}</span><strong>${price>0?money(price,currency):'حسب الاتفاق'}</strong></div>`;
+        }).join('');
 
     const optionPrices=['orange','inwi','membership','diamonds']
         .map(k=>opts[k]?.enabled===true?Number(opts[k]?.price||0):0)
@@ -524,7 +539,7 @@ function accountCard(a){
             ?Math.min(...optionPrices)
             :0;
 
-    const currency=a.currency||'DH';
+    const description=String(a.description||'').trim();
 
     return `<article class="dynamic-card account-showcase-card">
         ${img?`<img src="${esc(img)}" alt="${esc(a.title)}" loading="lazy">`:'<div class="account-card-placeholder">🎮</div>'}
@@ -535,13 +550,11 @@ function accountCard(a){
             </div>
             ${a.discount?`<span class="discount-ribbon"><span class="discount-ribbon-icon">✦</span><span>عرض خاص</span><strong>تخفيض ${esc(a.discount.percent)}%</strong></span>`:''}
             <div class="account-card-price">
-                <span>الثمن ابتداءً من</span>
+                <span>ثمن الحساب ابتداءً من</span>
                 <strong>${price?money(price,currency):'حسب الاختيار'}</strong>
             </div>
-            <div class="account-card-features">
-                ${qty.length?qty.map(x=>`<span>${x}</span>`).join(''):'<span>اختيارات الشراء تظهر بعد فتح الحساب</span>'}
-            </div>
-            <p>${esc((a.description||'').slice(0,105))}</p>
+            ${optionDetails?`<div class="account-options-list"><strong class="account-options-title">تفاصيل طرق الشراء</strong>${optionDetails}</div>`:''}
+            <p class="account-card-description">${description?esc(description):'لا يوجد وصف إضافي لهذا الحساب.'}</p>
             <button class="primary-button" data-account="${esc(a.id)}">عرض الحساب واختيار الشراء ✦</button>
         </div>
     </article>`;
