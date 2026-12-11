@@ -1832,3 +1832,125 @@ a,button,[role="button"],input[type="submit"]{
 @media(max-width:520px){.rima-welcome-overlay{padding:15px}.rima-welcome-card{width:100%;min-height:405px;padding:53px 20px 40px;border-radius:28px}.rima-welcome-emblem{width:78px;height:78px;border-radius:25px}.rima-welcome-emblem span{font-size:44px}.rima-welcome-brand{font-size:17px}.rima-welcome-title{font-size:23px}.rima-welcome-name{font-size:14px}}
 @media(max-height:520px){.rima-welcome-card{min-height:0;padding:25px 20px}.rima-welcome-emblem{width:60px;height:60px;margin-bottom:10px}.rima-welcome-emblem span{font-size:34px}.rima-welcome-divider{margin:10px 0}.rima-welcome-bottom-mark{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){.rima-welcome-overlay,.rima-welcome-card,.rima-welcome-leaving,.rima-welcome-leaving .rima-welcome-card,.rima-welcome-progress:after{animation:none!important}}
+
+
+/* V15.5 — premium gender category cards matching the welcome screen */
+.category-picker-page .gender-choice-card{
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    min-height:305px;
+    padding:34px 25px;
+    border:1px solid rgba(255,255,255,.42);
+    border-radius:31px;
+    color:#fff;
+    background:
+        radial-gradient(ellipse at 50% 0%,rgba(227,183,220,.27),transparent 48%),
+        linear-gradient(145deg,#261936 0%,#50345f 52%,#765477 100%);
+    box-shadow:0 24px 58px rgba(38,25,54,.2),inset 0 1px 0 rgba(255,255,255,.2);
+    transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.category-picker-page .gender-choice-card:before{
+    content:"";
+    position:absolute;
+    z-index:-1;
+    top:50%;
+    left:50%;
+    width:290px;
+    height:290px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:50%;
+    transform:translate(-50%,-50%);
+    box-shadow:0 0 0 22px rgba(255,255,255,.025),0 0 0 46px rgba(255,255,255,.018);
+    pointer-events:none;
+}
+.category-picker-page .gender-choice-card:after{
+    content:"";
+    position:absolute;
+    z-index:-1;
+    top:-75px;
+    right:-65px;
+    width:190px;
+    height:190px;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.15),transparent 70%);
+    opacity:1;
+    pointer-events:none;
+}
+.category-picker-page .gender-choice-card:hover{
+    transform:translateY(-7px);
+    border-color:rgba(255,255,255,.72);
+    box-shadow:0 32px 70px rgba(38,25,54,.28),inset 0 1px 0 rgba(255,255,255,.26);
+}
+.category-picker-page .gender-choice-card:active{transform:scale(.985)}
+.category-picker-page .gender-choice-card .gender-choice-icon{
+    position:relative;
+    display:grid;
+    place-items:center;
+    width:94px;
+    height:94px;
+    margin-bottom:17px;
+    border:1px solid rgba(255,255,255,.62);
+    border-radius:29px;
+    color:#fff;
+    background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.07));
+    box-shadow:0 15px 35px rgba(12,5,20,.22),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.category-picker-page .gender-choice-card .gender-choice-icon svg{
+    width:61px;
+    height:61px;
+    filter:drop-shadow(0 3px 10px rgba(255,255,255,.16));
+}
+.category-picker-page .girls-choice .gender-choice-icon{color:#ffe0ef;background:linear-gradient(145deg,rgba(245,190,220,.3),rgba(255,255,255,.07))}
+.category-picker-page .boys-choice .gender-choice-icon{color:#dceaff;background:linear-gradient(145deg,rgba(173,199,245,.3),rgba(255,255,255,.07))}
+.category-picker-page .gender-choice-card h2{
+    position:relative;
+    margin:5px 0 8px;
+    color:#fff;
+    font-size:clamp(22px,3vw,28px);
+    font-weight:1000;
+    text-shadow:0 4px 18px rgba(0,0,0,.18);
+}
+.category-picker-page .gender-choice-card p{
+    position:relative;
+    margin:0 0 20px;
+    color:rgba(255,255,255,.78);
+    font-size:13px;
+    line-height:2;
+}
+.category-picker-page .gender-choice-card .account-explore-button{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    min-height:44px;
+    padding:11px 20px;
+    border:1px solid rgba(255,255,255,.48);
+    border-radius:14px;
+    color:#fff;
+    background:linear-gradient(110deg,#d99cbd,#a18acc);
+    box-shadow:0 9px 23px rgba(12,5,20,.2),inset 0 1px 0 rgba(255,255,255,.2);
+    font-size:12px;
+    font-weight:900;
+    transition:transform .2s,box-shadow .2s,filter .2s;
+}
+.category-picker-page .gender-choice-card:hover .account-explore-button{
+    transform:translateY(-2px);
+    box-shadow:0 13px 27px rgba(12,5,20,.26);
+    filter:brightness(1.06);
+}
+.category-picker-page .gender-choice-card:focus-visible{
+    outline:3px solid rgba(220,190,242,.8);
+    outline-offset:5px;
+}
+@media(max-width:620px){
+    .category-picker-page .gender-choice-grid{gap:16px}
+    .category-picker-page .gender-choice-card{min-height:255px;padding:27px 19px;border-radius:27px}
+    .category-picker-page .gender-choice-card .gender-choice-icon{width:82px;height:82px;border-radius:25px}
+    .category-picker-page .gender-choice-card .gender-choice-icon svg{width:54px;height:54px}
+}
+@media(prefers-reduced-motion:reduce){
+    .category-picker-page .gender-choice-card,
+    .category-picker-page .gender-choice-card .account-explore-button{transition:none!important}
+}
