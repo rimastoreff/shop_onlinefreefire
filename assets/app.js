@@ -1660,12 +1660,13 @@ document.addEventListener('click',e=>{
 const notificationBtn=$('#notificationBtn');
 
 if(notificationBtn){
-    notificationBtn.addEventListener('click',()=>{
+    notificationBtn.addEventListener('click',event=>{
         if(!profile){
+            event.preventDefault();
+            pendingDestination='#notifications';
             showRegister();
             return;
         }
-        location.hash='#notifications';
     });
 }
 
