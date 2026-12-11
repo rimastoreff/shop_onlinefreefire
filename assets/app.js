@@ -54,7 +54,7 @@ function toast(msg){
 }
 
 function showKissMessage(){
-    const message=profile?.gender==='girl'?'موااااح خدي قبلة 😘':'موااااح خد قبلة 😘';
+    const message=profile?.gender==='girl'?'موااااح خدي قبلة حبيبتي 💋':'موااااح خد قبلة اسطورتي 💋';
     let notice=$('#rimaKissNotice');
     if(!notice){
         notice=document.createElement('div');
