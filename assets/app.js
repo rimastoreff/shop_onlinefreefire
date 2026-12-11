@@ -949,7 +949,7 @@ function showAccountPurchase(a){
     }
     const playerId=String(a.player_id||a.target_player_id||'1455230212');
     openPurchasePage(
-        '<div class="purchase-modal-head rima-purchase-heading"><h2>اختر طريقة الشراء</h2><p>إنزل للأسفل لإتمام العملية</p></div>'
+        '<div class="purchase-modal-head rima-purchase-heading"><h2>اختر طريقة الشراء</h2><button type="button" class="rima-scroll-hint" id="rimaScrollToMethods"><span>↓</span> إنزل للأسفل لإتمام العملية</button></div>'
         +'<form id="accountOrder" aria-label="نموذج شراء الحساب" data-player-id="'+esc(playerId)+'">'
         +'<section id="purchaseMethodStep" class="purchase-block rima-method-step"><p class="purchase-mini-hint">اختَر الطريقة المناسبة للمتابعة.</p><div class="purchase-choice-grid rima-method-grid">'+(choices||'<p class="muted">لا توجد طرق شراء مفعّلة لهذا الحساب حالياً.</p>')+'</div>'
         +(!choices?'<div class="notice">يمكنك الرجوع واختيار حساب آخر.</div>':'')+'</section>'
@@ -962,6 +962,8 @@ function showAccountPurchase(a){
     const form=$('#accountOrder');
     if(!choices)return;
     const methodStep=$('#purchaseMethodStep'),detailsStep=$('#purchaseDetailsStep');
+    const purchasePage=$('#accountPurchasePage');
+    $('#rimaScrollToMethods')?.addEventListener('click',()=>methodStep.scrollIntoView({behavior:'smooth',block:'center'}));
     const playerArea=$('#playerArea'),rechargeArea=$('#rechargeArea'),proofArea=$('#proofArea');
     form.elements.namedItem('contactType').onchange=()=>{
         const ig=form.elements.namedItem('contactType').value==='instagram';
@@ -985,6 +987,7 @@ function showAccountPurchase(a){
             +'<span>المبلغ: <b>'+(price>0?money(price,currency):'حسب الاتفاق')+'</b></span></div>';
         $('#rimaQuantitySummary').textContent=quantityLabel?'الكمية المطلوبة: '+quantityLabel:'';
         methodStep.classList.add('hidden');detailsStep.classList.remove('hidden');
+        requestAnimationFrame(()=>detailsStep.scrollIntoView({behavior:'smooth',block:'start'}));
         playerArea.classList.toggle('hidden',!needsPlayer);rechargeArea.classList.toggle('hidden',!needsRecharge);proofArea.classList.toggle('hidden',!needsPlayer);
         if(needsRecharge){
             if(!$('#rechargeRows').children.length)$('#rechargeRows').innerHTML=rechargeRow(0,selected);
