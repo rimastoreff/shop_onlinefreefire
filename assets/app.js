@@ -2,7 +2,15 @@
 // Supabase is optional for rendering the public landing page. If its CDN is unavailable,
 // keep the storefront visible and let protected actions show a temporary connection notice.
 const supabaseReady = !!(window.supabase && typeof window.supabase.createClient === 'function');
-const db = supabaseReady ? window.supabase.createClient(RIMA_CONFIG.SUPABASE_URL, RIMA_CONFIG.SUPABASE_ANON_KEY) : null;
+const storeConfig = window.RIMA_CONFIG || {};
+let db = null;
+if(supabaseReady && storeConfig.SUPABASE_URL && storeConfig.SUPABASE_ANON_KEY){
+    try{
+        db = window.supabase.createClient(storeConfig.SUPABASE_URL, storeConfig.SUPABASE_ANON_KEY);
+    }catch(error){
+        console.error('RIMA STORE: تعذر تهيئة الاتصال، سيبقى التصفح متاحاً.',error);
+    }
+}
 const safeStorage = {
     getItem(key){ try { return window.localStorage.getItem(key); } catch (_) { return null; } },
     setItem(key,value){ try { window.localStorage.setItem(key,value); } catch (_) {} },
