@@ -7059,3 +7059,26 @@ body.dark-mode .nav-center-actions>.rima-kiss-inline-button>.rima-header-sparkle
   stroke:#d8b4ed!important;
   transform:translateX(1px)!important;
 }
+
+
+/* V21.15 — remove the tile; keep only the sparkle symbol */
+.nav-center-actions>.rima-kiss-inline-button{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+.nav-center-actions>.rima-kiss-inline-button>.rima-header-sparkle{
+  fill:rgba(177,139,205,.20)!important;
+  stroke:#956bb2!important;
+  transform:translateX(1px)!important;
+}
+body.dark-mode .nav-center-actions>.rima-kiss-inline-button{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+body.dark-mode .nav-center-actions>.rima-kiss-inline-button>.rima-header-sparkle{
+  fill:rgba(207,168,231,.18)!important;
+  stroke:#d8b4ed!important;
+}
