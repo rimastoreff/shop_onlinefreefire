@@ -3617,3 +3617,35 @@ footer{background:var(--rima-card)!important;border-top:1px solid var(--rima-lin
 #accountOrder button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #accountOrder .purchase-block,#accountOrder .player-id-panel,#accountOrder .proof-field{box-shadow:0 5px 18px rgba(67,40,76,.045)!important}
 @media(max-width:760px){#accountOrder .purchase-modal-head h2{font-size:23px!important}#accountOrder .purchase-modal-head p{font-size:13px!important}#accountOrder .purchase-section-title{font-size:14px!important}#accountOrder .purchase-mini-hint,#accountOrder .field label,#accountOrder .proof-hint{font-size:12px!important}#accountOrder .purchase-choice b{font-size:13px!important}#accountOrder .purchase-submit{min-height:55px!important;font-size:16px!important}}
+
+
+/* V23.0 — theme-aware purchase modal, visible controls and reliable touch feedback */
+:root{--purchase-panel:#ffffff;--purchase-panel-soft:#fbf7fc;--purchase-ink:#382342;--purchase-muted:#685a70;--purchase-line:#e5d8e9;--purchase-accent:#a56ca7;--purchase-accent-soft:#f8eff9;--purchase-input:#ffffff}
+body.dark-mode{--purchase-panel:#211d29;--purchase-panel-soft:#292331;--purchase-ink:#f5edf8;--purchase-muted:#c6b8ce;--purchase-line:#494052;--purchase-accent:#d6a3d5;--purchase-accent-soft:#352b3b;--purchase-input:#292431}
+#accountOrder,.modal-box:has(#accountOrder){color:var(--purchase-ink)!important}
+.modal-box:has(#accountOrder){background:var(--purchase-panel)!important;border-color:var(--purchase-line)!important}
+#accountOrder .purchase-modal-head h2,#accountOrder .purchase-section-title,#accountOrder .purchase-choice b,#accountOrder .field label{color:var(--purchase-ink)!important}
+#accountOrder .purchase-modal-head p,#accountOrder .purchase-mini-hint,#accountOrder .proof-hint,#accountOrder .purchase-security{color:var(--purchase-muted)!important}
+#accountOrder .purchase-steps span{background:var(--purchase-accent-soft)!important;border-color:var(--purchase-line)!important;color:var(--purchase-ink)!important}
+#accountOrder .purchase-block,#accountOrder .player-id-panel,#accountOrder .proof-field{background:var(--purchase-panel-soft)!important;border-color:var(--purchase-line)!important}
+#accountOrder .field input,#accountOrder .field select,#accountOrder .field textarea{background:var(--purchase-input)!important;color:var(--purchase-ink)!important;border-color:var(--purchase-line)!important;color-scheme:light dark}
+#accountOrder .field input::placeholder,#accountOrder .field textarea::placeholder{color:var(--purchase-muted)!important;opacity:.85!important}
+#accountOrder .purchase-choice{background:var(--purchase-panel)!important;border-color:var(--purchase-line)!important;color:var(--purchase-ink)!important}
+#accountOrder .purchase-choice:has(input:checked){background:var(--purchase-accent-soft)!important;border-color:var(--purchase-accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--purchase-accent) 18%,transparent)!important}
+#accountOrder .purchase-choice small{color:var(--purchase-accent)!important}
+#accountOrder .purchase-review-note{background:var(--purchase-accent-soft)!important;color:var(--purchase-ink)!important;border-color:var(--purchase-line)!important}
+#accountOrder .proof-upload-card{background:var(--purchase-panel)!important;border-color:var(--purchase-line)!important;color:var(--purchase-ink)!important}
+#accountOrder .proof-upload-icon,#accountOrder .player-id-icon{display:inline-grid!important;place-items:center!important;visibility:visible!important;opacity:1!important}
+#accountOrder button,#accountOrder label,.theme-toggle,#redotpayCard{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#accountOrder button:focus-visible,#accountOrder input:focus-visible,#accountOrder select:focus-visible,.theme-toggle:focus-visible,#redotpayCard:focus-visible{outline:3px solid var(--purchase-accent)!important;outline-offset:3px!important}
+#accountOrder .purchase-submit{background:linear-gradient(110deg,#d982b0,#9279bd)!important;color:#fff!important}
+#accountOrder .purchase-footer{background:linear-gradient(180deg,color-mix(in srgb,var(--purchase-panel) 75%,transparent),var(--purchase-panel))!important}
+body.dark-mode #accountOrder .purchase-footer{background:linear-gradient(180deg,rgba(33,29,41,.75),#211d29 28%)!important;border-color:var(--purchase-line)!important}
+body.dark-mode #accountOrder .purchase-submit{background:linear-gradient(110deg,#a95f91,#7863aa)!important;color:#fff!important}
+body.dark-mode #accountOrder .purchase-choice input{accent-color:#d6a3d5}
+body.dark-mode #accountOrder .player-id-panel{background:#242d3b!important;color:#f1f4fb!important}
+body.dark-mode #accountOrder .player-id-panel *{color:inherit}
+body.dark-mode #accountOrder .player-id-panel .btn{background:#34445b!important;border-color:#526783!important}
+body.dark-mode .modal-box:has(#accountOrder) .close{background:#352d3d!important;color:#f5edf8!important;border:1px solid #51465a!important}
+@media(max-width:760px){#accountOrder .purchase-submit{min-height:56px!important;font-size:16px!important}#accountOrder .purchase-choice{min-height:58px!important}#accountOrder .purchase-choice input{width:18px;height:18px;flex:0 0 18px}}
+@media(hover:hover){#accountOrder .purchase-choice:hover{transform:translateY(-1px);border-color:var(--purchase-accent)!important}#accountOrder button:hover:not(:disabled){filter:brightness(1.04)}}
