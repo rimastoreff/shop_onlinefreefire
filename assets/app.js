@@ -708,9 +708,13 @@ function accountCard(a){
     const reservationBadge=a.reservation_options?.enabled===true
         ?'<span class="tag reservation-available">✦ الحجز متاح</span>'
         :'<span class="tag reservation-unavailable">✦ الحجز غير متاح</span>';
+    const createdAt=Date.parse(a.created_at||'');
+    const isNewAccount=Number.isFinite(createdAt)&&createdAt>0&&(Date.now()-createdAt)<(48*60*60*1000)&&(Date.now()>=createdAt);
+    const newAccountBadge=isNewAccount?'<span class="rima-new-account-badge">جديد <i aria-hidden="true">✦</i></span>':'';
     return '<article class="dynamic-card account-showcase-card rima-account-teaser">'
         +(img?'<img src="'+esc(img)+'" alt="'+esc(a.title)+'" loading="lazy">':'<div class="account-card-placeholder">🎮</div>')
         +'<div class="account-card-body"><div class="account-card-top"><h3>'+esc(a.title)+'</h3>'
+        +newAccountBadge
         +(a.recommended?'<span class="tag recommended">⭐ موصى بها</span>':'')
         +reservationBadge
         +'</div><button class="primary-button" data-account="'+esc(a.id)+'">عرض التفاصيل والشراء ✦</button></div></article>';
