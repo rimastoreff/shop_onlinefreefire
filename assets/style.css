@@ -7037,3 +7037,25 @@ body.dark-mode .nav-center-actions>.rima-kiss-inline-button>.rima-header-sparkle
     width:22px!important;height:22px!important;
   }
 }
+
+
+/* V21.14 — green tile with a contrasting purple sparkle, nudged slightly */
+.nav-center-actions>.rima-kiss-inline-button{
+  background:linear-gradient(145deg,#effff3 0%,#d8f2df 100%)!important;
+  border:1px solid #91c9a2!important;
+  box-shadow:0 3px 10px rgba(48,132,79,.14),inset 0 1px 0 rgba(255,255,255,.95)!important;
+}
+.nav-center-actions>.rima-kiss-inline-button>.rima-header-sparkle{
+  fill:rgba(177,139,205,.20)!important;
+  stroke:#956bb2!important;
+  transform:translateX(1px)!important;
+}
+body.dark-mode .nav-center-actions>.rima-kiss-inline-button{
+  background:linear-gradient(145deg,#203d2d,#294b37)!important;
+  border-color:#57966d!important;
+}
+body.dark-mode .nav-center-actions>.rima-kiss-inline-button>.rima-header-sparkle{
+  fill:rgba(207,168,231,.18)!important;
+  stroke:#d8b4ed!important;
+  transform:translateX(1px)!important;
+}
