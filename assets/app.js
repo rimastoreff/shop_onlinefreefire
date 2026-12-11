@@ -981,28 +981,49 @@ function showAccountPurchase(a){
         const playerArea=$('#playerArea');
         const choiceGrid=$('.purchase-choice-grid');
         const selectedChoice=form.querySelector('[name=option]:checked')?.closest('.purchase-choice');
+        const rechargeArea=$('#rechargeArea');
+        const proofArea=$('#proofArea');
+        const paymentInfo=$('#paymentInfo');
+        const extraCol=$('.purchase-extra-col');
         const needsPlayerId=['diamonds','membership'].includes(v);
+        const needsRecharge=['orange','inwi'].includes(v);
+
+        form.querySelectorAll('.purchase-choice').forEach(choice=>choice.classList.remove('player-id-anchor'));
+        if(selectedChoice){
+            selectedChoice.classList.add('player-id-anchor');
+            choiceGrid.prepend(selectedChoice);
+        }
 
         playerArea.classList.toggle('hidden',!needsPlayerId);
-        form.querySelectorAll('.purchase-choice').forEach(choice=>choice.classList.remove('player-id-anchor'));
-        if(needsPlayerId&&selectedChoice){
-            selectedChoice.classList.add('player-id-anchor');
-            playerArea.classList.add('player-id-inline');
-            choiceGrid.appendChild(playerArea);
-        }else{
-            playerArea.classList.remove('player-id-inline');
-            $('.purchase-method-block').appendChild(playerArea);
-        }
-        $('#proofArea').classList.toggle('hidden',!needsPlayerId);
-        $('#rechargeArea').classList.toggle('hidden',!['orange','inwi'].includes(v));
-        $('#paymentInfo').classList.toggle('hidden',!v);
+        playerArea.classList.remove('player-id-inline');
+        rechargeArea.classList.toggle('hidden',!needsRecharge);
+        rechargeArea.classList.remove('recharge-inline');
+        proofArea.classList.toggle('hidden',!needsPlayerId);
+        paymentInfo.classList.toggle('hidden',!v);
 
-        if(['orange','inwi'].includes(v)&&!$('#rechargeRows').children.length){
+        if(selectedChoice&&needsPlayerId){
+            playerArea.classList.add('player-id-inline');
+            selectedChoice.after(playerArea);
+            playerArea.after(proofArea);
+        }else{
+            extraCol.appendChild(playerArea);
+            extraCol.appendChild(proofArea);
+        }
+
+        if(selectedChoice&&needsRecharge){
+            rechargeArea.classList.add('recharge-inline');
+            selectedChoice.after(rechargeArea);
+        }else{
+            extraCol.prepend(rechargeArea);
+        }
+        choiceGrid.after(paymentInfo);
+
+        if(needsRecharge&&!$('#rechargeRows').children.length){
             $('#rechargeRows').innerHTML=rechargeRow(0,v);
-        }else if(['orange','inwi'].includes(v)){
+        }else if(needsRecharge){
             $('#rechargeRows').querySelectorAll('select').forEach(sel=>{
                 sel.innerHTML=(v==='inwi'?[5,10,20,30,50,100]:[5,10,20,50,100])
-                    .map(n=>`<option value="${n}">${n} DH</option>`).join('');
+                    .map(n=>'<option value="'+n+'">'+n+' DH</option>').join('');
             });
         }
     };
