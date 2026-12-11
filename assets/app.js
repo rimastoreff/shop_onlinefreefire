@@ -603,57 +603,14 @@ $('#profileBtn').onclick=()=>{
 
 function accountCard(a){
     const img=a.cover_image_url||'';
-    const opts=a.purchase_options||{};
-    const currency=a.currency||'DH';
-
-    const optionLabels={
-        orange:'🟠 Orange',
-        inwi:'🔴 Inwi',
-        membership:'👑 العضويات',
-        diamonds:'💎 الجواهر'
-    };
-
-    const optionDetails=['orange','inwi','membership','diamonds']
-        .filter(k=>opts[k]?.enabled===true)
-        .map(k=>{
-            const option=opts[k]||{};
-            const price=Number(option.price||0);
-            let detail=optionLabels[k];
-            if(k==='membership'){
-                detail+=` · ${option.quantity||1} ${option.period==='monthly'?'شهرية':'أسبوعية'}`;
-            }else if(k==='diamonds'){
-                detail+=` · ${option.quantity||0} جوهرة`;
-            }
-            return `<div class="account-option-row"><span>${detail}</span><strong>${price>0?money(price,currency):'حسب الاتفاق'}</strong></div>`;
-        }).join('');
-
-    const optionPrices=['orange','inwi','membership','diamonds']
-        .map(k=>opts[k]?.enabled===true?Number(opts[k]?.price||0):0)
-        .filter(n=>n>0);
-
-    const price=Number(a.price||0)>0
-        ?Number(a.price)
-        :optionPrices.length
-            ?Math.min(...optionPrices)
-            :0;
-
-    const description=String(a.description||'').trim();
-
-    return `<article class="dynamic-card account-showcase-card">
+    return `<article class="dynamic-card account-showcase-card rima-account-teaser">
         ${img?`<img src="${esc(img)}" alt="${esc(a.title)}" loading="lazy">`:'<div class="account-card-placeholder">🎮</div>'}
         <div class="account-card-body">
             <div class="account-card-top">
                 <h3>${esc(a.title)}</h3>
                 ${a.recommended?'<span class="tag recommended">⭐ موصى بها</span>':''}
             </div>
-            ${a.discount?`<span class="discount-ribbon"><span class="discount-ribbon-icon">✦</span><span>عرض خاص</span><strong>تخفيض ${esc(a.discount.percent)}%</strong></span>`:''}
-            <div class="account-card-price">
-                <span>ثمن الحساب ابتداءً من</span>
-                <strong>${price?money(price,currency):'حسب الاختيار'}</strong>
-            </div>
-            ${optionDetails?`<div class="account-options-list"><strong class="account-options-title">تفاصيل طرق الشراء</strong>${optionDetails}</div>`:''}
-            <p class="account-card-description">${description?esc(description):'لا يوجد وصف إضافي لهذا الحساب.'}</p>
-            <button class="primary-button" data-account="${esc(a.id)}">عرض الحساب واختيار الشراء ✦</button>
+            <button class="primary-button" data-account="${esc(a.id)}">عرض التفاصيل والشراء ✦</button>
         </div>
     </article>`;
 }
@@ -966,75 +923,123 @@ function showAccountPurchase(a){
     openPurchasePage(`
         <div class="purchase-modal-head">
             <span class="purchase-kicker">RIMA STORE FF · طلب جديد</span>
-            <h2>إتمام شراء الحساب</h2>
+          function showAccountPurchase(a){
+    if(!profile){
+        showRegister();
+        toast('أنشئ حساب المتجر أولاً لإرسال الطلب');
+        return;
+    }
+
+    const o=a.purchase_options||{};
+    let choices='';
+    for(const k of ['orange','inwi','diamonds','membership']){
+        if(pendingPaymentMethod&&k!==pendingPaymentMethod)continue;
+        const c=o[k]||{};
+        const legacyEnabled=!Object.prototype.hasOwnProperty.call(o,k)
+            &&!Object.keys(o).length
+            &&((k==='orange'&&Number(a.price_orange||a.price)>0)
+            ||(k==='inwi'&&Number(a.price_inwi||a.price)>0));
+        if(c.enabled!==true&&!legacyEnabled)continue;
+
+        const label=k==='orange'?'🟠 Orange المغرب'
+            :k==='inwi'?'🔴 Inwi المغرب'
+            :k==='diamonds'?`💎 شحن ${Number(c.quantity||0).toLocaleString('fr-MA')} جوهرة`
+            :`👑 عضوية ${c.quantity||1} ${c.period==='monthly'?'شهرية':'أسبوعية'}`;
+        const price=Number(c.price||((k==='orange'?a.price_orange:k==='inwi'?a.price_inwi:a.price)||0));
+        const currency=c.currency||a.currency||'DH';
+        choices+=`<label class="choice purchase-choice purchase-choice-${k}">
+            <input type="radio" name="option" value="${k}" ${pendingPaymentMethod===k?'checked':''} required>
+            <span><b>${label}</b><small>${price>0?money(price,currency):'الثمن حسب العرض'}</small></span>
+        </label>`;
+    }
+
+    const playerId=String(a.player_id||a.target_player_id||'1455230212');
+    openPurchasePage(`
+        <div class="purchase-modal-head rima-purchase-heading">
+            <span class="purchase-kicker">RIMA STORE FF · طلب جديد</span>
+            <h2>إتمام الطلب</h2>
             <p>${esc(a.title)}</p>
+            <div class="rima-order-account-chip"><span>الحساب المختار</span><strong>${esc(a.title)}</strong></div>
         </div>
-        <div class="purchase-steps">
-            <span>١. معلومات التواصل</span><span>٢. طريقة الدفع</span><span>٣. معلومات الشحن</span>
-        </div>
-        ${unavailableMessage}
-        <form id="accountOrder" aria-label="نموذج شراء الحساب">
-            <div class="purchase-layout">
-                <section class="purchase-col purchase-main-col">
-                    <div class="purchase-block purchase-contact-block">
-                        <h3 class="purchase-section-title"><span>01</span> معلومات التواصل <small class="required-mark">إجباري</small></h3>
-                        <div class="purchase-contact-grid">
-                            <div class="field">
-                                <label>طريقة التواصل <b class="required-star">*</b></label>
-                                <select name="contactType" required>
-                                    <option value="instagram">📸 Instagram</option>
-                                    <option value="whatsapp">🟢 WhatsApp</option>
-                                </select>
-                            </div>
-                            <div class="field">
-                                <label id="contactLabel">اسم المستخدم على Instagram <b class="required-star">*</b></label>
-                                <input name="contact" maxlength="100" placeholder="@username" required>
-                            </div>
+        <form id="accountOrder" aria-label="نموذج شراء الحساب" data-player-id="${esc(playerId)}">
+            <section id="purchaseMethodStep" class="purchase-block rima-method-step">
+                <h3 class="purchase-section-title"><span>01</span> اختر طريقة الشراء</h3>
+                <p class="purchase-mini-hint">اختَر الطريقة المناسبة، وستظهر لك معلوماتها في الخطوة التالية.</p>
+                <div class="purchase-choice-grid rima-method-grid">
+                    ${choices||'<p class="muted">لا توجد طرق شراء مفعّلة لهذا الحساب حالياً.</p>'}
+                </div>
+                ${!choices?'<div class="notice">يمكنك الرجوع واختيار حساب آخر.</div>':''}
+            </section>
+
+            <section id="purchaseDetailsStep" class="rima-purchase-details-step hidden">
+                <div class="rima-selected-summary">
+                    <div id="selectedPurchaseSummary"></div>
+                    <button type="button" id="changePurchaseMethod" class="rima-change-method">← تغيير طريقة الشراء</button>
+                </div>
+
+                <div id="playerArea" class="purchase-block rima-player-card hidden">
+                    <div class="player-id-heading"><span class="player-id-icon">🎮</span><span><b>الحساب الذي سيتم شحنه</b><small>تأكد من معرّف اللاعب قبل إرسال الطلب</small></span></div>
+                    <div class="player-copy-row">
+                        <strong dir="ltr">${esc(playerId)}</strong>
+                        <button type="button" class="btn ghost" id="copyPlayer"><span aria-hidden="true">⧉</span> نسخ ID</button>
+                    </div>
+                    <div class="rima-quantity-summary" id="rimaQuantitySummary"></div>
+                </div>
+
+                <div id="rechargeArea" class="purchase-block hidden">
+                    <h3 class="purchase-section-title"><span>02</span> معلومات التعبئة</h3>
+                    <p class="purchase-mini-hint">أدخل كود التعبئة الصحيح وحدد قيمته. تأكد من صحة الكود قبل إرسال الطلب.</p>
+                    <div class="rima-code-warning">تنبيه: يجب أن يكون كود التعبئة صحيحاً وكاملاً ومطابقاً للشبكة المختارة حتى نتمكن من معالجة طلبك.</div>
+                    <div id="rechargeRows"></div>
+                    <button type="button" class="secondary-button" id="addRecharge">＋ إضافة كود آخر</button>
+                </div>
+
+                <div id="proofArea" class="field hidden proof-field">
+                    <label class="proof-field-title">إثبات الشحن <small class="optional-mark">اختياري</small></label>
+                    <label class="proof-upload-card" for="accountProofInput">
+                        <span class="proof-upload-icon" aria-hidden="true">↥</span>
+                        <span class="proof-upload-copy"><strong id="proofFileName">أرفق صورة إثبات الشحن</strong><small>JPG أو PNG أو WEBP · حتى 8MB</small></span>
+                        <span class="proof-upload-action">اختيار صورة</span>
+                        <input id="accountProofInput" class="proof-file-input" name="proof" type="file" accept="image/jpeg,image/png,image/webp">
+                    </label>
+                    <p class="proof-hint">إرفاق الصورة اختياري، ويساعد الإدارة على التحقق من عملية الشحن.</p>
+                </div>
+
+                <div class="purchase-block purchase-contact-block">
+                    <h3 class="purchase-section-title"><span>03</span> معلومات التواصل</h3>
+                    <div class="purchase-contact-grid">
+                        <div class="field">
+                            <label>طريقة التواصل <b class="required-star">*</b></label>
+                            <select name="contactType" required>
+                                <option value="instagram">📸 Instagram</option>
+                                <option value="whatsapp">🟢 WhatsApp</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label id="contactLabel">اسم المستخدم على Instagram <b class="required-star">*</b></label>
+                            <input name="contact" maxlength="100" placeholder="@username" required>
                         </div>
                     </div>
-                    <div class="purchase-block purchase-method-block">
-                        <h3 class="purchase-section-title"><span>02</span> اختر طريقة الدفع <small class="required-mark">اختيار إجباري</small></h3>
-                        <p class="purchase-mini-hint">اختَر طريقة واحدة فقط لإكمال الطلب.</p>
-                        <div class="purchase-choice-grid">
-                            ${choices||'<p class="muted">لا توجد اختيارات شراء مفعّلة لهذا الحساب حالياً.</p>'}
-                        </div>
-                        <div id="playerArea" class="notice hidden player-id-panel">
-                            <div class="player-id-heading"><span class="player-id-icon">🎮</span><span><b>معرّف اللاعب للشحن</b><small>يُستخدم للجواهر والعضويات</small></span></div>
-                            <div class="player-copy-row">
-                                <strong dir="ltr">1455230212</strong>
-                                <button type="button" class="btn ghost" id="copyPlayer"><span aria-hidden="true">⧉</span> نسخ ID</button>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <section class="purchase-col purchase-extra-col">
-                    <div id="rechargeArea" class="purchase-block hidden">
-                        <h3 class="purchase-section-title"><span>03</span> أكواد التعبئة</h3>
-                        <p class="purchase-mini-hint">أدخل كود التعبئة والمبلغ المطابق له.</p>
-                        <div id="rechargeRows"></div>
-                        <button type="button" class="secondary-button" id="addRecharge">＋ إضافة كود آخر</button>
-                    </div>
-                    <div id="proofArea" class="field hidden proof-field">
-                        <label class="proof-field-title">إثبات الشحن <small class="optional-mark">اختياري</small></label>
-                        <label class="proof-upload-card" for="accountProofInput">
-                            <span class="proof-upload-icon" aria-hidden="true">↥</span>
-                            <span class="proof-upload-copy"><strong id="proofFileName">أرفق صورة إثبات الشحن</strong><small>JPG أو PNG أو WEBP · حتى 8MB</small></span>
-                            <span class="proof-upload-action">اختيار صورة</span>
-                            <input id="accountProofInput" class="proof-file-input" name="proof" type="file" accept="image/jpeg,image/png,image/webp">
-                        </label>
-                        <p class="proof-hint">إرفاق الصورة اختياري، لكنه يساعدنا على التحقق من عملية الشحن.</p>
-                    </div>
-                    <div id="paymentInfo" class="notice hidden purchase-review-note">راجع معلوماتك واختيارك، ثم اضغط على «تأكيد شراء الحساب» لإرسال طلبك.</div>
-                </section>
-            </div>
-            <div class="purchase-footer">
-                <button class="primary-button purchase-submit" type="submit" ${choices?'':'disabled'}>تأكيد شراء الحساب ✦</button>
-                <p class="muted purchase-security">تأكد من صحة معلوماتك قبل الإرسال. لا ترسل كلمة مرور حسابك أبداً.</p>
-            </div>
+                </div>
+
+                <div id="paymentInfo" class="notice purchase-review-note">راجع معلوماتك جيداً قبل تأكيد الطلب. لا ترسل كلمة مرور حسابك.</div>
+                <div class="purchase-footer">
+                    <button class="primary-button purchase-submit" type="submit">تأكيد وإرسال الطلب ✦</button>
+                    <p class="muted purchase-security">لن نطلب منك كلمة مرور حساب Free Fire أو بيانات بطاقتك.</p>
+                </div>
+            </section>
         </form>
     `);
 
     const form=$('#accountOrder');
+    if(!choices)return;
+
+    const methodStep=$('#purchaseMethodStep');
+    const detailsStep=$('#purchaseDetailsStep');
+    const playerArea=$('#playerArea');
+    const rechargeArea=$('#rechargeArea');
+    const proofArea=$('#proofArea');
+
     form.elements.namedItem('contactType').onchange=()=>{
         const ig=form.elements.namedItem('contactType').value==='instagram';
         const input=form.elements.namedItem('contact');
@@ -1044,75 +1049,63 @@ function showAccountPurchase(a){
         input.inputMode=ig?'text':'tel';
         input.pattern=ig?'@?[A-Za-z0-9._]{2,30}':'[+0-9 ()-]{8,20}';
     };
-    form.elements.namedItem('contactType').onchange();
 
-    const sync=()=>{
-        const v=form.querySelector('[name=option]:checked')?.value||'';
-        const playerArea=$('#playerArea');
-        const choiceGrid=$('.purchase-choice-grid');
-        const selectedChoice=form.querySelector('[name=option]:checked')?.closest('.purchase-choice');
-        const rechargeArea=$('#rechargeArea');
-        const proofArea=$('#proofArea');
-        const paymentInfo=$('#paymentInfo');
-        const extraCol=$('.purchase-extra-col');
-        const purchaseFooter=$('.purchase-footer');
-        const needsPlayerId=['diamonds','membership'].includes(v);
-        const needsRecharge=['orange','inwi'].includes(v);
-
-        form.querySelectorAll('.purchase-choice').forEach(choice=>choice.classList.remove('player-id-anchor'));
-        if(selectedChoice){
-            selectedChoice.classList.add('player-id-anchor');
-            choiceGrid.prepend(selectedChoice);
-        }
-        choiceGrid.classList.toggle('has-selection',!!selectedChoice);
-
-        playerArea.classList.toggle('hidden',!needsPlayerId);
-        playerArea.classList.remove('player-id-inline');
+    const updateSelectedMethod=()=>{
+        const selected=form.querySelector('[name=option]:checked')?.value||'';
+        if(!selected)return;
+        const cfg=o[selected]||{};
+        const needsPlayer=['diamonds','membership'].includes(selected);
+        const needsRecharge=['orange','inwi'].includes(selected);
+        const quantity=Number(cfg.quantity||(selected==='diamonds'?0:1));
+        const price=Number(cfg.price||((selected==='orange'?a.price_orange:selected==='inwi'?a.price_inwi:a.price)||0));
+        const currency=cfg.currency||a.currency||'DH';
+        const methodLabel=selected==='orange'?'Orange المغرب'
+            :selected==='inwi'?'Inwi المغرب'
+            :selected==='diamonds'?'شحن الجواهر':'العضوية';
+        const quantityLabel=selected==='diamonds'
+            ?`${quantity.toLocaleString('fr-MA')} جوهرة`
+            :selected==='membership'
+                ?`${quantity} عضوية ${cfg.period==='monthly'?'شهرية':'أسبوعية'}`
+                :'';
+        $('#selectedPurchaseSummary').innerHTML=`
+            <span class="rima-summary-label">طريقة الشراء المختارة</span>
+            <strong>${methodLabel}</strong>
+            <div class="rima-summary-meta">
+                ${quantityLabel?`<span>الكمية المطلوبة: <b>${quantityLabel}</b></span>`:''}
+                <span>المبلغ: <b>${price>0?money(price,currency):'حسب الاتفاق'}</b></span>
+            </div>`;
+        $('#rimaQuantitySummary').textContent=quantityLabel?`الكمية المطلوبة: ${quantityLabel}`:'';
+        methodStep.classList.add('hidden');
+        detailsStep.classList.remove('hidden');
+        playerArea.classList.toggle('hidden',!needsPlayer);
         rechargeArea.classList.toggle('hidden',!needsRecharge);
-        rechargeArea.classList.remove('recharge-inline');
-        proofArea.classList.toggle('hidden',!needsPlayerId);
-        paymentInfo.classList.toggle('hidden',!v);
+        proofArea.classList.toggle('hidden',!needsPlayer);
 
-        // Put the related information directly underneath the selected payment option.
-        if(selectedChoice&&needsPlayerId){
-            selectedChoice.after(playerArea);
-            playerArea.after(proofArea);
-        }else{
-            extraCol.appendChild(playerArea);
-            extraCol.appendChild(proofArea);
-        }
-
-        if(selectedChoice&&needsRecharge){
-            selectedChoice.after(rechargeArea);
-        }else{
-            extraCol.prepend(rechargeArea);
-        }
-
-        // Keep the confirmation directly after the fields required by the selected method.
-        purchaseFooter.prepend(paymentInfo);
-        const finalStep=needsPlayerId?proofArea:needsRecharge?rechargeArea:selectedChoice;
-        if(finalStep)finalStep.after(purchaseFooter);
-        else form.appendChild(purchaseFooter);
-
-        if(needsRecharge&&!$('#rechargeRows').children.length){
-            $('#rechargeRows').innerHTML=rechargeRow(0,v);
-        }else if(needsRecharge){
-            $('#rechargeRows').querySelectorAll('select').forEach(sel=>{
-                sel.innerHTML=(v==='inwi'?[5,10,20,30,50,100]:[5,10,20,50,100])
-                    .map(n=>'<option value="'+n+'">'+n+' DH</option>').join('');
-            });
+        if(needsRecharge){
+            if(!$('#rechargeRows').children.length){
+                $('#rechargeRows').innerHTML=rechargeRow(0,selected);
+            }else{
+                $('#rechargeRows').querySelectorAll('select').forEach(sel=>{
+                    const old=Number(sel.value);
+                    const allowed=selected==='inwi'?[5,10,20,30,50,100]:[5,10,20,50,100];
+                    sel.innerHTML=allowed.map(n=>`<option value="${n}">${n} DH</option>`).join('');
+                    if(allowed.includes(old))sel.value=String(old);
+                });
+            }
         }
     };
-    // Update the selected method in place without moving the visitor's scroll position.
-    form.querySelectorAll('[name=option]').forEach(r=>r.onchange=sync);
-    sync();
+
+    form.querySelectorAll('[name=option]').forEach(r=>r.addEventListener('change',updateSelectedMethod));
+
+    $('#changePurchaseMethod').onclick=()=>{
+        detailsStep.classList.add('hidden');
+        methodStep.classList.remove('hidden');
+    };
 
     $('#addRecharge').onclick=()=>{
         if($('#rechargeRows').children.length>=10){toast('الحد الأقصى 10 أكواد');return;}
-        $('#rechargeRows').insertAdjacentHTML('beforeend',rechargeRow(
-            $('#rechargeRows').children.length,
-            form.querySelector('[name=option]:checked')?.value||'orange'
-        ));
+        const selected=form.querySelector('[name=option]:checked')?.value||'orange';
+        $('#rechargeRows').insertAdjacentHTML('beforeend',rechargeRow($('#rechargeRows').children.length,selected));
     };
     $('#rechargeRows').addEventListener('click',e=>{
         if(e.target.closest('[data-remove-recharge]')){
@@ -1122,7 +1115,7 @@ function showAccountPurchase(a){
     });
 
     $('#copyPlayer').onclick=async()=>{
-        const value='1455230212';
+        const value=playerId;
         const button=$('#copyPlayer');
         try{
             if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);
@@ -1137,11 +1130,7 @@ function showAccountPurchase(a){
             button.innerHTML='<span aria-hidden="true">✓</span> تم النسخ';
             button.classList.add('copied');
             toast('تم نسخ معرّف اللاعب بنجاح');
-            clearTimeout(window.rimaCopyPlayerTimer);
-            window.rimaCopyPlayerTimer=setTimeout(()=>{
-                if(button.isConnected){button.innerHTML='<span aria-hidden="true">⧉</span> نسخ ID';button.classList.remove('copied');}
-            },2200);
-        }catch(error){toast('تعذر النسخ تلقائياً، يمكنك تحديد المعرّف ونسخه يدوياً');}
+        }catch(error){toast('تعذر النسخ تلقائياً، يمكنك نسخ المعرّف يدوياً');}
     };
 
     $('#accountProofInput').addEventListener('change',event=>{
@@ -1152,62 +1141,14 @@ function showAccountPurchase(a){
         if(card)card.classList.toggle('has-file',!!file);
     });
 
-    form.onsubmit=e=>{
-        submitAccountOrder(e,a).catch(error=>{
-            console.error('Purchase request failed:',error);
-            const button=form.querySelector('.purchase-submit');
-            if(button){button.disabled=false;button.textContent='تأكيد وشراء ✦';}
-            toast('وقع مشكل مؤقت أثناء إرسال الطلب. حاول مرة أخرى.');
-        });
-    };
+    form.onsubmit=e=>submitAccountOrder(e,a).catch(error=>{
+        console.error('Purchase request failed:',error);
+        const button=form.querySelector('.purchase-submit');
+        if(button){button.disabled=false;button.textContent='تأكيد وإرسال الطلب ✦';}
+        toast('وقع مشكل مؤقت أثناء إرسال الطلب. حاول مرة أخرى.');
+    });
 }
-async function submitAccountOrder(e,a){
-    e.preventDefault();
-
-    const f=e.currentTarget;
-    const selected=f.elements.namedItem('option')?.value;
-    const cfg=(a.purchase_options||{})[selected]||{};
-    const contactInput=f.elements.namedItem('contact');
-    const rawContact=contactInput.value.trim();
-    const contactType=f.elements.namedItem('contactType').value;
-    const contact=`${contactType==='instagram'?'Instagram':'WhatsApp'}: ${rawContact}`;
-
-    const submitButton=f.querySelector('.purchase-submit');
-    const restoreSubmitButton=()=>{if(submitButton){submitButton.disabled=false;submitButton.textContent='تأكيد وشراء ✦';}};
-    if(!selected||!contact){toast('أكمل معلومات التواصل واختر طريقة الدفع أولاً');return;}
-
-    let recharges=[];
-
-    if(['orange','inwi'].includes(selected)){
-        const codes=[...f.querySelectorAll('[name="recharge_code[]"]')];
-        const amounts=[...f.querySelectorAll('[name="recharge_amount[]"]')];
-        const allowed=selected==='orange'?[5,10,20,50,100]:[5,10,20,30,50,100];
-
-        if(!codes.length||codes.length!==amounts.length||codes.some((x,i)=>
-            !/^[0-9]{4,40}$/.test(x.value.trim())||!allowed.includes(Number(amounts[i].value))
-        )){
-            toast('تحقق من جميع أكواد الروشار وقيمها');
-            return;
-        }
-
-        recharges=codes.map((x,i)=>({
-            network:selected,
-            recharge_code:x.value.trim(),
-            amount:Number(amounts[i].value)
-        }));
-    }
-
-    let proofUrl=null;
-    const file=f.elements.namedItem('proof')?.files?.[0];
-
-    if(file&&(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>8*1024*1024)){
-        toast('الصورة يجب أن تكون JPG أو PNG أو WEBP وأقل من 8MB');
-        return;
-    }
-    if(submitButton){submitButton.disabled=true;submitButton.textContent='جاري إرسال الطلب...';}
-
-    if(file){
-        const ext=file.name.split('.').pop().toLowerCase();
+file.name.split('.').pop().toLowerCase();
         const path=`order-proofs/${createStoreId()}.${ext}`;
 
         const up=await db.storage.from('account-proofs').upload(path,file,{
@@ -1252,7 +1193,7 @@ async function submitAccountOrder(e,a){
         currency,
         buyer_name:profile.name,
         buyer_contact:contact,
-        player_id:['diamonds','membership'].includes(selected)?'1455230212':null,
+        player_id:['diamonds','membership'].includes(selected)?(f.dataset.playerId||'1455230212'):null,
         payment_method:['orange','inwi'].includes(selected)?selected:'manual_review',
         proof_url:proofUrl,
         customer_token:getToken(),
