@@ -7321,3 +7321,25 @@ body.dark-mode .rima-reserved-detail-gallery button{background:#2b2332;border-co
   .rima-reserved-detail-modal{padding:14px;border-radius:16px;max-height:90vh}
   .rima-reserved-detail-main-photo{max-height:260px}
 }
+
+/* RIMA luxury reservation confirmation — emerald green & gold */
+#accountReservationForm.rima-reservation-luxury-flow{position:relative!important;isolation:isolate!important;padding:13px!important;border:2px solid #b99643!important;border-radius:23px!important;background:linear-gradient(145deg,#fffef9 0%,#f4fbf6 52%,#fffaf0 100%)!important;box-shadow:0 14px 34px rgba(31,91,62,.12),inset 0 0 0 4px rgba(32,119,78,.09)!important}
+#accountReservationForm.rima-reservation-luxury-flow:before{content:"";position:absolute;inset:5px;border:1px solid rgba(37,119,79,.35);border-radius:17px;pointer-events:none;z-index:-1}
+#accountReservationForm.rima-reservation-luxury-flow .purchase-block{border:1px solid #c9d9cb!important;border-radius:17px!important;background:rgba(255,255,255,.88)!important;box-shadow:0 5px 16px rgba(35,91,62,.055)!important}
+#accountReservationForm.rima-reservation-luxury-flow .reserve-account-summary{border:1px solid #d7c18b!important;border-radius:15px!important;background:linear-gradient(115deg,#fffdf6,#f0f8f2)!important}
+#accountReservationForm.rima-reservation-luxury-flow .reserve-account-summary strong{color:#245b40!important}
+#accountReservationForm.rima-reservation-luxury-flow .reserve-method-choice{border:1px solid #d8c89e!important;background:linear-gradient(135deg,#fffef9,#f5faf6)!important}
+#accountReservationForm.rima-reservation-luxury-flow .reserve-method-choice:has(input:checked){border:2px solid #278252!important;background:#eef8f0!important;box-shadow:0 0 0 3px rgba(39,130,82,.12)!important}
+#accountReservationForm.rima-reservation-luxury-flow .rima-selected-summary{border:1px solid #c5a65d!important;background:linear-gradient(135deg,#f2f8f2,#fffaf0)!important;border-radius:15px!important}
+#accountReservationForm.rima-reservation-luxury-flow .rima-summary-label{color:#527a5e!important}
+#accountReservationForm.rima-reservation-luxury-flow .rima-summary-meta,#accountReservationForm.rima-reservation-luxury-flow .rima-summary-meta b{color:#315e43!important}
+#accountReservationForm.rima-reservation-luxury-flow .purchase-submit{border:1px solid #a78332!important;color:#fff!important;background:linear-gradient(115deg,#a98231,#d8bd70 48%,#9e792b)!important;box-shadow:0 7px 18px rgba(156,120,39,.22)!important}
+#accountReservationForm.rima-reservation-luxury-flow .rima-back-arrow{border:1px solid #9bbba3!important;background:#edf6ef!important;color:#286b45!important}
+body.dark-mode #accountReservationForm.rima-reservation-luxury-flow{background:linear-gradient(145deg,#17251d,#20231f 55%,#292316)!important;border-color:#b99a50!important;box-shadow:0 14px 34px rgba(0,0,0,.3),inset 0 0 0 4px rgba(77,151,103,.12)!important}
+body.dark-mode #accountReservationForm.rima-reservation-luxury-flow .purchase-block{background:#222a24!important;border-color:#496650!important}
+body.dark-mode #accountReservationForm.rima-reservation-luxury-flow .reserve-account-summary{background:linear-gradient(115deg,#202a22,#2b281d)!important;border-color:#8f793f!important}
+body.dark-mode #accountReservationForm.rima-reservation-luxury-flow .reserve-account-summary strong{color:#d7e9da!important}
+body.dark-mode #accountReservationForm.rima-reservation-luxury-flow .reserve-method-choice{background:#252b25!important;border-color:#8e7844!important}
+body.dark-mode #accountReservationForm.rima-reservation-luxury-flow .reserve-method-choice:has(input:checked){background:#233a2a!important;border-color:#62a779!important}
+body.dark-mode #accountReservationForm.rima-reservation-luxury-flow .rima-selected-summary{background:linear-gradient(135deg,#203328,#302a1c)!important;border-color:#9e8546!important}
+@media(max-width:480px){#accountReservationForm.rima-reservation-luxury-flow{padding:9px!important;border-radius:19px!important}}
