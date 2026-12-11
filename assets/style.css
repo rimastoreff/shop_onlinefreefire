@@ -2807,3 +2807,81 @@ a,button,[role="button"],input[type="submit"]{
   .modal-box:has(#accountOrder),#accountOrder .purchase-choice,#accountOrder .purchase-submit,
   #accountOrder .purchase-block{animation:none!important;transition:none!important}
 }
+
+
+/* V16.0 — keep girls and boys cards side by side with clear color frames */
+.category-picker-page .gender-choice-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:clamp(9px,2.5vw,22px)!important;
+  width:100%!important;
+  max-width:900px!important;
+  margin:26px auto 16px!important;
+}
+.category-picker-page .gender-choice-card{
+  min-width:0!important;
+  min-height:clamp(205px,32vw,315px)!important;
+  padding:clamp(12px,3vw,28px) clamp(7px,2vw,20px)!important;
+  border:2.5px solid transparent!important;
+  border-radius:clamp(15px,3vw,26px)!important;
+  box-sizing:border-box!important;
+}
+.category-picker-page .girls-choice{
+  border-color:#e58ab8!important;
+  background:linear-gradient(145deg,#fffafd 0%,#fff1f7 58%,#f9edff 100%) padding-box,
+             linear-gradient(135deg,#f3a8ca,#df78ad,#f7cce2) border-box!important;
+  box-shadow:0 9px 24px rgba(211,105,158,.13),inset 0 0 0 1px rgba(255,255,255,.85)!important;
+}
+.category-picker-page .boys-choice{
+  border-color:#79a9e5!important;
+  background:linear-gradient(145deg,#fbfdff 0%,#edf5ff 58%,#f0efff 100%) padding-box,
+             linear-gradient(135deg,#9bc4f5,#6c9edc,#c6d8f7) border-box!important;
+  box-shadow:0 9px 24px rgba(91,143,205,.14),inset 0 0 0 1px rgba(255,255,255,.85)!important;
+}
+.category-picker-page .girls-choice:hover{border-color:#d96da6!important;box-shadow:0 14px 28px rgba(211,105,158,.2)!important}
+.category-picker-page .boys-choice:hover{border-color:#5c91d2!important;box-shadow:0 14px 28px rgba(91,143,205,.21)!important}
+@media(max-width:620px){
+  .category-picker-page .gender-choice-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:9px!important;
+    margin:18px auto 12px!important;
+  }
+  .category-picker-page .gender-choice-card{
+    min-height:205px!important;
+    padding:15px 7px 13px!important;
+    border-width:2px!important;
+    border-radius:17px!important;
+  }
+  .category-picker-page .gender-choice-card .gender-choice-icon{
+    width:clamp(48px,14vw,68px)!important;
+    height:clamp(48px,14vw,68px)!important;
+    margin:0 0 9px!important;
+    border-radius:17px!important;
+  }
+  .category-picker-page .gender-choice-card .gender-choice-icon svg{
+    width:clamp(31px,9vw,43px)!important;
+    height:clamp(31px,9vw,43px)!important;
+  }
+  .category-picker-page .gender-choice-card h2{
+    font-size:clamp(14px,4vw,19px)!important;
+    line-height:1.45!important;
+    margin:0 0 5px!important;
+  }
+  .category-picker-page .gender-choice-card p{
+    font-size:clamp(9px,2.6vw,11px)!important;
+    line-height:1.6!important;
+    margin:0 0 10px!important;
+  }
+  .category-picker-page .gender-choice-card .account-explore-button{
+    min-height:32px!important;
+    padding:7px 9px!important;
+    gap:4px!important;
+    border-radius:10px!important;
+    font-size:clamp(9px,2.6vw,11px)!important;
+  }
+}
+@media(max-width:360px){
+  .category-picker-page .gender-choice-grid{gap:6px!important}
+  .category-picker-page .gender-choice-card{min-height:190px!important;padding:12px 5px 10px!important}
+  .category-picker-page .gender-choice-card p{font-size:9px!important}
+}
