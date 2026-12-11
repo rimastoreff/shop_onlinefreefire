@@ -2024,7 +2024,10 @@ if(hideWelcomeMenuToggle){
 }
 if(menuThemeToggle){
     const syncMenuThemeLabel=()=>{
-        menuThemeToggle.textContent=document.body.classList.contains('dark-mode')?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن';
+        const dark=document.body.classList.contains('dark-mode');
+        menuThemeToggle.textContent=dark?'☀️':'🌙';
+        menuThemeToggle.setAttribute('aria-label',dark?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن');
+        menuThemeToggle.setAttribute('title',dark?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن');
     };
     syncMenuThemeLabel();
     menuThemeToggle.addEventListener('click',()=>{
@@ -2038,7 +2041,7 @@ if(menuButton&&navMenu){
     menuButton.onclick=()=>{
         const open=navMenu.classList.toggle('active');
         menuButton.setAttribute('aria-expanded',open?'true':'false');
-        menuButton.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة');
+        menuButton.setAttribute('aria-label',open?'إغلاق الإعدادات':'فتح الإعدادات');
     };
 }
 document.querySelectorAll('#navLinks a').forEach(a=>
