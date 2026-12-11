@@ -2103,3 +2103,18 @@ a,button,[role="button"],input[type="submit"]{
     #categoryCards .account-showcase-card>img,
     #categoryCards .account-showcase-card>.account-card-placeholder{height:170px;flex-basis:170px}
 }
+
+
+/* V15.7 — welcome interaction and playful greeting */
+.rima-welcome-greeting-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:2px}
+.rima-welcome-greeting-row .rima-welcome-title{margin:0}
+.rima-welcome-kiss-button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:7px 13px;border:1px solid rgba(255,255,255,.48);border-radius:999px;color:#fff;background:linear-gradient(120deg,#d995bd,#987bbd);box-shadow:0 7px 18px rgba(12,5,20,.2);font:800 11px inherit;cursor:pointer;transition:transform .2s,filter .2s}
+.rima-welcome-kiss-button:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.rima-kiss-corner-button{position:fixed;z-index:99990;top:18px;right:18px;display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(255,255,255,.85);border-radius:17px;color:#fff;background:linear-gradient(145deg,#8e679e,#d69cbd);box-shadow:0 9px 25px rgba(55,30,65,.22);font-size:23px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.rima-kiss-corner-button:hover{transform:translateY(-3px) rotate(-5deg);box-shadow:0 13px 30px rgba(55,30,65,.3)}
+.rima-kiss-notice{position:fixed;z-index:100001;top:82px;right:18px;max-width:min(340px,calc(100vw - 36px));padding:14px 20px;border:1px solid rgba(255,255,255,.8);border-radius:17px;color:#fff;background:linear-gradient(120deg,#51345f,#a66f9c);box-shadow:0 16px 40px rgba(35,18,45,.25);font-size:16px;font-weight:1000;text-align:center;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.96);transition:opacity .22s,transform .22s,visibility .22s}
+.rima-kiss-notice.rima-kiss-show{opacity:1;visibility:visible;transform:translateY(0) scale(1);animation:rimaKissPop .35s ease both}
+@keyframes rimaKissPop{0%{transform:translateY(-8px) scale(.9)}65%{transform:translateY(2px) scale(1.04)}100%{transform:translateY(0) scale(1)}}
+.rima-welcome-progress:after{animation-duration:10s}
+@media(max-width:520px){.rima-kiss-corner-button{top:12px;right:12px;width:43px;height:43px;border-radius:15px}.rima-kiss-notice{top:66px;right:12px;font-size:14px}.rima-welcome-greeting-row{gap:8px}.rima-welcome-greeting-row .rima-welcome-title{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.rima-kiss-notice,.rima-kiss-corner-button,.rima-welcome-kiss-button{transition:none!important}}
