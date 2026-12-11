@@ -5581,3 +5581,5 @@ body.dark-mode .account-purchase-content .rima-auto-scroll-notice{background:lin
 .rima-detail-auto-scroll-notice:active{transform:scale(.97)}
 body.dark-mode .rima-detail-auto-scroll-notice{background:linear-gradient(115deg,#482666,#69408a);border-color:#956bb7}
 @media(max-width:600px){.rima-detail-heading-row{gap:8px}.rima-detail-heading-row h1{font-size:21px}.rima-detail-auto-scroll-notice{padding:8px 11px;gap:7px}.rima-detail-auto-scroll-notice b{font-size:11px}.rima-detail-auto-scroll-notice .rima-auto-scroll-arrow{width:24px;height:24px;font-size:17px}}
+
+.account-purchase-content .rima-auto-scroll-notice{cursor:pointer}
