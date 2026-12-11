@@ -829,19 +829,22 @@ function startRimaDetailAutoScroll(){
     let direction='down';
     const update=()=>{
         const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
-        const nearBottom=(window.scrollY||window.pageYOffset)>=max-80;
+        const nearBottom=max>30&&(window.scrollY||window.pageYOffset)>=max-70;
         direction=nearBottom?'up':'down';
-        arrow.textContent=direction==='down'?'↓':'↑';
-        label.textContent=direction==='down'?'اضغط لمشاهدة باقي التفاصيل':'اضغط للرجوع للأعلى';
-        notice.setAttribute('aria-label',direction==='down'?'انزل لمشاهدة باقي التفاصيل':'ارجع إلى أعلى الصفحة');
+        arrow.textContent=direction==='down'?'⌄':'⌃';
+        label.textContent=direction==='down'?'شاهد باقي تفاصيل الحساب':'ارجع إلى أعلى الصفحة';
+        notice.setAttribute('aria-label',direction==='down'?'شاهد باقي تفاصيل الحساب':'ارجع إلى أعلى الصفحة');
+        notice.dataset.direction=direction;
     };
     notice.addEventListener('click',()=>{
         const target=direction==='down'?Math.max(0,document.documentElement.scrollHeight-window.innerHeight):0;
         window.scrollTo({top:target,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     });
     window.addEventListener('scroll',update,{passive:true});
+    window.addEventListener('resize',update);
     update();
 }
+
 /* Account details + purchase and exchange buttons */
 async function loadAccount(id){
     const result=await db.from('accounts')
@@ -1017,8 +1020,8 @@ function showAccountPurchase(a){
         const arrow=notice.querySelector('.rima-auto-scroll-arrow');
         const label=notice.querySelector('b');
         const atBottom=purchaseScroller.scrollTop>=purchaseScroller.scrollHeight-purchaseScroller.clientHeight-50;
-        arrow.textContent=atBottom?'↑':'↓';
-        label.textContent=atBottom?'اضغط للرجوع للأعلى':'اضغط لمشاهدة باقي التفاصيل';
+        arrow.textContent=atBottom?'⌃':'⌄';
+        label.textContent=atBottom?'ارجع إلى أعلى الصفحة':'شاهد باقي تفاصيل الطلب';
     },{passive:true});
     const updateSelectedMethod=()=>{
         const selected=form.querySelector('[name=option]:checked')?.value||'';
