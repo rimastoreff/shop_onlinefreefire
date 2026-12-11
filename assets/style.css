@@ -2998,3 +2998,24 @@ a,button,[role="button"],input[type="submit"]{
   .modal:has(#accountOrder){align-items:flex-start!important}
   .modal-box:has(#accountOrder){max-height:calc(100dvh - 8px)!important}
 }
+
+
+/* V18.1 — ensure category card decorations never intercept taps */
+.category-picker-page .gender-choice-card{
+  cursor:pointer!important;
+  pointer-events:auto!important;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:rgba(120,90,170,.12);
+}
+.category-picker-page .gender-choice-card::before,
+.category-picker-page .gender-choice-card::after,
+.category-picker-page .gender-choice-icon,
+.category-picker-page .gender-choice-card h2,
+.category-picker-page .gender-choice-card p,
+.category-picker-page .gender-choice-card .account-explore-button{
+  pointer-events:none!important;
+}
+.category-picker-page .gender-choice-card:focus-visible{
+  outline:3px solid rgba(112,143,201,.65)!important;
+  outline-offset:4px!important;
+}
