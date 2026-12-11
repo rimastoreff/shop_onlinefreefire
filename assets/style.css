@@ -1795,3 +1795,28 @@ a,button,[role="button"],input[type="submit"]{
     from{opacity:0;transform:translateY(5px) scale(.96)}
     to{opacity:1;transform:translateY(0) scale(1)}
 }
+
+
+/* V15.3 — premium 2-second customer welcome */
+.rima-welcome-toast{position:fixed;z-index:6500;top:22px;right:50%;transform:translateX(50%);display:flex;align-items:center;gap:15px;width:min(92vw,430px);min-height:108px;padding:17px 20px 19px;overflow:hidden;isolation:isolate;color:#fff;border:1px solid rgba(255,255,255,.48);border-radius:23px;background:linear-gradient(118deg,#38264d 0%,#6e477f 48%,#b77da9 100%);box-shadow:0 18px 55px rgba(55,30,75,.3),inset 0 1px 0 rgba(255,255,255,.25);animation:rimaWelcomeIn .38s cubic-bezier(.2,.85,.25,1.15) both}
+.rima-welcome-toast:before{content:"";position:absolute;z-index:-1;width:190px;height:190px;top:-110px;left:-45px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 17px rgba(255,255,255,.035),0 0 0 36px rgba(255,255,255,.025)}
+.rima-welcome-emblem{position:relative;flex:0 0 57px;display:grid;place-items:center;width:57px;height:57px;border:1px solid rgba(255,255,255,.72);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.08));box-shadow:0 8px 22px rgba(25,10,40,.2),inset 0 1px 0 rgba(255,255,255,.35)}
+.rima-welcome-emblem span{font-family:Georgia,serif;font-size:31px;font-weight:900;color:#fff;text-shadow:0 2px 12px rgba(255,255,255,.35)}
+.rima-welcome-emblem i{position:absolute;top:-7px;left:-5px;font-size:17px;color:#ffe6b4;font-style:normal}
+.rima-welcome-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px;padding-left:12px}
+.rima-welcome-kicker{font-size:9px;font-weight:900;letter-spacing:1.8px;color:#f2d9ed}
+.rima-welcome-title{font-size:15px;line-height:1.6;font-weight:900;color:#fff}
+.rima-welcome-name{font-size:14px;font-weight:900;color:#ffe5b8;overflow-wrap:anywhere}
+.rima-welcome-subtitle{font-size:10px;color:rgba(255,255,255,.82)}
+.rima-welcome-close{position:absolute;top:8px;left:9px;display:grid;place-items:center;width:25px;height:25px;padding:0;border:1px solid rgba(255,255,255,.28);border-radius:50%;color:#fff;background:rgba(255,255,255,.12);font-size:19px;line-height:1;cursor:pointer}
+.rima-welcome-close:hover{background:rgba(255,255,255,.25)}
+.rima-welcome-spark{position:absolute;right:13px;bottom:6px;color:rgba(255,255,255,.25);font-size:21px;pointer-events:none}
+.rima-welcome-progress{position:absolute;right:0;bottom:0;width:100%;height:3px;background:rgba(255,255,255,.16);transform-origin:right}
+.rima-welcome-progress:after{content:"";display:block;width:100%;height:100%;background:linear-gradient(90deg,#ffe4b2,#fff);animation:rimaWelcomeProgress 2s linear both}
+.rima-welcome-leaving{animation:rimaWelcomeOut .24s ease-in both}
+.rima-welcome-leaving .rima-welcome-progress:after{animation:none}
+@keyframes rimaWelcomeIn{from{opacity:0;transform:translate(50%,-14px) scale(.96)}to{opacity:1;transform:translate(50%,0) scale(1)}}
+@keyframes rimaWelcomeOut{to{opacity:0;transform:translate(50%,-10px) scale(.97)}}
+@keyframes rimaWelcomeProgress{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media(max-width:520px){.rima-welcome-toast{top:12px;width:calc(100vw - 24px);min-height:98px;padding:14px 15px 16px;gap:11px;border-radius:19px}.rima-welcome-emblem{flex-basis:49px;width:49px;height:49px;border-radius:16px}.rima-welcome-emblem span{font-size:27px}.rima-welcome-title,.rima-welcome-name{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.rima-welcome-toast,.rima-welcome-leaving,.rima-welcome-progress:after{animation:none!important}}
