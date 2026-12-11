@@ -1093,9 +1093,9 @@ function showAccountReservation(a){
         '<div id="reservationPlayerCard" class="reserve-player-card reserve-player-card-copy hidden"><div class="reserve-player-heading"><small>معرّف الحساب داخل اللعبة</small><span>Player ID</span></div><div class="reserve-player-copy-row"><strong dir="ltr">'+esc(playerId)+'</strong><button type="button" id="copyReservationPlayer" class="reserve-copy-button"><span aria-hidden="true">⧉</span> نسخ ID</button></div><small class="reserve-player-note">خاص بحجز الجواهر فقط. اضغط على «نسخ ID» لنسخ المعرّف بسهولة.</small></div>'+
         '<div id="reservationSelectedSummary" class="rima-selected-summary"></div>'+
          '<div id="reservationRechargeDetails" class="purchase-block reserve-recharge-details hidden"><div class="field"><label id="reservationRechargeCodeLabel" for="reservationRechargeCode">كود التعبئة <b class="required-star">*</b></label><input id="reservationRechargeCode" inputmode="numeric" autocomplete="off" maxlength="40" pattern="[0-9]{4,40}" placeholder="أدخل كود التعبئة" dir="ltr" required></div><div class="field"><label for="reservationRechargeAmount">قيمة التعبئة <b class="required-star">*</b></label><select id="reservationRechargeAmount" required></select></div><p class="proof-hint">اختر القيمة المطابقة للكود الذي أدخلته.</p></div>' +
-        '<div class="field proof-field reserve-proof-field"><label class="proof-field-title">صورة إثبات الحجز <small class="optional-mark">اختيارية</small></label>'+
+        '<div class="field proof-field reserve-proof-field"><label class="proof-field-title">صورة إثبات تعبئة <small class="optional-mark">اختيارية</small></label>'+
         '<label class="proof-upload-card reserve-proof-upload" for="reservationProofInput"><span class="proof-upload-icon" aria-hidden="true">↥</span>'+
-        '<span class="proof-upload-copy"><strong id="reservationProofName">اضغط هنا لاختيار صورة الإثبات</strong><small>صورة واضحة · JPG أو PNG أو WEBP · حتى 8MB</small></span>'+
+        '<span class="proof-upload-copy"><strong id="reservationProofName">اضغط هنا لاختيار صورة التعبئة</strong><small>صورة واضحة · JPG أو PNG أو WEBP · حتى 8MB</small></span>'+
         '<span class="proof-upload-action">اختيار صورة</span><input id="reservationProofInput" class="proof-file-input" type="file" accept="image/jpeg,image/png,image/webp"></label>'+
         '<div id="reservationProofPreview" class="reserve-proof-preview hidden"></div><p id="reservationProofError" class="reserve-proof-error" role="alert">لم تُرفق صورة الإثبات. يمكنك إرسال الطلب بدونها، لكن إرفاقها يساعد الإدارة على مراجعته بسرعة أكبر.</p>'+
         '<p class="proof-hint">الصورة اختيارية، لكن يُفضّل إرفاق صورة واضحة لتسريع المراجعة.</p></div>'+
@@ -1112,7 +1112,7 @@ function showAccountReservation(a){
         detailsStep.classList.remove('hidden');
         setTimeout(()=>detailsStep.scrollIntoView({behavior:'smooth',block:'start'}),120);
         $('#reservationHeading').textContent='';
-        $('#reservationSelectedSummary').innerHTML='<div class="rima-reservation-summary-top"><span class="rima-detail-confirm-title"><i aria-hidden="true">✦</i> تأكيد تفاصيل الحجز</span><span class="rima-summary-label">طريقة الحجز</span></div><strong class="rima-selected-method-name">'+method.label+'</strong><div class="rima-summary-meta"><span>'+(method.key==='diamonds'?'قيمة الحجز: <b>'+method.amount.toLocaleString('fr-MA')+' '+method.unit+'</b>':'حدد قيمة التعبئة من الخانة أسفله')+'</span></div>';
+        $('#reservationSelectedSummary').innerHTML='<div class="rima-reservation-summary-top"><span class="rima-summary-label">طريقة الحجز</span></div><strong class="rima-selected-method-name">'+method.label+'</strong><div class="rima-summary-meta"><span>'+(method.key==='diamonds'?'قيمة الحجز: <b>'+method.amount.toLocaleString('fr-MA')+' '+method.unit+'</b>':'حدد قيمة التعبئة من الخانة أسفله')+'</span></div>';
         const playerCard=$('#reservationPlayerCard');
         if(playerCard)playerCard.classList.toggle('hidden',method.key!=='diamonds');
         const rechargeDetails=$('#reservationRechargeDetails');
@@ -1123,7 +1123,7 @@ function showAccountReservation(a){
             $('#reservationRechargeAmount').disabled=!needsRecharge;
             if(needsRecharge){
                 const networkName=method.key==='inwi'?'Inwi':'Orange';
-                $('#reservationRechargeCode').placeholder='أدخل كود تعبئة '+networkName;
+                $('#reservationRechargeCode').placeholder='أدخل كود '+(method.key==='inwi'?'اينوي':'أورونج');
                 $('#reservationRechargeCodeLabel').innerHTML='كود تعبئة '+networkName+' <b class="required-star">*</b>';
                 const values=method.key==='inwi'?[10,20,30,50,100]:[10,20,50,100];
                 $('#reservationRechargeAmount').innerHTML=values.map(n=>'<option value="'+n+'">'+n+' DH</option>').join('');
@@ -1170,7 +1170,7 @@ function showAccountReservation(a){
         preview.innerHTML='';
         preview.classList.add('hidden');
         if(file&&['image/jpeg','image/png','image/webp'].includes(file.type)&&file.size<=8*1024*1024){
-            const image=document.createElement('img');image.alt='معاينة صورة إثبات الحجز';image.src=URL.createObjectURL(file);
+            const image=document.createElement('img');image.alt='معاينة صورة إثبات التعبئة';image.src=URL.createObjectURL(file);
             preview.appendChild(image);preview.classList.remove('hidden');
         }
     });
