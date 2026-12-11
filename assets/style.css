@@ -3692,3 +3692,189 @@ footer{background:var(--rima-card)!important;border-top:1px solid var(--rima-lin
 @media(prefers-reduced-motion:reduce){.hero-actions a,.about-card,.payment-card,.payment-hub-card,.category-picker-page .gender-choice-card{transition:none!important}}
 
 
+
+
+/* RIMA — clean, calm account purchase dialog */
+.modal:has(#accountOrder){
+  background:rgba(39,29,45,.48)!important;
+  backdrop-filter:blur(5px)!important;
+  padding:14px!important;
+}
+.modal-box:has(#accountOrder){
+  width:min(690px,calc(100vw - 28px))!important;
+  max-width:690px!important;
+  padding:clamp(20px,3vw,30px)!important;
+  background:#fff!important;
+  border:1px solid #eee3ed!important;
+  border-radius:23px!important;
+  color:#403448!important;
+  box-shadow:0 22px 65px rgba(53,37,60,.18)!important;
+}
+#accountOrder{color:#403448!important}
+#accountOrder .purchase-modal-head{
+  text-align:center!important;
+  margin:0 0 18px!important;
+  padding:2px 4px 16px!important;
+  border-bottom:1px solid #f0e8ef!important;
+}
+#accountOrder .purchase-kicker{
+  display:inline-block!important;
+  margin-bottom:7px!important;
+  color:#a66e96!important;
+  font-size:10px!important;
+  letter-spacing:.5px!important;
+}
+#accountOrder .purchase-modal-head h2{
+  margin:0 0 5px!important;
+  color:#44364b!important;
+  font-size:clamp(21px,3vw,26px)!important;
+  font-weight:900!important;
+  line-height:1.55!important;
+}
+#accountOrder .purchase-modal-head p{
+  margin:0!important;color:#807487!important;font-size:12px!important;line-height:1.8!important;
+}
+#accountOrder .purchase-steps{display:none!important}
+#accountOrder .purchase-layout{
+  display:flex!important;flex-direction:column!important;gap:13px!important;
+}
+#accountOrder .purchase-col{display:flex!important;flex-direction:column!important;gap:12px!important}
+#accountOrder .purchase-block,
+#accountOrder .player-id-panel,
+#accountOrder .proof-field{
+  padding:17px!important;
+  border:1px solid #eee5ee!important;
+  border-radius:16px!important;
+  background:#fff!important;
+  box-shadow:none!important;
+}
+#accountOrder .purchase-section-title{
+  display:flex!important;align-items:center!important;gap:9px!important;
+  margin:0 0 12px!important;color:#514258!important;
+  font-size:14px!important;font-weight:900!important;line-height:1.7!important;
+}
+#accountOrder .purchase-section-title>span{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:25px!important;height:25px!important;flex:0 0 25px!important;
+  border-radius:8px!important;background:#f8edf4!important;
+  color:#a56d94!important;font-size:10px!important;
+}
+#accountOrder .purchase-mini-hint{
+  margin:-5px 0 12px!important;color:#82768a!important;
+  font-size:11px!important;line-height:1.8!important;
+}
+#accountOrder .purchase-contact-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;
+}
+#accountOrder .field{min-width:0!important}
+#accountOrder .field>label,
+#accountOrder .field label{
+  display:block!important;margin:0 0 7px!important;
+  color:#51465a!important;font-size:12px!important;font-weight:800!important;
+}
+#accountOrder .field input,
+#accountOrder .field select,
+#accountOrder .field textarea,
+#accountOrder input:not([type=radio]):not([type=file]),
+#accountOrder select{
+  width:100%!important;min-width:0!important;min-height:46px!important;
+  padding:10px 12px!important;background:#fff!important;
+  border:1px solid #ded4e1!important;border-radius:11px!important;
+  color:#403448!important;font-family:inherit!important;font-size:13px!important;
+  box-shadow:none!important;outline:none!important;
+}
+#accountOrder input::placeholder{color:#9b90a0!important;opacity:1!important}
+#accountOrder .field input:focus,
+#accountOrder .field select:focus,
+#accountOrder input:not([type=radio]):focus,
+#accountOrder select:focus{
+  border-color:#bd9bc4!important;
+  box-shadow:0 0 0 3px rgba(189,155,196,.14)!important;
+}
+#accountOrder .purchase-choice-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;
+}
+#accountOrder .purchase-choice{
+  display:flex!important;align-items:center!important;gap:10px!important;
+  min-width:0!important;min-height:58px!important;padding:12px 13px!important;
+  border:1px solid #e9e0eb!important;border-radius:12px!important;
+  background:#fcfafd!important;color:#4c4054!important;
+  box-shadow:none!important;transition:border-color .15s ease,background .15s ease!important;
+}
+#accountOrder .purchase-choice input[type=radio]{
+  width:17px!important;height:17px!important;flex:0 0 17px!important;
+  margin:0!important;accent-color:#a77eb2!important;
+}
+#accountOrder .purchase-choice b{
+  display:block!important;color:#514258!important;font-size:12px!important;
+  font-weight:850!important;line-height:1.65!important;
+}
+#accountOrder .purchase-choice small{
+  display:block!important;margin-top:2px!important;color:#8a7c91!important;font-size:11px!important;
+}
+#accountOrder .purchase-choice:has(input:checked){
+  border-color:#bd9bc4!important;background:#f8f1f8!important;
+  box-shadow:inset 0 0 0 1px rgba(189,155,196,.15)!important;
+}
+#accountOrder .player-id-panel,
+#accountOrder .purchase-review-note{
+  background:#f9f5fa!important;border-color:#e9dfed!important;color:#5c4b64!important;
+}
+#accountOrder .player-id-heading b{color:#514258!important}
+#accountOrder .player-id-heading small,
+#accountOrder .player-id-panel p{color:#82758a!important}
+#accountOrder .player-copy-row{
+  background:#fff!important;border:1px solid #e7dce9!important;border-radius:11px!important;
+}
+#accountOrder .player-copy-row strong{color:#514258!important}
+#accountOrder .player-copy-row .btn{
+  background:#f4edf6!important;color:#745b7e!important;border:1px solid #e8dceb!important;
+}
+#accountOrder .proof-upload-card{
+  border:1px dashed #cdbbd2!important;border-radius:12px!important;
+  background:#fcfafd!important;color:#514258!important;
+}
+#accountOrder .proof-upload-copy strong{color:#514258!important}
+#accountOrder .proof-upload-copy small,
+#accountOrder .proof-hint{color:#85798d!important}
+#accountOrder .purchase-footer{
+  display:flex!important;flex-direction:column!important;gap:9px!important;
+  margin-top:14px!important;padding-top:15px!important;
+  border-top:1px solid #f0e8ef!important;
+}
+#accountOrder .purchase-submit{
+  width:100%!important;min-height:52px!important;border:0!important;
+  border-radius:13px!important;
+  background:linear-gradient(110deg,#d58fb5,#a58bc7)!important;
+  color:#fff!important;font-size:15px!important;font-weight:900!important;
+  box-shadow:0 6px 16px rgba(169,126,177,.18)!important;
+}
+#accountOrder .purchase-security{
+  margin:0!important;text-align:center!important;
+  color:#84798b!important;font-size:10px!important;line-height:1.8!important;
+}
+#accountOrder .purchase-review-note{font-size:11px!important;line-height:1.9!important}
+@media(max-width:600px){
+  .modal:has(#accountOrder){padding:7px!important;align-items:flex-start!important}
+  .modal-box:has(#accountOrder){
+    width:100%!important;max-width:520px!important;
+    max-height:calc(100dvh - 14px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;
+    padding:16px!important;border-radius:18px!important;
+    overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;
+  }
+  #accountOrder .purchase-modal-head{padding-bottom:12px!important;margin-bottom:12px!important}
+  #accountOrder .purchase-block,
+  #accountOrder .player-id-panel,
+  #accountOrder .proof-field{padding:13px!important;border-radius:13px!important}
+  #accountOrder .purchase-contact-grid{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+  #accountOrder .purchase-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  #accountOrder .purchase-choice{min-height:56px!important;padding:9px!important}
+  #accountOrder .purchase-choice b{font-size:11px!important}
+  #accountOrder .purchase-section-title{font-size:13px!important}
+  #accountOrder .purchase-footer{position:sticky!important;bottom:-1px!important;z-index:4;
+    margin:0 -2px -2px!important;padding:10px 2px calc(5px + env(safe-area-inset-bottom,0px))!important;
+    background:linear-gradient(180deg,rgba(255,255,255,.94),#fff 30%)!important}
+}
+@media(max-width:360px){
+  #accountOrder .purchase-choice-grid{grid-template-columns:minmax(0,1fr)!important}
+}
