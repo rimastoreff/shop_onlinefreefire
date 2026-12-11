@@ -1288,12 +1288,43 @@ async function submitAccountOrder(e,a){
     pendingPaymentMethod=null;
 
     openModal(`
-        <h2>تم إرسال الطلب بنجاح ✅</h2>
-        <p>رقم الطلب: <b>${esc(id)}</b></p>
-        <p class="muted">احتفظ برقم الطلب، ويمكنك متابعة حالته من الإشعارات.</p>
-        ${['diamonds','membership'].includes(selected)&&!proofUrl?'<div class="notice">لم ترفق صورة إثبات الشحن. تم استلام الطلب، لكن يُفضّل التواصل مع المتجر لتسهيل التحقق.</div>':''}
-        <button id="trackNow" class="primary-button">متابعة الطلب</button>
+        <section class="rima-order-success" dir="rtl">
+            <div class="rima-success-emblem" aria-hidden="true"><span>✓</span></div>
+            <span class="rima-success-kicker">RIMA STORE FF</span>
+            <h2>تم استلام طلبك بنجاح</h2>
+            <p class="rima-success-lead">شكراً لثقتك بنا. وصلنا طلبك وهو الآن في انتظار المراجعة.</p>
+            <div class="rima-success-status"><span class="rima-success-status-dot"></span> الطلب قيد المراجعة</div>
+            <div class="rima-success-order-box">
+                <span>رقم الطلب الخاص بك</span>
+                <div class="rima-success-order-number" dir="ltr">${esc(id)}</div>
+                <button type="button" id="copyOrderNumber" class="rima-copy-order">نسخ رقم الطلب <span aria-hidden="true">⧉</span></button>
+            </div>
+            <div class="rima-success-next-step">
+                <span class="rima-success-next-icon" aria-hidden="true">i</span>
+                <p>احتفظ برقم الطلب، ويمكنك الرجوع إليه لمتابعة حالة طلبك ومعرفة آخر المستجدات.</p>
+            </div>
+            ${['diamonds','membership'].includes(selected)&&!proofUrl?'<div class="rima-success-proof-note">لم تُرفق صورة إثبات الشحن. تم استلام طلبك، ويمكنك التواصل مع المتجر إذا احتجت إلى إضافة توضيح.</div>':''}
+            <button id="trackNow" class="primary-button rima-success-track">متابعة الطلب <span aria-hidden="true">←</span></button>
+            <p class="rima-success-footer">RIMA STORE FF · شكراً لاختيارك متجرنا</p>
+        </section>
     `);
+
+    $('#copyOrderNumber').onclick=async()=>{
+        const button=$('#copyOrderNumber');
+        try{
+            if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(String(id));
+            else{
+                const temp=document.createElement('textarea');
+                temp.value=String(id);temp.setAttribute('readonly','');
+                temp.style.position='fixed';temp.style.opacity='0';
+                document.body.appendChild(temp);temp.select();
+                const copied=document.execCommand('copy');temp.remove();
+                if(!copied)throw new Error('Copy failed');
+            }
+            button.innerHTML='تم نسخ رقم الطلب <span aria-hidden="true">✓</span>';
+            button.classList.add('is-copied');
+        }catch(error){toast('تعذر النسخ، يمكنك تحديد رقم الطلب ونسخه يدوياً');}
+    };
 
     $('#trackNow').onclick=()=>{
         closeModal();
