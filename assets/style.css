@@ -5469,3 +5469,17 @@ body.dark-mode .account-purchase-content .rima-purchase-heading p{color:#c9b5d1!
 }
 body.dark-mode .rima-scroll-hint{background:#382a42;color:#e4d3eb;border-color:#65516e}
 body.dark-mode .rima-scroll-hint span{background:#594263;color:#f3e8f7}
+
+
+/* V15.12 — mandatory colored auto-scroll guidance after payment choice */
+.rima-auto-scroll-notice{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;box-sizing:border-box;padding:11px 14px;margin:0 0 2px;border:1px solid #cdb2dc;border-radius:15px;background:linear-gradient(100deg,#f1e5f8 0%,#e8d8f2 48%,#f7eafa 100%);color:#674779;box-shadow:0 5px 16px rgba(126,83,147,.12);opacity:0;transform:translateY(7px);transition:opacity .35s ease,transform .35s ease;scroll-margin-top:12px}
+.rima-auto-scroll-notice.rima-auto-scroll-active{opacity:1;transform:translateY(0)}
+.rima-auto-scroll-notice>span:last-child{display:grid;gap:1px;text-align:center}
+.rima-auto-scroll-notice b{font-size:13px;font-weight:900;line-height:1.5}
+.rima-auto-scroll-notice small{font-size:10px;color:#80658d;line-height:1.5}
+.rima-auto-scroll-arrow{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:10px;background:#d8c0e5;color:#654078;font:900 22px/1 Arial,sans-serif;animation:rimaAutoArrow 1s ease-in-out infinite}
+@keyframes rimaAutoArrow{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+body.dark-mode .rima-auto-scroll-notice{background:linear-gradient(100deg,#44314f,#50385e,#44314f);border-color:#765b86;color:#f1e5f7}
+body.dark-mode .rima-auto-scroll-notice small{color:#d7c1e1}
+body.dark-mode .rima-auto-scroll-arrow{background:#684c78;color:#fff}
+@media(prefers-reduced-motion:reduce){.rima-auto-scroll-notice,.rima-auto-scroll-arrow{transition:none;animation:none}}
