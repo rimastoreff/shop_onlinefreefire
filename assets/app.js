@@ -985,6 +985,7 @@ function showAccountPurchase(a){
         const proofArea=$('#proofArea');
         const paymentInfo=$('#paymentInfo');
         const extraCol=$('.purchase-extra-col');
+        const purchaseFooter=$('.purchase-footer');
         const needsPlayerId=['diamonds','membership'].includes(v);
         const needsRecharge=['orange','inwi'].includes(v);
 
@@ -993,6 +994,7 @@ function showAccountPurchase(a){
             selectedChoice.classList.add('player-id-anchor');
             choiceGrid.prepend(selectedChoice);
         }
+        choiceGrid.classList.toggle('has-selection',!!selectedChoice);
 
         playerArea.classList.toggle('hidden',!needsPlayerId);
         playerArea.classList.remove('player-id-inline');
@@ -1001,8 +1003,8 @@ function showAccountPurchase(a){
         proofArea.classList.toggle('hidden',!needsPlayerId);
         paymentInfo.classList.toggle('hidden',!v);
 
+        // Put the related information directly underneath the selected payment option.
         if(selectedChoice&&needsPlayerId){
-            playerArea.classList.add('player-id-inline');
             selectedChoice.after(playerArea);
             playerArea.after(proofArea);
         }else{
@@ -1011,12 +1013,13 @@ function showAccountPurchase(a){
         }
 
         if(selectedChoice&&needsRecharge){
-            rechargeArea.classList.add('recharge-inline');
             selectedChoice.after(rechargeArea);
         }else{
             extraCol.prepend(rechargeArea);
         }
-        choiceGrid.after(paymentInfo);
+
+        // Keep the review note and final confirmation together at the bottom.
+        purchaseFooter.prepend(paymentInfo);
 
         if(needsRecharge&&!$('#rechargeRows').children.length){
             $('#rechargeRows').innerHTML=rechargeRow(0,v);
