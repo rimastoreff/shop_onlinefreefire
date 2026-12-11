@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="theme-color" content="#FAF6F9"><title>RIMA STORE FF</title><link rel="icon" type="image/png" href="assets/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/style.css?v=20261211-23"></head><body><div id="banner"></div>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="theme-color" content="#FAF6F9"><title>RIMA STORE FF</title><link rel="icon" type="image/png" href="assets/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/style.css?v=20261211-24"></head><body><div id="banner"></div>
 
 
 <header class="navbar">
@@ -205,4 +205,34 @@
     ];
     function loadApp(){
         var app = document.createElement('script');
-        app.src = 'assets/app.js?v=20261211-24
+        app.src = 'assets/app.js?v=20261211-25';
+        app.async = false;
+        app.onerror = function(){
+            var errorBox = document.createElement('div');
+            errorBox.setAttribute('role','alert');
+            errorBox.style.cssText = 'position:fixed;z-index:100000;bottom:16px;left:16px;right:16px;padding:14px 18px;border-radius:14px;background:#7b263d;color:#fff;text-align:center;font:700 14px Cairo,sans-serif';
+            errorBox.textContent = 'تعذر تشغيل المتجر. تحقق من الاتصال ثم حدّث الصفحة.';
+            document.body.appendChild(errorBox);
+        };
+        document.body.appendChild(app);
+    }
+    function loadSupabase(index){
+        if(window.supabase && typeof window.supabase.createClient === 'function'){
+            loadApp();
+            return;
+        }
+        if(index >= cdns.length){
+            loadApp();
+            return;
+        }
+        var library = document.createElement('script');
+        library.src = cdns[index];
+        library.async = true;
+        library.onload = loadApp;
+        library.onerror = function(){ loadSupabase(index + 1); };
+        document.head.appendChild(library);
+    }
+    loadSupabase(0);
+})();
+</script>
+</body></html>
