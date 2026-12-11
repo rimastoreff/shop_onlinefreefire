@@ -7606,3 +7606,24 @@ body.dark-mode .rima-proof-confirm-no{background:#39313f;border-color:#65576d;co
  .rima-proof-confirm-actions button{min-height:47px;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.rima-proof-confirm-card{animation:none}.rima-proof-confirm-overlay{transition:none}}
+
+
+/* V21.20 — visually hide native file controls; keep the custom upload label clickable */
+.proof-upload-card .proof-file-input,
+.reserve-proof-upload .proof-file-input{
+ position:absolute!important;
+ width:1px!important;height:1px!important;
+ padding:0!important;margin:-1px!important;
+ overflow:hidden!important;
+ clip:rect(0,0,0,0)!important;
+ clip-path:inset(50%)!important;
+ white-space:nowrap!important;
+ border:0!important;
+ opacity:0!important;
+ pointer-events:none!important;
+}
+.proof-upload-card .proof-upload-action,
+.reserve-proof-upload .proof-upload-action{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ min-height:42px!important;box-sizing:border-box!important;
+}
