@@ -940,7 +940,7 @@ function showAccountPurchase(a){
         const legacyEnabled=!Object.prototype.hasOwnProperty.call(o,k)&&!Object.keys(o).length
             &&((k==='orange'&&Number(a.price_orange||a.price)>0)||(k==='inwi'&&Number(a.price_inwi||a.price)>0));
         if(c.enabled!==true&&!legacyEnabled)continue;
-        const label=k==='orange'?'🟠 Orange المغرب':k==='inwi'?'🔴 Inwi المغرب'
+        const label=k==='orange'?'🍋 Orange':k==='inwi'?'🍇 Inwi'
             :k==='diamonds'?'💎 شحن '+Number(c.quantity||0).toLocaleString('fr-MA')+' جوهرة'
             :'👑 عضوية '+(c.quantity||1)+' '+(c.period==='monthly'?'شهرية':'أسبوعية');
         const price=Number(c.price||((k==='orange'?a.price_orange:k==='inwi'?a.price_inwi:a.price)||0));
@@ -949,15 +949,15 @@ function showAccountPurchase(a){
     }
     const playerId=String(a.player_id||a.target_player_id||'1455230212');
     openPurchasePage(
-        '<div class="purchase-modal-head rima-purchase-heading"><span class="purchase-kicker">RIMA STORE FF · طلب جديد</span><h2>إتمام الطلب</h2><p>'+esc(a.title)+'</p><div class="rima-order-account-chip"><span>الحساب المختار</span><strong>'+esc(a.title)+'</strong></div></div>'
+        '<div class="purchase-modal-head rima-purchase-heading"><h2>اختر طريقة الشراء</h2></div>'
         +'<form id="accountOrder" aria-label="نموذج شراء الحساب" data-player-id="'+esc(playerId)+'">'
-        +'<section id="purchaseMethodStep" class="purchase-block rima-method-step"><h3 class="purchase-section-title"><span>01</span> اختر طريقة الشراء</h3><p class="purchase-mini-hint">اختَر الطريقة المناسبة، وستظهر لك معلوماتها في الخطوة التالية.</p><div class="purchase-choice-grid rima-method-grid">'+(choices||'<p class="muted">لا توجد طرق شراء مفعّلة لهذا الحساب حالياً.</p>')+'</div>'
+        +'<section id="purchaseMethodStep" class="purchase-block rima-method-step"><p class="purchase-mini-hint">اختَر الطريقة المناسبة للمتابعة.</p><div class="purchase-choice-grid rima-method-grid">'+(choices||'<p class="muted">لا توجد طرق شراء مفعّلة لهذا الحساب حالياً.</p>')+'</div>'
         +(!choices?'<div class="notice">يمكنك الرجوع واختيار حساب آخر.</div>':'')+'</section>'
-        +'<section id="purchaseDetailsStep" class="rima-purchase-details-step hidden"><div class="rima-selected-summary"><div id="selectedPurchaseSummary"></div><button type="button" id="changePurchaseMethod" class="rima-change-method">← تغيير طريقة الشراء</button></div>'
-        +'<div id="playerArea" class="purchase-block rima-player-card hidden"><div class="player-id-heading"><span class="player-id-icon">🎮</span><span><b>الحساب الذي سيتم شحنه</b><small>تأكد من معرّف اللاعب قبل إرسال الطلب</small></span></div><div class="player-copy-row"><strong dir="ltr">'+esc(playerId)+'</strong><button type="button" class="btn ghost" id="copyPlayer"><span aria-hidden="true">⧉</span> نسخ ID</button></div><div class="rima-quantity-summary" id="rimaQuantitySummary"></div></div>'
+        +'<section id="purchaseDetailsStep" class="rima-purchase-details-step hidden"><div class="rima-details-top"><button type="button" id="changePurchaseMethod" class="rima-back-arrow" aria-label="الرجوع">←</button><div class="purchase-block purchase-contact-block"><h3 class="purchase-section-title">معلومات التواصل</h3><div class="purchase-contact-grid"><div class="field"><label>طريقة التواصل <b class="required-star">*</b></label><select name="contactType" required><option value="instagram">📸 Instagram</option><option value="whatsapp">🟢 WhatsApp</option></select></div><div class="field"><label id="contactLabel">اسم المستخدم على Instagram <b class="required-star">*</b></label><input name="contact" maxlength="100" placeholder="@username" required></div></div></div></div><div class="rima-selected-summary"><div id="selectedPurchaseSummary"></div></div>'
+        +'<div id="playerArea" class="purchase-block rima-player-card hidden"><div class="player-id-heading"><span><b>الحساب الذي سيتم شحنه</b><small>تأكد من معرّف اللاعب قبل إرسال الطلب</small></span></div><div class="player-copy-row"><strong dir="ltr">'+esc(playerId)+'</strong><button type="button" class="btn ghost" id="copyPlayer"><span aria-hidden="true">⧉</span> نسخ ID</button></div><div class="rima-quantity-summary" id="rimaQuantitySummary"></div></div>'
         +'<div id="rechargeArea" class="purchase-block hidden"><h3 class="purchase-section-title"><span>02</span> معلومات التعبئة</h3><p class="purchase-mini-hint">أدخل كود التعبئة الصحيح وحدد قيمته. تأكد من صحة الكود قبل إرسال الطلب.</p><div class="rima-code-warning">تنبيه: يجب أن يكون كود التعبئة صحيحاً وكاملاً ومطابقاً للشبكة المختارة حتى نتمكن من معالجة طلبك.</div><div id="rechargeRows"></div><button type="button" class="secondary-button" id="addRecharge">＋ إضافة كود آخر</button></div>'
         +'<div id="proofArea" class="field hidden proof-field"><label class="proof-field-title">إثبات الشحن <small class="optional-mark">اختياري</small></label><label class="proof-upload-card" for="accountProofInput"><span class="proof-upload-icon" aria-hidden="true">↥</span><span class="proof-upload-copy"><strong id="proofFileName">أرفق صورة إثبات الشحن</strong><small>JPG أو PNG أو WEBP · حتى 8MB</small></span><span class="proof-upload-action">اختيار صورة</span><input id="accountProofInput" class="proof-file-input" name="proof" type="file" accept="image/jpeg,image/png,image/webp"></label><p class="proof-hint">إرفاق الصورة اختياري، ويساعد الإدارة على التحقق من عملية الشحن.</p></div>'
-        +'<div class="purchase-block purchase-contact-block"><h3 class="purchase-section-title"><span>03</span> معلومات التواصل</h3><div class="purchase-contact-grid"><div class="field"><label>طريقة التواصل <b class="required-star">*</b></label><select name="contactType" required><option value="instagram">📸 Instagram</option><option value="whatsapp">🟢 WhatsApp</option></select></div><div class="field"><label id="contactLabel">اسم المستخدم على Instagram <b class="required-star">*</b></label><input name="contact" maxlength="100" placeholder="@username" required></div></div></div>'
+        +
         +'<div id="paymentInfo" class="notice purchase-review-note">راجع معلوماتك جيداً قبل تأكيد الطلب. لا ترسل كلمة مرور حسابك.</div><div class="purchase-footer"><button class="primary-button purchase-submit" type="submit">تأكيد وإرسال الطلب ✦</button><p class="muted purchase-security">لن نطلب منك كلمة مرور حساب Free Fire أو بيانات بطاقتك.</p></div></section></form>'
     );
     const form=$('#accountOrder');
@@ -979,9 +979,9 @@ function showAccountPurchase(a){
         const quantity=Number(cfg.quantity||(selected==='diamonds'?0:1));
         const price=Number(cfg.price||((selected==='orange'?a.price_orange:selected==='inwi'?a.price_inwi:a.price)||0));
         const currency=cfg.currency||a.currency||'DH';
-        const methodLabel=selected==='orange'?'Orange المغرب':selected==='inwi'?'Inwi المغرب':selected==='diamonds'?'شحن الجواهر':'العضوية';
+        const methodLabel=selected==='orange'?'🍋 Orange':selected==='inwi'?'🍇 Inwi':selected==='diamonds'?'شحن الجواهر':'العضوية';
         const quantityLabel=selected==='diamonds'?quantity.toLocaleString('fr-MA')+' جوهرة':selected==='membership'?quantity+' عضوية '+(cfg.period==='monthly'?'شهرية':'أسبوعية'):'';
-        $('#selectedPurchaseSummary').innerHTML='<span class="rima-summary-label">طريقة الشراء المختارة</span><strong>'+methodLabel+'</strong><div class="rima-summary-meta">'
+        $('#selectedPurchaseSummary').innerHTML='<span class="rima-summary-label">الخدمة المطلوبة</span><strong>'+methodLabel+'</strong><div class="rima-summary-meta">
             +(quantityLabel?'<span>الكمية المطلوبة: <b>'+quantityLabel+'</b></span>':'')
             +'<span>المبلغ: <b>'+(price>0?money(price,currency):'حسب الاتفاق')+'</b></span></div>';
         $('#rimaQuantitySummary').textContent=quantityLabel?'الكمية المطلوبة: '+quantityLabel:'';
