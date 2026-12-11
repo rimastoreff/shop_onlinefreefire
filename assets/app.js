@@ -115,12 +115,14 @@ async function ensureProfileGender(){
                 </form>
             </section>
         `);
+        lockRegistrationModal();
         $('#genderForm').onsubmit=e=>{
             e.preventDefault();
             const gender=e.currentTarget.elements.namedItem('gender')?.value;
             if(!['boy','girl'].includes(gender))return;
             profile={...profile,gender};
             safeStorage.setItem(profileKey,JSON.stringify(profile));
+            unlockRegistrationModal();
             closeModal();
             resolve();
         };
@@ -155,13 +157,40 @@ function openModal(html){
         console.error('Modal elements are missing.');
         return;
     }
+    modal.removeAttribute('data-required-registration');
+    const closeButton=$('#closeModal');
+    if(closeButton)closeButton.hidden=false;
     content.innerHTML=html;
     modal.classList.remove('hidden');
 }
 
-function closeModal(){
-    $('#modal')?.classList.add('hidden');
+function lockRegistrationModal(){
+    const modal=$('#modal');
+    if(!modal)return;
+    modal.setAttribute('data-required-registration','true');
+    const closeButton=$('#closeModal');
+    if(closeButton)closeButton.hidden=true;
 }
+
+function unlockRegistrationModal(){
+    const modal=$('#modal');
+    if(modal)modal.removeAttribute('data-required-registration');
+    const closeButton=$('#closeModal');
+    if(closeButton)closeButton.hidden=false;
+}
+
+function closeModal(){
+    const modal=$('#modal');
+    if(modal?.getAttribute('data-required-registration')==='true')return;
+    modal?.classList.add('hidden');
+}
+
+document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&$('#modal')?.getAttribute('data-required-registration')==='true'){
+        event.preventDefault();
+        event.stopPropagation();
+    }
+});
 
 $('#closeModal')?.addEventListener('click',closeModal);
 $('#modal')?.addEventListener('click',event=>{
@@ -318,6 +347,7 @@ function showRegister(){
             </form>
         </section>
     `);
+    lockRegistrationModal();
     $('#registerForm').onsubmit=register;
     $('#storeCustomerName')?.focus();
 }
@@ -344,7 +374,10 @@ async function register(e){
         });
 
         if(error||!(data===true||data?.registered===true)){
-            toast(error?.message?.toLowerCase().includes('duplicate')?'هذا الاسم مستعمل بالفعل.':'تعذر إنشاء الحساب. حاول مجدداً.');
+            const errorText=String(error?.message||'').toLowerCase();
+            const duplicateName=error?.code==='23505'||errorText.includes('duplicate')||errorText.includes('unique')||data===false;
+            toast(duplicateName?'هذا الاسم مستعمل بالفعل، المرجو اختيار اسم آخر.':'تعذر إنشاء الحساب. حاول مجدداً.');
+            $('#storeCustomerName')?.focus();
             return;
         }
 
@@ -375,6 +408,7 @@ async function register(e){
             `;
             await new Promise(resolve=>setTimeout(resolve,1450));
         }
+        unlockRegistrationModal();
         closeModal();
         markWelcomeShownThisSession();
         showWelcome(name, true, gender);
