@@ -1954,3 +1954,152 @@ a,button,[role="button"],input[type="submit"]{
     .category-picker-page .gender-choice-card,
     .category-picker-page .gender-choice-card .account-explore-button{transition:none!important}
 }
+
+
+/* V15.6 — compact premium account catalogue */
+.section:has(#categoryCards){
+    max-width:1180px;
+    margin-inline:auto;
+    padding-top:26px;
+}
+.section:has(#categoryCards)>h1{
+    position:relative;
+    width:fit-content;
+    max-width:100%;
+    margin:18px 0 24px;
+    padding:0 0 12px;
+    color:var(--purple-dark);
+    font-size:clamp(23px,3vw,31px);
+    font-weight:1000;
+}
+.section:has(#categoryCards)>h1:after{
+    content:"";
+    position:absolute;
+    right:0;
+    bottom:0;
+    width:72px;
+    height:4px;
+    border-radius:10px;
+    background:linear-gradient(90deg,#d99cbd,#a18acc);
+}
+#categoryCards.dynamic-account-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:stretch;
+    gap:20px;
+    margin-top:18px;
+}
+#categoryCards .account-showcase-card{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    padding:0;
+    border:1px solid #e8ddec;
+    border-radius:23px;
+    background:linear-gradient(160deg,#fff 0%,#fcf9fd 100%);
+    box-shadow:0 12px 32px rgba(65,43,78,.08);
+}
+#categoryCards .account-showcase-card:hover{
+    transform:translateY(-5px);
+    border-color:#cbb0d8;
+    box-shadow:0 20px 42px rgba(65,43,78,.14);
+}
+#categoryCards .account-showcase-card>img,
+#categoryCards .account-showcase-card>.account-card-placeholder{
+    width:100%;
+    height:190px;
+    flex:0 0 190px;
+    margin:0;
+    border-radius:0;
+    object-fit:cover;
+    background:linear-gradient(140deg,#f5eaf6,#e9e4f4);
+}
+#categoryCards .account-card-body{
+    display:flex;
+    flex:1;
+    flex-direction:column;
+    gap:9px;
+    padding:15px;
+}
+#categoryCards .account-card-top{
+    align-items:flex-start;
+    min-height:30px;
+}
+#categoryCards .account-card-top h3{
+    color:#352541;
+    font-size:17px;
+    line-height:1.6;
+    font-weight:950;
+}
+#categoryCards .account-card-price{
+    margin:0;
+    padding:10px 12px;
+    border:1px solid #eaddec;
+    border-radius:13px;
+    background:linear-gradient(110deg,#fff7fb,#f3effa);
+}
+#categoryCards .account-card-price strong{
+    color:#93662f;
+    font-size:18px;
+    white-space:nowrap;
+}
+#categoryCards .account-card-features{
+    gap:6px;
+    margin:0;
+}
+#categoryCards .account-card-features span{
+    padding:5px 8px;
+    border:1px solid #eee5f2;
+    border-radius:9px;
+    background:#f7f2f9;
+    color:#725b82;
+    font-size:10px;
+}
+#categoryCards .account-card-body>p{
+    display:-webkit-box;
+    overflow:hidden;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+    min-height:38px;
+    margin:0;
+    color:#807487;
+    font-size:12px;
+    line-height:1.7;
+}
+#categoryCards .account-card-body>.primary-button{
+    width:100%;
+    margin-top:auto;
+    padding:11px 9px;
+    border-radius:12px;
+    font-size:12px;
+    font-weight:900;
+}
+#categoryCards .discount-ribbon{align-self:flex-start}
+@media(max-width:900px){
+    #categoryCards.dynamic-account-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+}
+@media(max-width:560px){
+    #categoryCards.dynamic-account-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    #categoryCards .account-showcase-card{border-radius:17px}
+    #categoryCards .account-showcase-card>img,
+    #categoryCards .account-showcase-card>.account-card-placeholder{
+        height:125px;
+        flex-basis:125px;
+    }
+    #categoryCards .account-card-body{gap:7px;padding:10px}
+    #categoryCards .account-card-top{display:block;min-height:0}
+    #categoryCards .account-card-top h3{font-size:13px;line-height:1.5}
+    #categoryCards .account-card-top .tag{display:inline-flex;margin-top:4px;font-size:9px}
+    #categoryCards .account-card-price{display:block;padding:8px}
+    #categoryCards .account-card-price span{display:block;font-size:9px}
+    #categoryCards .account-card-price strong{display:block;margin-top:3px;font-size:15px}
+    #categoryCards .account-card-features{gap:4px}
+    #categoryCards .account-card-features span{padding:4px 6px;font-size:9px}
+    #categoryCards .account-card-body>p{min-height:0;font-size:10px;line-height:1.55}
+    #categoryCards .account-card-body>.primary-button{padding:9px 5px;font-size:10px;line-height:1.5}
+    #categoryCards .discount-ribbon{font-size:9px;padding:4px 7px}
+}
+@media(max-width:350px){
+    #categoryCards.dynamic-account-grid{grid-template-columns:1fr}
+    #categoryCards .account-showcase-card>img,
+    #categoryCards .account-showcase-card>.account-card-placeholder{height:170px;flex-basis:170px}
+}
