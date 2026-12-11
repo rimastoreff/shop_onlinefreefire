@@ -1587,6 +1587,15 @@ async function loadNotifications(){
         return tb-ta;
     });
 
+    // Opening the notification center acknowledges everything currently displayed.
+    // Keep the original unread snapshot for this visit so "جديد" remains visible
+    // until the customer leaves and opens the center again.
+    items.forEach(item=>{
+        if(item.kind==='announcement')markAnnouncementSeen(item.id);
+        else markCustomerNotificationSeen(item.id);
+    });
+    refreshNotifications();
+
     const renderItem=n=>{
         const unread=!n.is_read;
         const label=unread?'<span class="notification-new"><i aria-hidden="true"></i> جديد</span>':'<span class="notification-read-label">✓ تم الاطلاع</span>';
