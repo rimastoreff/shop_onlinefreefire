@@ -71,6 +71,21 @@ function showKissMessage(messageOverride){
     clearTimeout(window.rimaKissTimer);
     window.rimaKissTimer=setTimeout(()=>notice.classList.remove('rima-kiss-show'),3200);
 }
+function ensureKissCornerButton(){
+    let button=$('#rimaKissCornerButton');
+    if(button)return button;
+    button=document.createElement('button');
+    button.id='rimaKissCornerButton';
+    button.className='rima-kiss-corner-button';
+    button.type='button';
+    button.textContent='🫣';
+    button.setAttribute('aria-label','اضغط لعرض رسالة الترحيب');
+    button.title='رسالة صغيرة لك';
+    button.addEventListener('click',()=>showKissMessage());
+    document.body.appendChild(button);
+    return button;
+}
+
 function showWelcome(name,isFirstVisit=false,gender=''){
     const previous=$('#rimaWelcomeToast');
     if(previous)previous.remove();
@@ -254,8 +269,16 @@ async function checkAccess(){
     const app=$('#app');
     const banner=$('#banner');
 
-    // Fail closed: missing page elements or a failed server check must not grant access.
-    if(!app||!banner){
+    // A temporary Supabase/CDN outage must not disable ordinary storefront navigation.
+    // Database-backed actions still handle their own connection errors and RLS remains enforced.
+    if(!db){
+        document.body.classList.remove('access-blocked');
+        app?.classList.remove('hidden');
+        if(banner)banner.innerHTML='';
+        return true;
+    }
+
+    if(!app){
         console.error('Access verification failed: #app or #banner is missing.');
         document.body.classList.add('access-blocked');
         return false;
@@ -308,20 +331,18 @@ async function checkAccess(){
         return true;
 
     }catch(error){
-        // A temporary network/API failure must never erase the public homepage.
-        // Keep the public landing page visible; protected routes retry access checks.
-        console.warn('Temporary access verification failure; keeping the public page visible:',error);
+        // Keep navigation responsive during a temporary API failure.
+        // Sensitive customer actions still require successful database operations.
+        console.warn('Temporary access verification failure; keeping storefront navigation available:',error);
         document.body.classList.remove('access-blocked');
         app.classList.remove('hidden');
-        // Do not display a technical connection banner over the storefront.
-        // Keep the public homepage visible; restricted routes remain protected
-        // because route() checks access again before loading customer data.
         if(banner)banner.innerHTML='';
-        return false;
+        return true;
     }
 }
 
 async function loadAppearance(){
+    if(!db)return;
     try{
         const {data,error}=await db.from('store_site_appearance')
             .select('background_mode,background_color,background_color_2')
@@ -1644,8 +1665,12 @@ if(notificationBtn){
             showRegister();
             return;
         }
+        location.hash='#notifications';
     });
 }
+
+// Restore the floating greeting emoji on every storefront page.
+ensureKissCornerButton();
 
 // Reveal animation is opt-in: if this script or its dependencies fail, the page stays visible.
 document.documentElement.classList.add('js-reveal');
@@ -1683,7 +1708,7 @@ window.addEventListener('hashchange',route);
 Promise.all([
     loadAppearance(),
     (async()=>{
-        if(profile?.token){
+        if(db&&profile?.token){
             const linked=await db.rpc('register_store_customer_device_v1',{
                 p_customer_token:getToken(),
                 p_device_id:deviceId
