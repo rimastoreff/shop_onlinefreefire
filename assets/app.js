@@ -179,7 +179,6 @@ function showWelcome(name,isFirstVisit=false,gender=''){
             <span class="rima-welcome-divider"><i>✦</i></span>
             <div class="rima-welcome-greeting-row">
                 <strong class="rima-welcome-title"></strong>
-                <button class="rima-welcome-kiss-button" type="button">اضغط هنا 💋</button>
             </div>
             <span class="rima-welcome-name"></span>
             <small class="rima-welcome-subtitle"></small>
@@ -196,7 +195,6 @@ function showWelcome(name,isFirstVisit=false,gender=''){
         setTimeout(()=>el.remove(),360);
     };
     el.querySelector('.rima-welcome-close').addEventListener('click',close);
-    el.querySelector('.rima-welcome-kiss-button').addEventListener('click',showKissMessage);
     window.rimaWelcomeTimer=setTimeout(close,7000);
 }
 function welcomeSessionKey(){
