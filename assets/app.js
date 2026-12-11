@@ -53,23 +53,95 @@ function toast(msg){
     window.toastTimer=setTimeout(()=>{t.style.display='none'},3500);
 }
 
+let rimaKissClickCount=0;
+
+function showKissSurprise(){
+    const previous=$('#rimaKissSurpriseOverlay');
+    if(previous)previous.remove();
+    clearTimeout(window.rimaKissSurpriseTimer);
+    const overlay=document.createElement('section');
+    overlay.id='rimaKissSurpriseOverlay';
+    overlay.className='rima-welcome-overlay';
+    overlay.setAttribute('role','dialog');
+    overlay.setAttribute('aria-modal','true');
+    overlay.setAttribute('aria-live','polite');
+    overlay.setAttribute('dir','rtl');
+    overlay.innerHTML=`
+        <div class="rima-welcome-card">
+            <button class="rima-welcome-close" type="button" aria-label="إغلاق المفاجأة">×</button>
+            <div class="rima-welcome-orbit rima-welcome-orbit-one"></div>
+            <div class="rima-welcome-orbit rima-welcome-orbit-two"></div>
+            <div class="rima-welcome-emblem" aria-hidden="true"><span>👻</span><i>✦</i></div>
+            <span class="rima-welcome-kicker">RIMA STORE FF</span>
+            <strong class="rima-welcome-brand">SURPRISE ✦</strong>
+            <span class="rima-welcome-divider"><i>✦</i></span>
+            <strong class="rima-welcome-title">بووووووه 👻</strong>
+            <span class="rima-welcome-name">روح اشتري حساب الحين 🙂</span>
+            <small class="rima-welcome-subtitle">نورت المتجر، لا تنسى تشوف الحسابات المتوفرة!</small>
+            <span class="rima-welcome-bottom-mark" aria-hidden="true">✧　✦　✧</span>
+            <span class="rima-welcome-progress" aria-hidden="true"></span>
+        </div>`;
+    document.body.appendChild(overlay);
+    const close=()=>{
+        clearTimeout(window.rimaKissSurpriseTimer);
+        overlay.classList.add('rima-welcome-leaving');
+        setTimeout(()=>overlay.remove(),360);
+    };
+    overlay.querySelector('.rima-welcome-close').addEventListener('click',close);
+    window.rimaKissSurpriseTimer=setTimeout(close,5200);
+}
+
 function showKissMessage(messageOverride){
-    const message=messageOverride||(profile?.gender==='girl'?'موااااح خدي قبلة حبيبتي 💋':'موااااح خد قبلة اسطورتي 💋');
-    let notice=$('#rimaKissNotice');
-    if(!notice){
-        notice=document.createElement('div');
-        notice.id='rimaKissNotice';
-        notice.className='rima-kiss-notice';
-        notice.setAttribute('role','status');
-        notice.setAttribute('aria-live','polite');
-        document.body.appendChild(notice);
+    if(messageOverride){
+        let notice=$('#rimaKissNotice');
+        if(!notice){
+            notice=document.createElement('div');
+            notice.id='rimaKissNotice';
+            notice.className='rima-kiss-notice';
+            notice.setAttribute('role','status');
+            notice.setAttribute('aria-live','polite');
+            document.body.appendChild(notice);
+        }
+        notice.textContent=messageOverride;
+        notice.classList.remove('rima-kiss-show');
+        void notice.offsetWidth;
+        notice.classList.add('rima-kiss-show');
+        clearTimeout(window.rimaKissTimer);
+        window.rimaKissTimer=setTimeout(()=>notice.classList.remove('rima-kiss-show'),3200);
+        return;
     }
-    notice.textContent=message;
-    notice.classList.remove('rima-kiss-show');
-    void notice.offsetWidth;
-    notice.classList.add('rima-kiss-show');
-    clearTimeout(window.rimaKissTimer);
-    window.rimaKissTimer=setTimeout(()=>notice.classList.remove('rima-kiss-show'),3200);
+
+    rimaKissClickCount++;
+    const girl=profile?.gender==='girl';
+    const messages=[
+        girl?'ماذا تريد يا حبيبتي 🥰 (اضغطي مرة ثانية)':'ماذا تريد يا أسطورتي 🥰 (اضغط مرة ثانية)',
+        girl?'همممم ايش بدك حبي 🙃؟؟ (اضغطي مرة ثالثة)':'همممم ايش بدك 🙃؟؟ (اضغط مرة ثالثة)',
+        'راح أخيفك في المرة القادمة 😒 (اضغط مرة أخرى)'
+    ];
+
+    if(rimaKissClickCount<=3){
+        let notice=$('#rimaKissNotice');
+        if(!notice){
+            notice=document.createElement('div');
+            notice.id='rimaKissNotice';
+            notice.className='rima-kiss-notice';
+            notice.setAttribute('role','status');
+            notice.setAttribute('aria-live','polite');
+            document.body.appendChild(notice);
+        }
+        notice.textContent=messages[rimaKissClickCount-1];
+        notice.classList.remove('rima-kiss-show');
+        void notice.offsetWidth;
+        notice.classList.add('rima-kiss-show');
+        clearTimeout(window.rimaKissTimer);
+        window.rimaKissTimer=setTimeout(()=>notice.classList.remove('rima-kiss-show'),3600);
+        return;
+    }
+
+    rimaKissClickCount=0;
+    const notice=$('#rimaKissNotice');
+    if(notice)notice.classList.remove('rima-kiss-show');
+    showKissSurprise();
 }
 function ensureKissCornerButton(){
     let button=$('#rimaKissCornerButton');
