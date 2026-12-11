@@ -6996,3 +6996,44 @@ body.dark-mode .rima-header-sparkle{
     width:22px!important;height:22px!important;
   }
 }
+
+
+/* V21.13 — fresh soft-green sparkle tile, precisely centered */
+.nav-center-actions>.rima-kiss-inline-button{
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  line-height:0!important;
+  background:linear-gradient(145deg,#f2fff6 0%,#dcf5e5 100%)!important;
+  border:1px solid #9bcfac!important;
+  box-shadow:0 3px 10px rgba(48,132,79,.14),inset 0 1px 0 rgba(255,255,255,.95)!important;
+}
+.nav-center-actions>.rima-kiss-inline-button>.rima-header-sparkle{
+  display:block!important;
+  width:25px!important;height:25px!important;
+  margin:0!important;padding:0!important;
+  place-self:center!important;
+  transform:none!important;
+  fill:rgba(91,177,119,.20)!important;
+  stroke:#318653!important;
+  stroke-width:1.65!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+body.dark-mode .nav-center-actions>.rima-kiss-inline-button{
+  background:linear-gradient(145deg,#203d2d,#294b37)!important;
+  border-color:#4f9367!important;
+}
+body.dark-mode .nav-center-actions>.rima-kiss-inline-button>.rima-header-sparkle{
+  fill:rgba(130,215,157,.18)!important;stroke:#9ce0ae!important;
+}
+@media(max-width:760px){
+  .nav-center-actions>.rima-kiss-inline-button>.rima-header-sparkle{
+    width:23px!important;height:23px!important;
+  }
+}
+@media(max-width:390px){
+  .nav-center-actions>.rima-kiss-inline-button>.rima-header-sparkle{
+    width:22px!important;height:22px!important;
+  }
+}
