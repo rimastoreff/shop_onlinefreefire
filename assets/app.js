@@ -1223,24 +1223,24 @@ function showAccountReservation(a){
     openPurchasePage(
         '<div class="purchase-modal-head rima-purchase-heading"><div class="rima-heading-main"><h2 id="reservationHeading">اختر طريقة الحجز</h2></div></div>'+
         '<form id="accountReservationForm" class="rima-reservation-luxury-flow" aria-label="نموذج حجز الحساب">'+
-        '<section id="reservationMethodStep" class="purchase-block">'+
-        '<div class="reserve-account-summary"><span>الحساب المطلوب</span><strong>'+esc(a.title)+'</strong></div>'+
-        '<p class="purchase-mini-hint">اختر طريقة الحجز التي تناسبك. العضويات غير متاحة ضمن الحجز.</p>'+
+        '<section id="reservationMethodStep" class="purchase-block rima-method-step">'+
+        
+        '<p class="purchase-mini-hint">اختر طريقة الحجز المناسبة. ستظهر لك تفاصيل الحجز بعد الاختيار.</p>'+
         '<div class="purchase-choice-grid rima-method-grid">'+choices+'</div></section>'+
-        '<section id="reservationDetailsStep" class="purchase-block hidden">'+
-        '<div class="rima-reservation-step-controls"><button type="button" id="reservationBack" class="rima-back-arrow" aria-label="الرجوع">← <span>رجوع</span></button><button type="button" id="reservationScrollDown" class="rima-reservation-scroll-down" aria-label="التمرير إلى الأسفل"><span>↓</span> انزل للتفاصيل</button></div>'+
-        '<div id="reservationPlayerCard" class="reserve-player-card reserve-player-card-copy hidden"><div class="reserve-player-heading"><small>معرّف الحساب داخل اللعبة</small><span>Player ID</span></div><div class="reserve-player-copy-row"><strong dir="ltr">'+esc(playerId)+'</strong><button type="button" id="copyReservationPlayer" class="reserve-copy-button"><span aria-hidden="true">⧉</span> نسخ ID</button></div><small class="reserve-player-note">خاص بحجز الجواهر فقط. اضغط على «نسخ ID» لنسخ المعرّف بسهولة.</small></div>'+
+        '<section id="reservationDetailsStep" class="rima-purchase-details-step hidden">'+
+        '<div class="rima-details-top"><button type="button" id="reservationBack" class="rima-back-arrow" aria-label="الرجوع">← <span>تغيير طريقة الحجز</span></button><h3 class="purchase-section-title">أكمل بيانات الحجز</h3></div>'+
+        '<div id="reservationPlayerCard" class="purchase-block rima-player-card hidden"><div class="player-id-heading"><span><b>الحساب الذي ستُشحن فيه</b><small>معرّف اللاعب داخل اللعبة · Player ID</small></span></div><div class="player-copy-row"><strong dir="ltr">'+esc(playerId)+'</strong><button type="button" class="btn ghost" id="copyReservationPlayer"><span aria-hidden="true">⧉</span> نسخ ID</button></div><p class="purchase-mini-hint">تأكد من المعرّف قبل إرسال طلب الحجز.</p></div>'+
         '<div id="reservationSelectedSummary" class="rima-selected-summary"></div>'+
-         '<div id="reservationRechargeDetails" class="purchase-block reserve-recharge-details hidden"><div class="field"><label id="reservationRechargeCodeLabel" for="reservationRechargeCode">كود التعبئة <b class="required-star">*</b></label><input id="reservationRechargeCode" inputmode="numeric" autocomplete="off" maxlength="40" pattern="[0-9]{4,40}" placeholder="أدخل كود التعبئة" dir="ltr" required></div><div class="field"><label for="reservationRechargeAmount">قيمة التعبئة <b class="required-star">*</b></label><select id="reservationRechargeAmount" required></select></div><p class="proof-hint">اختر القيمة المطابقة للكود الذي أدخلته.</p></div>' +
-        '<div class="field proof-field reserve-proof-field"><label class="proof-field-title">صورة إثبات تعبئة <small class="optional-mark">اختيارية</small></label>'+
+         '<div id="reservationRechargeDetails" class="purchase-block rima-purchase-recharge-panel hidden"><h3 class="purchase-section-title"><span>02</span> معلومات التعبئة</h3><p class="purchase-mini-hint">الخانات المعلّمة بـ * إجبارية. أدخل كود التعبئة وحدد القيمة المطابقة له.</p><div class="rima-code-warning">تأكد أن كود التعبئة صحيح ومطابق للشبكة المختارة.</div><div class="field"><label id="reservationRechargeCodeLabel" for="reservationRechargeCode">كود التعبئة <b class="required-star">*</b></label><input id="reservationRechargeCode" inputmode="numeric" autocomplete="off" maxlength="40" pattern="[0-9]{4,40}" placeholder="أدخل كود التعبئة" dir="ltr" required></div><div class="field"><label for="reservationRechargeAmount">قيمة التعبئة <b class="required-star">*</b></label><select id="reservationRechargeAmount" required></select></div></div>' +
+        '<div class="field proof-field reserve-proof-field"><label class="proof-field-title">إثبات الشحن <small class="optional-mark">اختياري · غير إجباري</small></label>'+
         '<label class="proof-upload-card reserve-proof-upload" for="reservationProofInput"><span class="proof-upload-icon" aria-hidden="true">↥</span>'+
         '<span class="proof-upload-copy"><strong id="reservationProofName">اضغط هنا لاختيار صور التعبئة</strong><small>يمكنك اختيار عدة صور · JPG أو PNG أو WEBP</small></span>'+
         '<span class="proof-upload-action">اختيار صور</span><input id="reservationProofInput" class="proof-file-input" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>'+
         '<button type="button" class="proof-add-more" id="reservationProofAddMore">＋ إضافة صور أخرى</button><div id="reservationProofFiles" class="proof-selected-files"></div>' +
         '<div id="reservationProofPreview" class="reserve-proof-preview hidden"></div><p id="reservationProofError" class="reserve-proof-error" role="alert">لم تُرفق صورة الإثبات. يمكنك إرسال الطلب بدونها، لكن إرفاقها يساعد الإدارة على مراجعته بسرعة أكبر.</p>'+
-        '<p class="proof-hint">الصورة اختيارية، لكن يُفضّل إرفاق صورة واضحة لتسريع المراجعة.</p></div>'+
-        '<div class="notice purchase-review-note">يمكنك تأكيد الطلب بدون صورة إثبات. إذا أرفقتها، ستساعد الإدارة على مراجعة طلبك بسرعة أكبر. سيبقى الحساب ظاهراً إلى أن تراجع الإدارة الطلب.</div>'+
-        '<div class="purchase-footer"><button class="primary-button purchase-submit" type="submit">تأكيد طلب الحجز ✦</button></div></section></form>'
+        '<p class="proof-hint">إرفاق صورة إثبات الشحن اختياري تماماً، ويمكنك إرسال الحجز بدونها.</p></div>'+
+        '<div class="notice purchase-review-note">راجع بيانات الحجز قبل التأكيد. لا تشارك كلمة مرور حسابك مع أي شخص.</div>'+
+        '<div class="purchase-footer"><button class="primary-button purchase-submit" type="submit">تأكيد وإرسال طلب الحجز ✦</button><p class="muted purchase-security">إثبات الشحن اختياري، ولا نطلب كلمة مرور حسابك.</p></div></section></form>'
     );
     const form=$('#accountReservationForm');
     const methodStep=$('#reservationMethodStep');
@@ -1250,8 +1250,9 @@ function showAccountReservation(a){
         if(!method)return;
         methodStep.classList.add('hidden');
         detailsStep.classList.remove('hidden');
-        setTimeout(()=>detailsStep.scrollIntoView({behavior:'smooth',block:'start'}),120);
-        $('#reservationHeading').textContent='';
+        const scroller=$('#accountPurchasePage .account-purchase-content');
+        if(scroller)scroller.scrollTo({top:0,behavior:'smooth'});
+        $('#reservationHeading').textContent='أكمل طلب الحجز';
         $('#reservationSelectedSummary').innerHTML='<div class="rima-reservation-summary-top"><span class="rima-summary-label">تفاصيل طريقة الحجز</span></div><strong class="rima-selected-method-name">'+method.label+'</strong><div class="rima-summary-meta"><span>'+(method.amount>0?'قيمة الحجز: <b>'+method.amount.toLocaleString('fr-MA')+' '+method.unit+'</b>':'قيمة الحجز غير محددة')+'</span>'+(method.key==='diamonds'?'':'<span class="rima-reservation-extra-note">أدخل كود التعبئة وحدد قيمته في الخانة التالية.</span>')+'</div>';
         const playerCard=$('#reservationPlayerCard');
         if(playerCard)playerCard.classList.toggle('hidden',method.key!=='diamonds');
@@ -1278,10 +1279,6 @@ function showAccountReservation(a){
         const radio=choice.querySelector('[name="reservationMethod"]');
         if(radio&&!radio.checked){radio.checked=true;radio.dispatchEvent(new Event('change',{bubbles:true}));}
     });
-    $('#reservationScrollDown').onclick=()=>{
-        const target=$('#reservationDetailsStep .purchase-footer')||$('#reservationProofInput');
-        target?.scrollIntoView({behavior:'smooth',block:'center'});
-    };
     $('#reservationBack').onclick=()=>{
         detailsStep.classList.add('hidden');
         methodStep.classList.remove('hidden');
