@@ -731,18 +731,24 @@ function accountCard(a){
         :'<span class="tag reservation-unavailable">✦ الحجز غير متاح</span>';
     const createdAt=Date.parse(a.created_at||'');
     const now=Date.now();
-    // Only these four existing BOYS accounts belong to the initial badge batch.
-    // Every account added after the rollout start gets its own exact 48-hour period.
+    // Existing launch batches for the new-account badge; each badge lasts 48 hours from creation.
     const initialNewAccountIds=new Set([
         'd90948a4-ab07-43da-86c3-3b66a193ad3d',
         '740d2faf-50a2-4e1b-b838-8f9edb52e251',
         'e1fd0e23-9b8e-4c07-bf53-3c1238efa848',
         '0392a82d-50d8-424d-a782-ed9ca92d8b78'
     ]);
+    const initialNewGirlsAccountIds=new Set([
+        '424a9cba-0e8b-4fe3-aa15-9c04e5e621a6',
+        'd0fba968-87e0-43dc-b001-32546387c800',
+        'b7e2407a-3593-4f57-99b4-ee458f855c80',
+        '75337196-a1d4-4479-9884-1720a75892cd'
+    ]);
     const newBadgeRolloutStart=Date.parse('2026-12-12T00:32:00Z');
     const isInitialBoysBatch=a.category==='boys'&&initialNewAccountIds.has(String(a.id));
+    const isInitialGirlsBatch=a.category==='girls'&&initialNewGirlsAccountIds.has(String(a.id));
     const isFutureNewAccount=Number.isFinite(createdAt)&&createdAt>=newBadgeRolloutStart;
-    const isEligibleNewAccount=isInitialBoysBatch||isFutureNewAccount;
+    const isEligibleNewAccount=isInitialBoysBatch||isInitialGirlsBatch||isFutureNewAccount;
     const ageMs=now-createdAt;
     const isNewAccount=Number.isFinite(createdAt)&&createdAt>0&&ageMs>=0&&ageMs<172800000&&isEligibleNewAccount;
     const newAccountBadge=isNewAccount?'<span class="rima-new-account-badge"><i aria-hidden="true">✦</i> جديد <i aria-hidden="true">✦</i></span>':'';
@@ -1379,12 +1385,12 @@ function rechargeRow(index,network='orange'){
         </div>
         <div class="grid-two">
             <div class="field">
-                <label>الكود (أرقام فقط)</label>
+                <label>كود التعبئة (أرقام فقط) <b class="required-star">*</b></label>
                 <input name="recharge_code[]" inputmode="numeric" pattern="[0-9]{4,40}" minlength="4" maxlength="40" required>
             </div>
             <div class="field">
-                <label>قيمة التعبئة</label>
-                <select name="recharge_amount[]">
+                <label>قيمة التعبئة <b class="required-star">*</b></label>
+                <select name="recharge_amount[]" required>
                     ${amounts.map(n=>`<option value="${n}">${n} DH</option>`).join('')}
                 </select>
             </div>
@@ -1397,7 +1403,6 @@ function showAccountPurchase(a){
     const o=a.purchase_options||{};
     let choices='';
     for(const k of ['orange','inwi','diamonds','membership']){
-        if(pendingPaymentMethod&&k!==pendingPaymentMethod)continue;
         const c=o[k]||{};
         const legacyEnabled=!Object.prototype.hasOwnProperty.call(o,k)&&!Object.keys(o).length
             &&((k==='orange'&&Number(a.price_orange||a.price)>0)||(k==='inwi'&&Number(a.price_inwi||a.price)>0));
@@ -1410,17 +1415,17 @@ function showAccountPurchase(a){
         const optionDetail=['diamonds','membership'].includes(k)
             ?(k==='diamonds'?Number(c.quantity||0).toLocaleString('fr-MA')+' جوهرة':(c.quantity||1)+' عضوية '+(c.period==='monthly'?'شهرية':'أسبوعية'))
             :(price>0?money(price,currency):'الثمن حسب العرض');
-        choices+='<label class="choice purchase-choice purchase-choice-'+k+'"><input type="radio" name="option" value="'+k+'" '+(pendingPaymentMethod===k?'checked':'')+' required><span><b>'+label+'</b><small>'+optionDetail+'</small>'+(['diamonds','membership'].includes(k)?'<span class="rima-global-recommended">⭐ موصى بها لجميع الدول</span>':'')+'</span></label>';
+        choices+='<label class="choice purchase-choice purchase-choice-'+k+'"><input type="radio" name="option" value="'+k+'" required><span><b>'+label+'</b><small>'+optionDetail+'</small>'+(['diamonds','membership'].includes(k)?'<span class="rima-global-recommended">⭐ موصى بها لجميع الدول</span>':'')+'</span></label>';
     }
     const playerId=String(a.player_id||a.target_player_id||'1455230212');
     openPurchasePage(
         '<div class="purchase-modal-head rima-purchase-heading"><div class="rima-heading-main"><h2 id="rimaPurchaseHeading">اختر طريقة الشراء</h2></div><div id="rimaAutoScrollNotice" class="rima-auto-scroll-notice hidden" role="button" tabindex="0" aria-label="اضغط هنا للتمرير" aria-hidden="true"><span class="rima-auto-scroll-arrow">↓</span><b>اضغط هنا للتمرير</b></div></div>'
         +'<form id="accountOrder" aria-label="نموذج شراء الحساب" data-player-id="'+esc(playerId)+'">'
-        +'<section id="purchaseMethodStep" class="purchase-block rima-method-step"><div class="reserve-account-summary"><span>الحساب المطلوب</span><strong>'+esc(a.title)+'</strong></div><p class="purchase-mini-hint">الخطوة 1: اختَر طريقة الشراء المناسبة لهذا الحساب.</p><div class="purchase-choice-grid rima-method-grid">'+(choices||'<p class="muted">لا توجد طرق شراء مفعّلة لهذا الحساب حالياً.</p>')+'</div>'
+        +'<section id="purchaseMethodStep" class="purchase-block rima-method-step"><p class="purchase-mini-hint">اختَر طريقة الشراء المناسبة. ستظهر لك الخانات الخاصة بها بعد الاختيار.</p><div class="purchase-choice-grid rima-method-grid">'+(choices||'<p class="muted">لا توجد طرق شراء مفعّلة لهذا الحساب حالياً.</p>')+'</div>'
         +(!choices?'<div class="notice">يمكنك الرجوع واختيار حساب آخر.</div>':'')+'</section>'
         +'<section id="purchaseDetailsStep" class="rima-purchase-details-step hidden"><div class="rima-details-top"><button type="button" id="changePurchaseMethod" class="rima-back-arrow" aria-label="الرجوع">←</button><div class="purchase-block purchase-contact-block"><h3 class="purchase-section-title">معلومات التواصل</h3><div class="purchase-contact-grid"><div class="field"><label>طريقة التواصل <b class="required-star">*</b></label><select name="contactType" required><option value="instagram">📸 Instagram</option><option value="whatsapp">🟢 WhatsApp</option></select></div><div class="field"><label id="contactLabel">اسم المستخدم على Instagram <b class="required-star">*</b></label><input name="contact" maxlength="100" placeholder="@username" required></div></div></div></div><div class="rima-selected-summary"><div id="selectedPurchaseSummary"></div></div>'
         +'<div id="playerArea" class="purchase-block rima-player-card hidden"><div class="player-id-heading"><span><b>الحساب الذي سيتم شحنه</b><small>تأكد من معرّف اللاعب قبل إرسال الطلب</small></span></div><div class="player-copy-row"><strong dir="ltr">'+esc(playerId)+'</strong><button type="button" class="btn ghost" id="copyPlayer"><span aria-hidden="true">⧉</span> نسخ ID</button></div><div class="rima-quantity-summary" id="rimaQuantitySummary"></div></div>'
-        +'<div id="rechargeArea" class="purchase-block rima-purchase-recharge-panel hidden"><h3 class="purchase-section-title"><span>02</span> معلومات التعبئة</h3><p class="purchase-mini-hint">أدخل كود التعبئة الصحيح وحدد قيمته. تأكد من صحة الكود قبل إرسال الطلب.</p><div class="rima-code-warning">تنبيه: يجب أن يكون كود التعبئة صحيحاً وكاملاً ومطابقاً للشبكة المختارة حتى نتمكن من معالجة طلبك.</div><div id="rechargeRows"></div><button type="button" class="secondary-button" id="addRecharge">＋ إضافة كود آخر</button></div>'
+        +'<div id="rechargeArea" class="purchase-block rima-purchase-recharge-panel hidden"><h3 class="purchase-section-title"><span>02</span> معلومات التعبئة</h3><p class="purchase-mini-hint">الخانات المعلّمة بنجمة (*) إجبارية. أدخل كود التعبئة وحدد قيمته قبل إرسال الطلب.</p><div class="rima-code-warning">تنبيه: يجب أن يكون كود التعبئة صحيحاً وكاملاً ومطابقاً للشبكة المختارة حتى نتمكن من معالجة طلبك.</div><div id="rechargeRows"></div><button type="button" class="secondary-button" id="addRecharge">＋ إضافة كود آخر</button></div>'
         +'<div id="proofArea" class="field hidden proof-field"><label class="proof-field-title">إثبات الشحن <small class="optional-mark">اختياري</small></label><label class="proof-upload-card" for="accountProofInput"><span class="proof-upload-icon" aria-hidden="true">↥</span><span class="proof-upload-copy"><strong id="proofFileName">أرفق صور إثبات الشحن</strong><small>يمكنك اختيار عدة صور · JPG أو PNG أو WEBP</small></span><span class="proof-upload-action">اختيار صور</span><input id="accountProofInput" class="proof-file-input" name="proof" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><button type="button" class="proof-add-more" id="accountProofAddMore">＋ إضافة صور أخرى</button><div id="accountProofFiles" class="proof-selected-files"></div><p class="proof-hint">إرفاق الصور اختياري، ويمكنك إضافة حتى 8 صور.</p></div>'
         +'<div id="paymentInfo" class="notice purchase-review-note">راجع معلوماتك جيداً قبل تأكيد الطلب. لا ترسل كلمة مرور حسابك.</div><div class="purchase-footer"><button class="primary-button purchase-submit" type="submit">تأكيد وإرسال الطلب ✦</button><p class="muted purchase-security">لن نطلب منك كلمة مرور حساب Free Fire أو بيانات بطاقتك.</p></div></section></form>'
     );
@@ -1500,7 +1505,6 @@ function showAccountPurchase(a){
             radio.dispatchEvent(new Event('change',{bubbles:true}));
         }
     });
-    if(pendingPaymentMethod)updateSelectedMethod();
     $('#changePurchaseMethod').onclick=()=>{
         detailsStep.classList.add('hidden');methodStep.classList.remove('hidden');
         $('#rimaPurchaseHeading').textContent='اختر طريقة الشراء';
