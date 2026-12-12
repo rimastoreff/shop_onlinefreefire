@@ -710,7 +710,11 @@ function accountCard(a){
         :'<span class="tag reservation-unavailable">✦ الحجز غير متاح</span>';
     const createdAt=Date.parse(a.created_at||'');
     const now=Date.now();
-    const isNewAccount=Number.isFinite(createdAt)&&createdAt>0&&createdAt<=now&&(now-createdAt)<48*60*60*1000;
+    // Special launch window: only accounts added from 11 Dec 2026, 23:00
+    // Morocco time are marked; the badge expires for all of them at 13 Dec, 23:00.
+    const newBadgeWindowStart=Date.parse('2026-12-11T23:00:00+00:00');
+    const newBadgeWindowEnd=newBadgeWindowStart+(48*60*60*1000);
+    const isNewAccount=Number.isFinite(createdAt)&&createdAt>=newBadgeWindowStart&&createdAt<=now&&now<newBadgeWindowEnd;
     const newAccountBadge=isNewAccount?'<span class="rima-new-account-badge"><i aria-hidden="true">✦</i> جديد <i aria-hidden="true">✦</i></span>':'';
     return '<article class="dynamic-card account-showcase-card rima-account-teaser">'
         +(img?'<img src="'+esc(img)+'" alt="'+esc(a.title)+'" loading="lazy">':'<div class="account-card-placeholder">🎮</div>')
