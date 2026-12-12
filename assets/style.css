@@ -7775,3 +7775,93 @@ body.dark-mode textarea {
   background-color: #292430;
   border-color: #554b5e;
 }
+
+
+/* RIMA STORE — final dark-theme readability pass.
+   Keep every existing layout, image, button, badge and interaction unchanged. */
+body.dark-mode {
+  color: #F7F3FA !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body.dark-mode :where(
+  h1,h2,h3,h4,h5,h6,p,li,label,small,td,th,dt,dd,figcaption,
+  legend,summary,blockquote,
+  .muted,.section-heading p,.hero-description,.accounts-box p,
+  .about-card p,.payment-card p,.contact-box p,.footer-content p,
+  .dynamic-card p,.gender-choice-card p,.register-description,
+  .register-privacy,.register-field small,.register-field label,
+  .payment-hub-card p,.payment-hub-footer a,.notification-kind,
+  .notification-card p,.notification-card small,.notification-card time,
+  .back-link,.dynamic-actions a,.account-card-price span,
+  .account-card-price strong,.account-card-features span,
+  .purchase-kicker,.purchase-steps span,.purchase-section-title,
+  .purchase-choice span,.purchase-choice small,.proof-hint,
+  .field label,.choice,.status-card,.recharge-row,
+  .rima-help-step p,.rima-help-step strong,
+  .rima-success-order-number,.rima-success-next-step,
+  .rima-success-proof-note,.rima-purchase-heading p
+):not(.good):not(.bad):not(.notification-new):not(.notification-read-label)
+ :not(.recommended):not(.all-countries):not(.morocco-only):not(.rima-new-account-badge) {
+  color: #F4EEF8 !important;
+}
+body.dark-mode small,
+body.dark-mode .register-privacy,
+body.dark-mode .register-kicker,
+body.dark-mode .payment-hub-kicker,
+body.dark-mode .notification-kind {
+  font-size: 12px !important;
+  line-height: 1.8 !important;
+}
+body.dark-mode p,
+body.dark-mode li,
+body.dark-mode label,
+body.dark-mode .muted,
+body.dark-mode .notice {
+  line-height: 1.9;
+}
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea,
+body.dark-mode .register-input-wrap input {
+  color: #FBF8FF !important;
+  caret-color: #F2B9D7;
+}
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder,
+body.dark-mode .register-input-wrap input::placeholder {
+  color: #D2C7DA !important;
+  opacity: 1 !important;
+}
+body.dark-mode .purchase-steps span,
+body.dark-mode .purchase-kicker,
+body.dark-mode .account-card-features span {
+  background: #342C3B !important;
+  border-color: #65566F !important;
+  color: #F4EEF8 !important;
+}
+body.dark-mode .good { color: #A9E5B8 !important; }
+body.dark-mode .bad { color: #FFB5BE !important; }
+body.dark-mode .notification-new,
+body.dark-mode .notification-read-label,
+body.dark-mode .recommended,
+body.dark-mode .all-countries,
+body.dark-mode .morocco-only,
+body.dark-mode .rima-new-account-badge {
+  font-weight: 900 !important;
+}
+body.dark-mode :where(button,a,[role="button"],input[type="button"],input[type="submit"]):focus-visible {
+  outline: 3px solid #E7B5D7 !important;
+  outline-offset: 3px !important;
+}
+@media (max-width: 600px) {
+  body.dark-mode :where(p,li,label,small,.muted,.notice,.register-description,.register-privacy) {
+    overflow-wrap: anywhere;
+  }
+  body.dark-mode small,
+  body.dark-mode .register-privacy,
+  body.dark-mode .register-kicker,
+  body.dark-mode .payment-hub-kicker {
+    font-size: 12px !important;
+  }
+}
