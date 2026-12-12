@@ -889,6 +889,7 @@ function startRimaCategoryAutoScroll(){
 }
 
 async function loadCategory(category){
+    showStoreLoading('جاري تحميل حسابات '+(category==='girls'?'البنات':'الأولاد')+'...');
     $('#app').classList.remove('hidden');
 
     $('#app').innerHTML=`
@@ -928,6 +929,7 @@ async function loadCategory(category){
         if(countEl)countEl.textContent='تعذر تحديد العدد حالياً';
         $('#categoryCards').innerHTML='<p class="muted">تعذر تحميل الحسابات. تحقق من الاتصال وحاول مجدداً.</p>';
     }finally{
+        hideStoreLoading();
         startRimaCategoryAutoScroll();
     }
 }
