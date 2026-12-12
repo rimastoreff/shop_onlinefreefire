@@ -2312,6 +2312,38 @@ if(menuThemeToggle){
         syncMenuThemeLabel();
     });
 }
+
+/* Small one-time appearance hint for visitors */
+(function showAppearanceHint(){
+    const dismissedKey='rima_appearance_hint_dismissed_v1';
+    if(safeStorage.getItem(dismissedKey)==='1')return;
+    if(document.getElementById('rimaAppearanceHint'))return;
+    const hint=document.createElement('aside');
+    hint.id='rimaAppearanceHint';
+    hint.className='rima-appearance-hint';
+    hint.setAttribute('role','note');
+    hint.setAttribute('aria-label','تغيير مظهر الموقع');
+    hint.innerHTML='<button type="button" class="rima-appearance-hint-close" aria-label="إغلاق">×</button><button type="button" class="rima-appearance-hint-action"><span class="rima-appearance-hint-icon" aria-hidden="true"></span><span class="rima-appearance-hint-copy">إذا واجهت مشكلة في الرؤية اضغط هنا<small>لتغيير مظهر الموقع</small></span></button>';
+    const close=hint.querySelector('.rima-appearance-hint-close');
+    const action=hint.querySelector('.rima-appearance-hint-action');
+    const icon=hint.querySelector('.rima-appearance-hint-icon');
+    const syncIcon=()=>{icon.textContent=document.body.classList.contains('dark-mode')?'☀️':'🌙'};
+    close.addEventListener('click',()=>{
+        safeStorage.setItem(dismissedKey,'1');
+        hint.remove();
+    });
+    action.addEventListener('click',()=>{
+        if(menuThemeToggle)menuThemeToggle.click();
+        else{
+            document.body.classList.toggle('dark-mode');
+            safeStorage.setItem('rima_theme_v2',document.body.classList.contains('dark-mode')?'dark':'light');
+        }
+        syncIcon();
+    });
+    syncIcon();
+    document.body.appendChild(hint);
+})();
+
 if(menuButton&&navMenu){
     menuButton.addEventListener('click',()=>{
         const open=navMenu.classList.toggle('active');
