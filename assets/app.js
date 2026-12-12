@@ -2313,6 +2313,9 @@ if(menuThemeToggle){
     });
 }
 
+/* Resolve the menu shortcut before the floating hint uses it. */
+const menuAppearanceHintButton=$('#menuAppearanceHintButton');
+
 /* Small one-time appearance hint for visitors */
 (function showAppearanceHint(){
     const dismissedKey='rima_appearance_hint_dismissed_v1';
@@ -2345,7 +2348,6 @@ if(menuThemeToggle){
 })();
 
 
-const menuAppearanceHintButton=$('#menuAppearanceHintButton');
 if(menuAppearanceHintButton){
     const menuAppearanceIcon=menuAppearanceHintButton.querySelector('.menu-appearance-hint-icon');
     const syncAppearanceHintIcons=()=>{
