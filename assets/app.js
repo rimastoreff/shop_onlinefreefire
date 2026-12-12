@@ -2236,8 +2236,8 @@ document.addEventListener('click',e=>{
 });
 
 // Restore saved theme; the theme control now lives inside the hamburger menu.
-const savedTheme=safeStorage.getItem('rima_theme_v1');
-// Dark mode is the default for every visitor, including registered customers; keep an explicit saved choice.
+const savedTheme=safeStorage.getItem('rima_theme_v2');
+// Start every visitor in dark mode once; ignore the old preference key so previous visitors also receive the new default.
 if(savedTheme!=='light')document.body.classList.add('dark-mode');
 
 const menuButton=$('#menuButton');
@@ -2268,7 +2268,7 @@ if(menuThemeToggle){
     menuThemeToggle.addEventListener('click',()=>{
         document.body.classList.toggle('dark-mode');
         const dark=document.body.classList.contains('dark-mode');
-        safeStorage.setItem('rima_theme_v1',dark?'dark':'light');
+        safeStorage.setItem('rima_theme_v2',dark?'dark':'light');
         syncMenuThemeLabel();
     });
 }
