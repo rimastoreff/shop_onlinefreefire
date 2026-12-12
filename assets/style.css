@@ -8374,3 +8374,42 @@ body.dark-mode footer{color:#fbf7ff!important}
   .hero-label{font-size:12px!important}
   .section-heading h2{line-height:1.5!important}
 }
+
+
+/* Signature title plaque for RIMA STORE FF in the homepage hero */
+.hero h1 span{
+  display:inline-block!important;
+  margin-top:9px!important;
+  padding:.10em .34em .16em!important;
+  border:2px solid #e8c98b!important;
+  border-radius:15px!important;
+  color:#fff!important;
+  background:linear-gradient(112deg,#49316f 0%,#86508e 42%,#b65d86 72%,#c58b52 100%)!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+  -webkit-text-fill-color:#fff!important;
+  box-shadow:
+    0 8px 22px rgba(91,53,117,.28),
+    0 0 0 4px rgba(222,190,133,.16),
+    inset 0 1px 0 rgba(255,255,255,.28)!important;
+  text-shadow:0 2px 5px rgba(35,18,48,.38)!important;
+  letter-spacing:.015em!important;
+  line-height:1.35!important;
+  vertical-align:middle!important;
+}
+body.dark-mode .hero h1 span{
+  border-color:#f0d79e!important;
+  background:linear-gradient(112deg,#392454 0%,#70427d 42%,#a34e7c 72%,#b98248 100%)!important;
+  box-shadow:
+    0 9px 26px rgba(0,0,0,.38),
+    0 0 0 4px rgba(231,196,132,.13),
+    0 0 24px rgba(171,111,190,.19),
+    inset 0 1px 0 rgba(255,255,255,.18)!important;
+}
+@media(max-width:650px){
+  .hero h1 span{
+    padding:.13em .28em .17em!important;
+    border-radius:12px!important;
+    border-width:1.5px!important;
+  }
+}
