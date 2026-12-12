@@ -9051,3 +9051,22 @@ body.dark-mode .rima-global-recommended{
  #accountPurchasePage #accountReservationForm #reservationRechargeDetails{padding:10px!important}
  .rima-global-recommended{font-size:9px!important;padding:4px 7px!important}
 }
+
+
+/* Live account counts on the category selection cards */
+.category-account-count{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-width:132px!important;max-width:100%!important;margin:7px 0 10px!important;
+ padding:8px 15px!important;border:1.5px solid #c49acb!important;border-radius:999px!important;
+ background:linear-gradient(120deg,#fff2f8,#f2eaff)!important;color:#694477!important;
+ font-size:13px!important;font-weight:1000!important;line-height:1.5!important;
+ box-shadow:0 5px 14px rgba(111,69,130,.10)!important;
+}
+.girls-choice .category-account-count{border-color:#e1a9c5!important;background:linear-gradient(120deg,#fff0f6,#f8eaff)!important;color:#914d70!important}
+.boys-choice .category-account-count{border-color:#9bb8e2!important;background:linear-gradient(120deg,#edf5ff,#f0edff)!important;color:#3d5e91!important}
+body.dark-mode .category-account-count{background:linear-gradient(120deg,#38283b,#30283f)!important;color:#f5e7ff!important;border-color:#896a9d!important}
+body.dark-mode .girls-choice .category-account-count{background:linear-gradient(120deg,#402938,#38283f)!important;color:#ffd8e9!important;border-color:#a96d8d!important}
+body.dark-mode .boys-choice .category-account-count{background:linear-gradient(120deg,#263449,#302c46)!important;color:#dceaff!important;border-color:#6687b8!important}
+@media(max-width:390px){
+ .category-account-count{min-width:0!important;padding:6px 8px!important;font-size:11px!important}
+}
