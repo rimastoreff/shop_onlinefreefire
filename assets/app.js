@@ -2333,13 +2333,30 @@ if('IntersectionObserver' in window){
 const initialMarkup=$('#app').innerHTML;
 $('#app').dataset.home=initialMarkup;
 
-document.addEventListener('click',e=>{
-    const a=e.target.closest('[data-account]');
-    if(a)location.hash=`account/${a.dataset.account}`;
+// Reliable delegated navigation for account and offer buttons on touch and desktop.
+document.addEventListener('click',event=>{
+    const target=event.target instanceof Element?event.target:null;
+    if(!target)return;
 
-    const o=e.target.closest('[data-offer]');
-    if(o)location.hash=`offer/${o.dataset.offer}`;
-});
+    const accountButton=target.closest('[data-account]');
+    if(accountButton){
+        const accountId=accountButton.dataset.account;
+        if(accountId){
+            event.preventDefault();
+            location.hash='account/'+encodeURIComponent(accountId);
+        }
+        return;
+    }
+
+    const offerButton=target.closest('[data-offer]');
+    if(offerButton){
+        const offerId=offerButton.dataset.offer;
+        if(offerId){
+            event.preventDefault();
+            location.hash='offer/'+encodeURIComponent(offerId);
+        }
+    }
+},true);
 
 window.addEventListener('hashchange',route);
 
