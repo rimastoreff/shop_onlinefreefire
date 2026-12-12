@@ -1219,19 +1219,17 @@ function showAccountReservation(a){
         const unit=key==='diamonds'?'جوهرة':'DH';
         const country=key==='diamonds'?'متاح لجميع الدول':'المغرب فقط';
         methods.push({key,amount,label,unit});
-        choices+='<label class="choice purchase-choice reserve-method-choice reserve-method-'+key+'"><input type="radio" name="reservationMethod" value="'+key+'" required><span class="reserve-method-copy"><b>'+label+'</b><small>'+(amount>0?'قيمة الحجز: '+amount.toLocaleString('fr-MA')+' '+unit:(key==='diamonds'?'قيمة الحجز غير محددة':'اختر قيمة التعبئة وأدخل الكود'))+'</small>'+(key==='diamonds'?'<span class="rima-global-recommended">⭐ موصى بها لجميع الدول</span>':'')+'</span><span class="reserve-country-tag">'+country+'</span></label>';
+        choices+='<label class="choice purchase-choice purchase-choice-'+key+'"><input type="radio" name="reservationMethod" value="'+key+'" required><span><b>'+label+'</b><small>'+(amount>0?'قيمة الحجز: '+amount.toLocaleString('fr-MA')+' '+unit:(key==='diamonds'?'قيمة الحجز غير محددة':'اختر قيمة التعبئة وأدخل الكود'))+' · '+country+'</small>'+(key==='diamonds'?'<span class="rima-global-recommended">⭐ موصى بها لجميع الدول</span>':'')+'</span></label>';
     }
     if(!methods.length){toast('لا توجد طريقة حجز مفعّلة لهذا الحساب حالياً');return;}
-    const reservationOverview='<div class="rima-reservation-overview"><div class="rima-reservation-overview-head"><span class="rima-reservation-overview-icon">✦</span><span><b>تفاصيل الحجز</b><small>القيمة المتاحة حسب طريقة الحجز</small></span></div><div class="rima-reservation-overview-items">'+methods.map(m=>'<div class="rima-reservation-overview-item"><span>'+m.label+'</span><strong>'+m.amount.toLocaleString('fr-MA')+' '+m.unit+'</strong></div>').join('')+'</div></div>';
     openPurchasePage(
         '<div class="purchase-modal-head rima-purchase-heading"><div class="rima-heading-main"><h2 id="reservationHeading">اختر طريقة الحجز</h2></div></div>'+
-        '<form id="accountReservationForm" class="rima-reservation-luxury-flow" aria-label="نموذج حجز الحساب">'+
+        '<form id="accountOrder" aria-label="نموذج حجز الحساب">'+
         '<section id="reservationMethodStep" class="purchase-block rima-method-step">'+
-        
-        reservationOverview+'<p class="purchase-mini-hint">اختر طريقة الحجز المناسبة. ستظهر لك الخانات الخاصة بها بعد الاختيار.</p>'+
+        '<p class="purchase-mini-hint">اختر طريقة الحجز المناسبة. ستظهر لك الخانات الخاصة بها بعد الاختيار.</p>'+
         '<div class="purchase-choice-grid rima-method-grid">'+choices+'</div></section>'+
         '<section id="reservationDetailsStep" class="rima-purchase-details-step hidden">'+
-        '<div class="rima-details-top"><button type="button" id="reservationBack" class="rima-back-arrow" aria-label="الرجوع">← <span>تغيير طريقة الحجز</span></button><h3 class="purchase-section-title">أكمل بيانات الحجز</h3></div>'+
+        '<div class="rima-details-top"><button type="button" id="reservationBack" class="rima-back-arrow" aria-label="الرجوع">←</button><h3 class="purchase-section-title">أكمل بيانات الحجز</h3></div>'+
         '<div id="reservationPlayerCard" class="purchase-block rima-player-card hidden"><div class="rima-player-card-head"><span class="rima-player-card-icon">🎮</span><span class="rima-player-card-titles"><b>الحساب الذي ستُشحن فيه</b><small>معرّف اللاعب داخل اللعبة · Player ID</small></span><span class="rima-player-card-tag">معلومات الشحن</span></div><div class="rima-player-id-display"><span class="rima-player-id-label">PLAYER ID</span><strong dir="ltr">'+esc(playerId)+'</strong><button type="button" id="copyReservationPlayer" class="rima-player-copy-button"><span aria-hidden="true">⧉</span> نسخ ID</button></div><p class="rima-player-card-note">تأكد من رقم المعرّف قبل تأكيد الحجز. سيتم استخدامه لشحن الجواهر في الحساب الصحيح.</p></div>'+
         '<div id="reservationSelectedSummary" class="rima-selected-summary"></div>'+
          '<div id="reservationRechargeDetails" class="purchase-block rima-purchase-recharge-panel hidden"><h3 class="purchase-section-title"><span>02</span> معلومات التعبئة</h3><p class="purchase-mini-hint">الخانات المعلّمة بـ * إجبارية. أدخل كود التعبئة وحدد القيمة المطابقة له.</p><div class="rima-code-warning">تأكد أن كود التعبئة صحيح ومطابق للشبكة المختارة.</div><div class="field"><label id="reservationRechargeCodeLabel" for="reservationRechargeCode">كود التعبئة <b class="required-star">*</b></label><input id="reservationRechargeCode" inputmode="numeric" autocomplete="off" maxlength="40" pattern="[0-9]{4,40}" placeholder="أدخل كود التعبئة" dir="ltr" required></div><div class="field"><label for="reservationRechargeAmount">قيمة التعبئة <b class="required-star">*</b></label><select id="reservationRechargeAmount" required></select></div></div>' +
@@ -1245,7 +1243,7 @@ function showAccountReservation(a){
         '<div class="notice purchase-review-note">راجع بيانات الحجز قبل التأكيد. لا تشارك كلمة مرور حسابك مع أي شخص.</div>'+
         '<div class="purchase-footer"><button class="primary-button purchase-submit" type="submit">تأكيد وإرسال طلب الحجز ✦</button><p class="muted purchase-security">إثبات الشحن اختياري، ولا نطلب كلمة مرور حسابك.</p></div></section></form>'
     );
-    const form=$('#accountReservationForm');
+    const form=$('#accountOrder');
     const methodStep=$('#reservationMethodStep');
     const detailsStep=$('#reservationDetailsStep');
     const showDetails=radio=>{
@@ -1256,7 +1254,7 @@ function showAccountReservation(a){
         const scroller=$('#accountPurchasePage .account-purchase-content');
         if(scroller)scroller.scrollTo({top:0,behavior:'smooth'});
         $('#reservationHeading').textContent='أكمل طلب الحجز';
-        $('#reservationSelectedSummary').innerHTML='<div class="rima-reservation-summary-top"><span class="rima-summary-label">الطريقة المختارة</span><span class="rima-summary-step-tag">تم الاختيار ✓</span></div><strong class="rima-selected-method-name">'+method.label+'</strong><div class="rima-summary-meta"><span class="rima-summary-amount-label">قيمة الحجز</span><b class="rima-summary-amount-value">'+method.amount.toLocaleString('fr-MA')+' '+method.unit+'</b>'+(method.key==='diamonds'?'':'<span class="rima-reservation-extra-note">أدخل كود التعبئة وحدد القيمة المطابقة له.</span>')+'</div>';
+        $('#reservationSelectedSummary').innerHTML='<span class="rima-summary-label">الطريقة المختارة</span><strong>'+method.label+'</strong><div class="rima-summary-meta"><span>قيمة الحجز: <b>'+method.amount.toLocaleString('fr-MA')+' '+method.unit+'</b></span>'+(method.key==='diamonds'?'':'<span>أدخل كود التعبئة وحدد القيمة المطابقة له.</span>')+'</div>';
         const playerCard=$('#reservationPlayerCard');
         if(playerCard)playerCard.classList.toggle('hidden',method.key!=='diamonds');
         const rechargeDetails=$('#reservationRechargeDetails');
@@ -1277,7 +1275,7 @@ function showAccountReservation(a){
     };
     form.querySelectorAll('[name="reservationMethod"]').forEach(radio=>radio.addEventListener('change',()=>showDetails(radio)));
     form.addEventListener('click',event=>{
-        const choice=event.target.closest('.reserve-method-choice');
+        const choice=event.target.closest('.purchase-choice');
         if(!choice)return;
         const radio=choice.querySelector('[name="reservationMethod"]');
         if(radio&&!radio.checked){radio.checked=true;radio.dispatchEvent(new Event('change',{bubbles:true}));}
