@@ -2327,7 +2327,7 @@ if(menuThemeToggle){
     const close=hint.querySelector('.rima-appearance-hint-close');
     const action=hint.querySelector('.rima-appearance-hint-action');
     const icon=hint.querySelector('.rima-appearance-hint-icon');
-    const syncIcon=()=>{icon.textContent=document.body.classList.contains('dark-mode')?'☀️':'🌙'};
+    const syncIcon=()=>{icon.textContent=document.body.classList.contains('dark-mode')?'☀️':'🌙';menuAppearanceHintButton?._syncAppearanceHintIcons?.()};
     close.addEventListener('click',()=>{
         safeStorage.setItem(dismissedKey,'1');
         hint.remove();
@@ -2343,6 +2343,27 @@ if(menuThemeToggle){
     syncIcon();
     document.body.appendChild(hint);
 })();
+
+
+const menuAppearanceHintButton=$('#menuAppearanceHintButton');
+if(menuAppearanceHintButton){
+    const menuAppearanceIcon=menuAppearanceHintButton.querySelector('.menu-appearance-hint-icon');
+    const syncAppearanceHintIcons=()=>{
+        const icon=document.body.classList.contains('dark-mode')?'☀️':'🌙';
+        const floatingIcon=$('#rimaAppearanceHint .rima-appearance-hint-icon');
+        if(menuAppearanceIcon)menuAppearanceIcon.textContent=icon;
+        if(floatingIcon)floatingIcon.textContent=icon;
+    };
+    menuAppearanceHintButton.addEventListener('click',()=>{
+        if(menuThemeToggle)menuThemeToggle.click();
+        else{
+            document.body.classList.toggle('dark-mode');
+            safeStorage.setItem('rima_theme_v2',document.body.classList.contains('dark-mode')?'dark':'light');
+        }
+        syncAppearanceHintIcons();
+    });
+    menuAppearanceHintButton._syncAppearanceHintIcons=syncAppearanceHintIcons;
+}
 
 if(menuButton&&navMenu){
     menuButton.addEventListener('click',()=>{

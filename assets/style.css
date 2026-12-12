@@ -9193,7 +9193,7 @@ body.dark-mode .category-page-account-count strong{background:#241e2d;color:#f8e
 
 /* Small one-time appearance helper */
 .rima-appearance-hint{
- position:fixed;z-index:9998;right:16px;bottom:16px;
+ position:fixed;z-index:9998;right:16px;top:82px;
  display:flex;align-items:flex-start;gap:7px;
  width:min(285px,calc(100vw - 24px));padding:9px 10px 9px 8px;
  border:1px solid rgba(170,126,190,.55);border-radius:14px;
@@ -9229,5 +9229,22 @@ body.dark-mode .rima-appearance-hint-icon{background:linear-gradient(135deg,#4a3
 body.dark-mode .rima-appearance-hint-copy small{color:#c6afd1}
 @keyframes rimaHintIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:420px){
- .rima-appearance-hint{right:12px;bottom:12px;width:min(265px,calc(100vw - 24px));padding:8px}
+ .rima-appearance-hint{right:12px;top:76px;width:min(265px,calc(100vw - 24px));padding:8px}
 }
+
+
+/* Appearance shortcut inside the three-line navigation menu */
+.menu-appearance-hint-button{
+ display:flex;align-items:center;gap:9px;width:100%;margin-top:10px;padding:10px 11px;
+ border:1px solid #d8c2e2;border-radius:12px;
+ background:linear-gradient(120deg,#fff3f8,#f3edfc);color:#60436f;
+ font:inherit;font-size:12px;font-weight:850;text-align:right;cursor:pointer;
+}
+.menu-appearance-hint-icon{
+ display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;
+ border:1px solid #c8a8d4;border-radius:10px;background:#fff;font-size:17px;
+}
+body.dark-mode .menu-appearance-hint-button{
+ background:linear-gradient(120deg,#35283e,#2b2535);border-color:#70577f;color:#f0e4f7;
+}
+body.dark-mode .menu-appearance-hint-icon{background:#211b29;border-color:#80658f}
