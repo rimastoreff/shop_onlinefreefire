@@ -8871,3 +8871,40 @@ body.dark-mode #accountPurchasePage .field input,body.dark-mode #accountPurchase
  #accountPurchasePage .purchase-choice b,#accountPurchasePage .reserve-method-choice b{font-size:15px!important}
  #accountPurchasePage .purchase-choice small,#accountPurchasePage .reserve-method-choice small{font-size:12px!important}
 }
+
+
+/* Compact account-specific reservation prices on the customer detail page */
+.rima-detail-reservation-box{
+    display:flex;align-items:center;flex-wrap:wrap;gap:7px 10px;
+    margin:10px 0 13px;padding:9px 11px;
+    border:1px solid #b9a2ca;border-radius:12px;
+    background:linear-gradient(115deg,#f5effb,#fff8fc);
+}
+.rima-detail-reservation-title{
+    color:#63427b;font-size:12px;font-weight:800;white-space:nowrap;
+}
+.rima-detail-reservation-list{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.rima-detail-reservation-price{
+    display:inline-flex;align-items:center;gap:4px;
+    padding:4px 8px;border:1px solid #d7c9e4;border-radius:8px;
+    background:#fff;color:#42334f;font-size:12px;font-weight:700;
+    line-height:1.35;white-space:nowrap;
+}
+.rima-detail-reservation-price b{font-weight:900;color:#76508d}
+.rima-detail-reservation-diamonds{border-color:#9bc9df;background:#f0f9ff}
+.rima-detail-reservation-diamonds b{color:#26749a}
+.rima-detail-reservation-orange{border-color:#f0c58d;background:#fff8ed}
+.rima-detail-reservation-orange b{color:#a65d13}
+.rima-detail-reservation-inwi{border-color:#e5b5c8;background:#fff4f8}
+.rima-detail-reservation-inwi b{color:#a13d64}
+body.dark-mode .rima-detail-reservation-box{background:linear-gradient(115deg,#2c2335,#30232e);border-color:#765c88}
+body.dark-mode .rima-detail-reservation-title{color:#eadcf4}
+body.dark-mode .rima-detail-reservation-price{background:#292330;color:#f8f1fc;border-color:#79678a}
+body.dark-mode .rima-detail-reservation-diamonds{background:#203444;border-color:#4e8eaa}
+body.dark-mode .rima-detail-reservation-orange{background:#3b2c1d;border-color:#a76c36}
+body.dark-mode .rima-detail-reservation-inwi{background:#3b2631;border-color:#a65b78}
+@media(max-width:600px){
+    .rima-detail-reservation-box{gap:6px 8px;margin:8px 0 11px;padding:8px 9px}
+    .rima-detail-reservation-title{font-size:11px}
+    .rima-detail-reservation-price{font-size:11px;padding:4px 7px}
+}
