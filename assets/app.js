@@ -1311,7 +1311,7 @@ function showAccountReservation(a){
         if(autoScrollButton){
             const isDiamonds=method.key==='diamonds';
             autoScrollButton.querySelector('b').textContent='اضغط هنا';
-            autoScrollButton.querySelector('small').textContent=isDiamonds?'للوصول إلى معرّف اللاعب':'للوصول إلى معلومات التعبئة';
+            autoScrollButton.querySelector('small').textContent='للوصول إلى زر تأكيد الحجز';
             autoScrollButton.dataset.target=isDiamonds?'reservationPlayerCard':'reservationRechargeDetails';
         }
         const rechargeDetails=$('#reservationRechargeDetails');
@@ -1344,11 +1344,14 @@ function showAccountReservation(a){
         $('#reservationHeading').textContent='اختر طريقة الحجز';
     };
     $('#reservationAutoScroll').onclick=()=>{
-        const button=$('#reservationAutoScroll');
-        const targetId=button?.dataset.target;
-        const target=targetId?document.getElementById(targetId):null;
-        if(!target||target.classList.contains('hidden'))return;
-        target.scrollIntoView({behavior:'smooth',block:'end',inline:'nearest'});
+        const scroller=$('#accountPurchasePage .account-purchase-content');
+        const submitButton=$('#accountOrder .purchase-submit');
+        if(scroller){
+            const targetTop=Math.max(0,scroller.scrollHeight-scroller.clientHeight);
+            scroller.scrollTo({top:targetTop,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+        }else if(submitButton){
+            submitButton.scrollIntoView({behavior:'smooth',block:'end',inline:'nearest'});
+        }
     };
     $('#copyReservationPlayer').onclick=async()=>{
         const button=$('#copyReservationPlayer');
