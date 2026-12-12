@@ -824,7 +824,7 @@ async function loadAccountCategories(){
                         <svg viewBox="0 0 96 96" focusable="false"><circle cx="48" cy="34" r="17" fill="currentColor" opacity=".9"/><path d="M18 83c2-19 13-29 30-29s28 10 30 29" fill="currentColor" opacity=".9"/><path d="M30 34c0-19 9-28 19-28 12 0 20 10 20 25-5-6-10-9-17-10-5 7-12 11-22 13Z" fill="currentColor"/></svg>
                     </span>
                     <h2>حسابات البنات</h2>
-                    <span class="category-account-count" id="girlsAccountCount" aria-live="polite">جاري حساب الحسابات...</span>
+                    <span class="category-account-count" id="girlsAccountCount" aria-live="polite"><b>—</b><span>حساب متوفر</span></span>
                     <p>تصفّحي الحسابات المتوفرة واختاري ما يناسبك.</p>
                     <span class="account-explore-button">اكتشفي الحسابات <span aria-hidden="true">←</span></span>
                 </a>
@@ -833,7 +833,7 @@ async function loadAccountCategories(){
                         <svg viewBox="0 0 96 96" focusable="false"><circle cx="48" cy="34" r="17" fill="currentColor" opacity=".9"/><path d="M18 83c2-19 13-29 30-29s28 10 30 29" fill="currentColor" opacity=".9"/><path d="M31 29c2-15 9-23 19-23 9 0 16 7 18 20-10-6-24-6-37 3Z" fill="currentColor"/></svg>
                     </span>
                     <h2>حسابات الأولاد</h2>
-                    <span class="category-account-count" id="boysAccountCount" aria-live="polite">جاري حساب الحسابات...</span>
+                    <span class="category-account-count" id="boysAccountCount" aria-live="polite"><b>—</b><span>حساب متوفر</span></span>
                     <p>تصفّح الحسابات المتوفرة واختر ما يناسبك.</p>
                     <span class="account-explore-button">اكتشف الحسابات <span aria-hidden="true">←</span></span>
                 </a>
@@ -889,15 +889,13 @@ function startRimaCategoryAutoScroll(){
 }
 
 async function loadCategory(category){
-    const started=Date.now();
-
-    showStoreLoading('جاري تحميل حسابات '+(category==='girls'?'البنات':'الأولاد')+'...');
     $('#app').classList.remove('hidden');
 
     $('#app').innerHTML=`
         <section class="section">
             <a href="#home">← الرئيسية</a>
             <h1>${category==='girls'?'حسابات فري فاير بنات':'حسابات فري فاير شباب'}</h1>
+            <div id="categoryAccountCount" class="category-page-account-count" aria-live="polite">الحسابات المتوفرة</div>
             <button type="button" id="rimaCategoryAutoScrollNotice" class="rima-detail-auto-scroll-notice" aria-label="شاهد جميع الحسابات"><span class="rima-auto-scroll-arrow">↓</span><b>شاهد جميع الحسابات</b></button>
             <div id="categoryCards" class="dynamic-account-grid"></div>
         </section>
@@ -915,19 +913,21 @@ async function loadCategory(category){
         );
 
         const {data:raw,error}=await Promise.race([query,timeout]);
-        const reservedIds=error?new Set():await getMyReservedAccountIds();
+        if(error)throw error;
+        const reservedIds=await getMyReservedAccountIds();
         const visibleAccounts=(raw||[]).filter(account=>!reservedIds.has(String(account.id)));
         const data=await attachDiscounts(visibleAccounts);
+        const countEl=$('#categoryAccountCount');
+        if(countEl)countEl.innerHTML='<strong>'+visibleAccounts.length+'</strong><span>حساب متوفر</span>';
 
-        $('#categoryCards').innerHTML=error
-            ?'<p class="muted">تعذر تحميل الحسابات. راجع إعدادات Supabase.</p>'
-            :(data||[]).map(accountCard).join('')||'<p class="muted">لا توجد حسابات متاحة حالياً.</p>';
+        $('#categoryCards').innerHTML=(data||[]).map(accountCard).join('')||'<p class="muted">لا توجد حسابات متاحة حالياً.</p>';
 
     }catch(err){
         console.error(err);
+        const countEl=$('#categoryAccountCount');
+        if(countEl)countEl.textContent='تعذر تحديد العدد حالياً';
         $('#categoryCards').innerHTML='<p class="muted">تعذر تحميل الحسابات. تحقق من الاتصال وحاول مجدداً.</p>';
     }finally{
-        hideStoreLoading();
         startRimaCategoryAutoScroll();
     }
 }
