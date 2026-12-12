@@ -1100,6 +1100,18 @@ async function loadAccount(id){
         features.push(`💎 ${opts.diamonds.quantity||0} جوهرة`);
     }
 
+    const reservationPriceItems=[];
+    if(reservationEnabled){
+        const reservationLabels={diamonds:'💎',orange:'Orange',inwi:'Inwi'};
+        for(const key of ['diamonds','orange','inwi']){
+            const cfg=a.reservation_options?.[key]||{};
+            if(cfg.enabled!==true)continue;
+            const value=key==='diamonds'?Number(cfg.quantity||0):Number(cfg.amount||0);
+            if(value<=0)continue;
+            reservationPriceItems.push('<span class="rima-detail-reservation-price rima-detail-reservation-'+key+'"><b>'+reservationLabels[key]+'</b> '+value.toLocaleString('fr-MA')+(key==='diamonds'?' جوهرة':' DH')+'</span>');
+        }
+    }
+    const reservationPriceHtml=reservationPriceItems.length?'<div class="rima-detail-reservation-box"><span class="rima-detail-reservation-title">مبلغ الحجز</span><div class="rima-detail-reservation-list">'+reservationPriceItems.join('')+'</div></div>':'';
     const startPrice=Number(a.price||a.price_orange||a.price_inwi||0);
 
     $('#app').innerHTML=`
@@ -1116,6 +1128,7 @@ async function loadAccount(id){
                     <span>ثمن الحساب</span>
                     <strong>${startPrice?money(startPrice,a.currency||'DH'):'حسب طريقة الدفع'}</strong>
                 </div>
+                ${reservationPriceHtml}
                 ${features.length?`<div class="account-card-features">${features.map(x=>`<span>${x}</span>`).join('')}</div>`:''}
                 <div>
                     <img id="mainPhoto" class="detail-main-photo" src="${esc(all[0]||'')}" alt="${esc(a.title)}">
