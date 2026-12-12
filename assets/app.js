@@ -802,7 +802,7 @@ async function loadHome(){
     return true;
 }
 
-function loadAccountCategories(){
+async function loadAccountCategories(){
     $('#app').innerHTML=`
         <section class="container category-picker-page">
             <a class="back-link" href="#home">← الرئيسية</a>
@@ -818,6 +818,7 @@ function loadAccountCategories(){
                         <svg viewBox="0 0 96 96" focusable="false"><circle cx="48" cy="34" r="17" fill="currentColor" opacity=".9"/><path d="M18 83c2-19 13-29 30-29s28 10 30 29" fill="currentColor" opacity=".9"/><path d="M30 34c0-19 9-28 19-28 12 0 20 10 20 25-5-6-10-9-17-10-5 7-12 11-22 13Z" fill="currentColor"/></svg>
                     </span>
                     <h2>حسابات البنات</h2>
+                    <span class="category-account-count" id="girlsAccountCount" aria-live="polite">جاري حساب الحسابات...</span>
                     <p>تصفّحي الحسابات المتوفرة واختاري ما يناسبك.</p>
                     <span class="account-explore-button">اكتشفي الحسابات <span aria-hidden="true">←</span></span>
                 </a>
@@ -826,12 +827,34 @@ function loadAccountCategories(){
                         <svg viewBox="0 0 96 96" focusable="false"><circle cx="48" cy="34" r="17" fill="currentColor" opacity=".9"/><path d="M18 83c2-19 13-29 30-29s28 10 30 29" fill="currentColor" opacity=".9"/><path d="M31 29c2-15 9-23 19-23 9 0 16 7 18 20-10-6-24-6-37 3Z" fill="currentColor"/></svg>
                     </span>
                     <h2>حسابات الأولاد</h2>
+                    <span class="category-account-count" id="boysAccountCount" aria-live="polite">جاري حساب الحسابات...</span>
                     <p>تصفّح الحسابات المتوفرة واختر ما يناسبك.</p>
                     <span class="account-explore-button">اكتشف الحسابات <span aria-hidden="true">←</span></span>
                 </a>
             </div>
         </section>
     `;
+
+    try{
+        const [girlsResult,boysResult]=await Promise.all([
+            db.from('accounts').select('id').eq('category','girls').eq('is_active',true),
+            db.from('accounts').select('id').eq('category','boys').eq('is_active',true)
+        ]);
+        if(girlsResult.error||boysResult.error)throw girlsResult.error||boysResult.error;
+        const reservedIds=await getMyReservedAccountIds();
+        const girlsCount=(girlsResult.data||[]).filter(x=>!reservedIds.has(String(x.id))).length;
+        const boysCount=(boysResult.data||[]).filter(x=>!reservedIds.has(String(x.id))).length;
+        const girlsEl=$('#girlsAccountCount');
+        const boysEl=$('#boysAccountCount');
+        if(girlsEl)girlsEl.textContent='✦ '+girlsCount+' حساب متوفر';
+        if(boysEl)boysEl.textContent='✦ '+boysCount+' حساب متوفر';
+    }catch(error){
+        console.error('Category account counts:',error);
+        ['girlsAccountCount','boysAccountCount'].forEach(id=>{
+            const el=$('#'+id);
+            if(el)el.textContent='عدد الحسابات غير متاح حالياً';
+        });
+    }
 }
 
 /* Same manual scroll control for both account categories */
