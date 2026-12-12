@@ -7712,3 +7712,20 @@ body.dark-mode .rima-new-account-badge i{color:#fff}
 @media(max-width:480px){
  .rima-new-account-badge{min-height:27px;padding:5px 10px;font-size:11px}
 }
+
+/* Faster, snappier button feedback without changing the design */
+.primary-button,.secondary-button,.nav-button,.instagram-button,.btn,
+.payment-card,.register-submit,.close,.account-explore-button,
+.rima-new-account-badge{
+ touch-action:manipulation;
+}
+.primary-button,.secondary-button,.nav-button,.instagram-button,.btn,
+.payment-card,.register-submit,.close,.account-explore-button{
+ transition-duration:.14s!important;
+}
+.primary-button:active,.secondary-button:active,.nav-button:active,
+.instagram-button:active,.btn:active,.payment-card:active,
+.register-submit:active,.account-explore-button:active{
+ transform:scale(.985);
+ transition-duration:.08s!important;
+}
