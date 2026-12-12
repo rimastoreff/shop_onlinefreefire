@@ -89,7 +89,7 @@ async function showRegisteredVersionIntro(){
     notice.setAttribute('aria-modal','true');
     notice.setAttribute('aria-label','رسالة إصدار جديد من RIMA STORE FF');
     notice.setAttribute('dir','rtl');
-    notice.innerHTML='<button type="button" class="rima-version-intro-close" aria-label="إغلاق">×</button><div class="rima-version-intro-content"><span class="rima-version-intro-mark" aria-hidden="true">✦</span><small class="rima-version-intro-brand">RIMA STORE FF · إصدار جديد</small><strong>نتمنى أن يعجبكم آخر إصدار من المتجر</strong><p>طوّرنا تجربتكم بعناية، ونتمنى لكم تصفحاً أسهل وأجمل. شكراً لوجودكم معنا.</p><a class="rima-version-intro-instagram" href="https://www.instagram.com/rima.store.freefire/" target="_blank" rel="noopener noreferrer" aria-label="زيارة حسابنا على إنستغرام">@rima.store.freefire</a><span class="rima-version-intro-progress" aria-hidden="true"></span></div>';
+    notice.innerHTML='<button type="button" class="rima-version-intro-close" aria-label="إغلاق">×</button><div class="rima-version-intro-content"><span class="rima-version-intro-mark" aria-hidden="true">✦</span><small class="rima-version-intro-brand">RIMA STORE FF · إصدار جديد</small><strong>نتمنى أن يعجبكم آخر إصدار من المتجر</strong><p>طوّرنا تجربتكم بعناية، ونتمنى لكم تصفحاً أسهل وأجمل. شكراً لوجودكم معنا.</p><span class="rima-version-intro-progress" aria-hidden="true"></span></div>';
     document.body.classList.add('rima-version-intro-active');
     document.body.appendChild(notice);
     let timer=window.setTimeout(closeVersionIntro,7000);
@@ -475,7 +475,7 @@ const rimaHelpAnswers={
     contact:{
         title:'كيف أتواصل مع صاحب المتجر؟',
         icon:'♡',
-        body:'<p>للتواصل أو الاستفسار عن حساب أو طلب، راسلنا مباشرة عبر حساب Instagram الرسمي للمتجر.</p><p>اكتب سؤالك بوضوح، وإذا كان استفسارك عن طلب سابق فاذكر عنوان الحساب أو تفاصيل الطلب دون إرسال كلمات المرور أو بياناتك السرية.</p><a class="rima-help-contact" href="https://www.instagram.com/rima.store.freefire/" target="_blank" rel="noopener noreferrer">فتح Instagram الرسمي <span aria-hidden="true">↗</span></a><p class="rima-help-instagram-handle" dir="ltr">@rima.store.freefire</p>'
+        body:'<p>يمكنك متابعة حالة طلبك من قسم حساباتي المحجوزة والإشعارات داخل الموقع.</p><p>لا ترسل كلمات المرور أو بيانات البطاقة البنكية لأي شخص.</p>'
     }
 };
 function openRimaHelpHome(){
@@ -488,7 +488,6 @@ function openRimaHelpHome(){
             <button type="button" class="rima-help-question" data-help-question="buy"><span class="rima-help-question-icon">✦</span><span><b>كيف أشتري الحساب؟</b><small>من اختيار الحساب حتى إرسال الطلب</small></span><i>←</i></button>
             <button type="button" class="rima-help-question" data-help-question="payment"><span class="rima-help-question-icon">◇</span><span><b>ما هي طرق الدفع؟</b><small>تعرّف على كل وسيلة أداء وشروطها</small></span><i>←</i></button>
             <button type="button" class="rima-help-question" data-help-question="reserve"><span class="rima-help-question-icon">▣</span><span><b>كيف أحجز حساباً؟</b><small>شرح خطوات الحجز حسب الطريقة</small></span><i>←</i></button>
-            <button type="button" class="rima-help-question" data-help-question="contact"><span class="rima-help-question-icon">♡</span><span><b>كيف أتواصل مع صاحب المتجر؟</b><small>تواصل مباشر عبر Instagram الرسمي</small></span><i>←</i></button>
         </div>
     </section>`);
 }
@@ -1494,7 +1493,7 @@ function showAccountPurchase(a){
         +'<form id="accountOrder" aria-label="نموذج شراء الحساب" data-player-id="'+esc(playerId)+'">'
         +'<section id="purchaseMethodStep" class="purchase-block rima-method-step"><p class="purchase-mini-hint">اختَر طريقة الشراء المناسبة. ستظهر لك الخانات الخاصة بها بعد الاختيار.</p><div class="purchase-choice-grid rima-method-grid">'+(choices||'<p class="muted">لا توجد طرق شراء مفعّلة لهذا الحساب حالياً.</p>')+'</div>'
         +(!choices?'<div class="notice">يمكنك الرجوع واختيار حساب آخر.</div>':'')+'</section>'
-        +'<section id="purchaseDetailsStep" class="rima-purchase-details-step hidden"><div class="rima-details-top"><button type="button" id="changePurchaseMethod" class="rima-back-arrow" aria-label="الرجوع">←</button><div class="purchase-block purchase-contact-block"><h3 class="purchase-section-title">معلومات التواصل</h3><div class="purchase-contact-grid"><div class="field"><label>طريقة التواصل <b class="required-star">*</b></label><select name="contactType" required><option value="instagram">📸 Instagram</option><option value="whatsapp">🟢 WhatsApp</option></select></div><div class="field"><label id="contactLabel">اسم المستخدم على Instagram <b class="required-star">*</b></label><input name="contact" maxlength="100" placeholder="@username" required></div></div></div></div><div class="rima-selected-summary"><div id="selectedPurchaseSummary"></div></div>'
+        +'<section id="purchaseDetailsStep" class="rima-purchase-details-step hidden"><div class="rima-details-top"><button type="button" id="changePurchaseMethod" class="rima-back-arrow" aria-label="الرجوع">←</button><div class="purchase-block purchase-contact-block"><h3 class="purchase-section-title">معلومات التواصل</h3><div class="purchase-contact-grid"><div class="field"><label>طريقة التواصل <b class="required-star">*</b></label><select name="contactType" required><option value="whatsapp">🟢 WhatsApp</option></select></div><div class="field"><label id="contactLabel">رقم الهاتف الخاص بك على WhatsApp <b class="required-star">*</b></label><input name="contact" maxlength="30" inputmode="tel" placeholder="رقم الهاتف" required></div></div></div></div><div class="rima-selected-summary"><div id="selectedPurchaseSummary"></div></div>'
         +'<div id="playerArea" class="purchase-block rima-player-card hidden"><div class="player-id-heading"><span><b>الحساب الذي سيتم شحنه</b><small>تأكد من معرّف اللاعب قبل إرسال الطلب</small></span></div><div class="player-copy-row"><strong dir="ltr">'+esc(playerId)+'</strong><button type="button" class="btn ghost" id="copyPlayer"><span aria-hidden="true">⧉</span> نسخ ID</button></div><div class="rima-quantity-summary" id="rimaQuantitySummary"></div></div>'
         +'<div id="rechargeArea" class="purchase-block rima-purchase-recharge-panel hidden"><h3 class="purchase-section-title"><span>02</span> معلومات التعبئة</h3><p class="purchase-mini-hint">الخانات المعلّمة بنجمة (*) إجبارية. أدخل كود التعبئة وحدد قيمته قبل إرسال الطلب.</p><div class="rima-code-warning">تنبيه: يجب أن يكون كود التعبئة صحيحاً وكاملاً ومطابقاً للشبكة المختارة حتى نتمكن من معالجة طلبك.</div><div id="rechargeRows"></div><button type="button" class="secondary-button" id="addRecharge">＋ إضافة كود آخر</button></div>'
         +'<div id="proofArea" class="field hidden proof-field"><label class="proof-field-title">إثبات الشحن <small class="optional-mark">اختياري</small></label><label class="proof-upload-card" for="accountProofInput"><span class="proof-upload-icon" aria-hidden="true">↥</span><span class="proof-upload-copy"><strong id="proofFileName">أرفق صور إثبات الشحن</strong><small>يمكنك اختيار عدة صور · JPG أو PNG أو WEBP</small></span><span class="proof-upload-action">اختيار صور</span><input id="accountProofInput" class="proof-file-input" name="proof" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><button type="button" class="proof-add-more" id="accountProofAddMore">＋ إضافة صور أخرى</button><div id="accountProofFiles" class="proof-selected-files"></div><p class="proof-hint">إرفاق الصور اختياري، ويمكنك إضافة حتى 8 صور.</p></div>'
@@ -1506,9 +1505,9 @@ function showAccountPurchase(a){
     const purchasePage=$('#accountPurchasePage');
     const playerArea=$('#playerArea'),rechargeArea=$('#rechargeArea'),proofArea=$('#proofArea');
     form.elements.namedItem('contactType').onchange=()=>{
-        const ig=form.elements.namedItem('contactType').value==='instagram';
+        const ig=false;
         const input=form.elements.namedItem('contact');
-        $('#contactLabel').textContent=ig?'اسم المستخدم على Instagram':'رقم الهاتف الخاص بك على WhatsApp';
+        $('#contactLabel').textContent='رقم الهاتف الخاص بك على WhatsApp';
         input.placeholder=ig?'@username':'رقم الهاتف مع مفتاح الدولة';
         input.type=ig?'text':'tel';input.inputMode=ig?'text':'tel';
         input.pattern=ig?'@?[A-Za-z0-9._]{2,30}':'[+0-9 ()-]{8,20}';
@@ -1651,7 +1650,7 @@ async function submitAccountOrder(e,a){
     const contactInput=f.elements.namedItem('contact');
     const rawContact=contactInput.value.trim();
     const contactType=f.elements.namedItem('contactType').value;
-    const contact=`${contactType==='instagram'?'Instagram':'WhatsApp'}: ${rawContact}`;
+    const contact=`WhatsApp: ${rawContact}`;
 
     const submitButton=f.querySelector('.purchase-submit');
     const restoreSubmitButton=()=>{if(submitButton){submitButton.disabled=false;submitButton.textContent='تأكيد وإرسال الطلب ✦';}};
