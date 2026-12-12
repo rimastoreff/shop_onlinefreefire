@@ -8023,3 +8023,144 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:3px s
 @media(prefers-reduced-motion:reduce){
   .gender-choice-card,.payment-card,.about-card,.primary-button,.secondary-button{transition:none!important}
 }
+
+
+/* RIMA STORE — side-by-side category tiles and brighter, polished storefront */
+.category-picker-page .gender-choice-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;
+}
+.category-picker-page .gender-choice-card{
+  position:relative;
+  isolation:isolate;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.12))!important;
+  box-shadow:0 16px 38px rgba(87,58,105,.16),inset 0 1px 0 rgba(255,255,255,.85)!important;
+}
+.category-picker-page .gender-choice-card:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(120deg,rgba(255,255,255,.36),transparent 42%,rgba(255,255,255,.12));
+  border-radius:inherit;
+}
+.category-picker-page .girls-choice{
+  background-color:#fbe8f1!important;
+  background-image:linear-gradient(145deg,#fffafd 0%,#fbe5f0 55%,#f0e5fb 100%)!important;
+}
+.category-picker-page .boys-choice{
+  background-color:#eaf2ff!important;
+  background-image:linear-gradient(145deg,#fbfdff 0%,#e4efff 55%,#e9e7fb 100%)!important;
+}
+body.dark-mode .category-picker-page .girls-choice{
+  background-image:linear-gradient(145deg,#493043 0%,#352333 58%,#30283e 100%)!important;
+  box-shadow:0 16px 38px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.1)!important;
+}
+body.dark-mode .category-picker-page .boys-choice{
+  background-image:linear-gradient(145deg,#2d3c52 0%,#202d40 58%,#2b2942 100%)!important;
+  box-shadow:0 16px 38px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.1)!important;
+}
+/* Consistent high-contrast text throughout the public home page */
+.hero h1,.section-heading h1,.section-heading h2,.about-card h3,
+.payment-card h3,.contact-box h2,.footer-content h3{
+  font-weight:950!important;
+  letter-spacing:0!important;
+  text-wrap:balance;
+}
+.hero-description,.section-heading p,.about-card p,.payment-card p,
+.contact-box p,.footer-content p,.notice,.muted{
+  font-size:14px!important;
+  line-height:1.9!important;
+  font-weight:600;
+}
+.hero h1{
+  text-shadow:0 2px 18px rgba(180,105,165,.16);
+}
+.section-heading h1,.section-heading h2{
+  text-shadow:0 2px 12px rgba(120,85,145,.12);
+}
+.hero,.about-card,.payment-card,.contact-box,.dynamic-card{
+  box-shadow:0 12px 30px rgba(80,55,100,.09);
+}
+.hero{
+  background-image:linear-gradient(135deg,rgba(255,255,255,.22),transparent 55%)!important;
+}
+body.dark-mode .hero{
+  background-image:linear-gradient(135deg,rgba(183,139,211,.13),transparent 58%)!important;
+}
+body.dark-mode .hero-description,body.dark-mode .section-heading p,
+body.dark-mode .about-card p,body.dark-mode .payment-card p,
+body.dark-mode .contact-box p,body.dark-mode .footer-content p,
+body.dark-mode .notice,body.dark-mode .muted{
+  color:#eee6f2!important;
+}
+body:not(.dark-mode) .hero-description,body:not(.dark-mode) .section-heading p,
+body:not(.dark-mode) .about-card p,body:not(.dark-mode) .payment-card p,
+body:not(.dark-mode) .contact-box p,body:not(.dark-mode) .footer-content p,
+body:not(.dark-mode) .notice,body:not(.dark-mode) .muted{
+  color:#55485f!important;
+}
+.hero-actions a,.primary-button,.secondary-button,.instagram-button,
+.account-explore-button,.nav-button{
+  text-shadow:none!important;
+  box-shadow:0 7px 18px rgba(74,48,91,.16),inset 0 1px 0 rgba(255,255,255,.24)!important;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease!important;
+}
+.hero-actions a:hover,.primary-button:hover,.secondary-button:hover,
+.instagram-button:hover,.account-explore-button:hover,.nav-button:hover{
+  filter:brightness(1.07);
+  transform:translateY(-2px);
+  box-shadow:0 11px 23px rgba(74,48,91,.22)!important;
+}
+@media(max-width:620px){
+  .category-picker-page .gender-choice-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px!important;
+  }
+  .category-picker-page .gender-choice-card{
+    min-width:0!important;
+    min-height:245px!important;
+    padding:17px 9px!important;
+    border-radius:20px!important;
+    gap:6px!important;
+  }
+  .category-picker-page .gender-choice-icon{
+    width:58px!important;height:58px!important;
+    border-radius:17px!important;
+    margin-bottom:5px!important;
+  }
+  .category-picker-page .gender-choice-card h2{
+    font-size:clamp(13px,4vw,17px)!important;
+    line-height:1.45!important;
+    overflow-wrap:anywhere;
+  }
+  .category-picker-page .gender-choice-card p{
+    font-size:12px!important;
+    line-height:1.7!important;
+    margin-bottom:8px!important;
+  }
+  .category-picker-page .account-explore-button{
+    width:100%!important;
+    min-height:42px!important;
+    padding:8px 5px!important;
+    font-size:11px!important;
+    line-height:1.35!important;
+    white-space:normal!important;
+  }
+  .hero-description,.section-heading p,.about-card p,.payment-card p,
+  .contact-box p,.footer-content p,.notice,.muted{
+    font-size:13px!important;
+    line-height:1.85!important;
+  }
+}
+@media(max-width:360px){
+  .category-picker-page .gender-choice-card{min-height:238px!important;padding:14px 7px!important}
+  .category-picker-page .gender-choice-card h2{font-size:13px!important}
+  .category-picker-page .gender-choice-card p{font-size:11.5px!important}
+  .category-picker-page .account-explore-button{font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-actions a,.primary-button,.secondary-button,.instagram-button,
+  .account-explore-button,.nav-button{transition:none!important}
+}
