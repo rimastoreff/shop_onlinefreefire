@@ -9168,3 +9168,24 @@ body.dark-mode #accountReservationForm .rima-reservation-overview-item span,body
 body.dark-mode #accountReservationForm .rima-reservation-overview-item strong,body.dark-mode #accountReservationForm .rima-player-id-label{color:#d8b7e8!important}
 body.dark-mode #accountReservationForm .rima-proof-final-hint{background:#203328!important;border-color:#477957!important;color:#c5e7cc!important}
 @media(max-width:560px){#accountReservationForm .rima-reservation-overview{padding:11px!important}#accountReservationForm .rima-reservation-overview-items{grid-template-columns:1fr!important}#accountReservationForm .rima-player-card-head{gap:8px!important}#accountReservationForm .rima-player-card-tag{font-size:9px!important;padding:5px 7px!important}#accountReservationForm .rima-player-id-display{padding:10px!important;grid-template-columns:minmax(0,1fr) auto!important}#accountReservationForm .rima-player-id-display strong{font-size:clamp(20px,6vw,25px)!important;letter-spacing:1px!important}#accountReservationForm .rima-player-copy-button{padding:8px 9px!important;font-size:11px!important}#accountReservationForm .reserve-proof-upload{grid-template-columns:38px minmax(0,1fr)!important}#accountReservationForm .reserve-proof-upload .proof-upload-action{grid-column:2;justify-self:start}}
+
+
+/* V22.2 — clear account total on each category page */
+.category-page-account-count{
+ display:flex;align-items:center;justify-content:center;gap:9px;
+ width:max-content;max-width:100%;margin:12px 0 16px;padding:9px 16px;
+ border:1.5px solid #c5a6d5;border-radius:14px;
+ background:linear-gradient(120deg,#fff2f8,#f0eaff);
+ color:#674078;font-size:13px;font-weight:850;
+ box-shadow:0 5px 14px rgba(111,69,130,.09);
+}
+.category-page-account-count strong{
+ display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;
+ border-radius:10px;background:#fff;color:#70458a;font-size:20px;font-weight:1000;
+ font-variant-numeric:tabular-nums;
+}
+.category-page-account-count span{font-size:12px;font-weight:900}
+body.dark-mode .category-page-account-count{
+ background:linear-gradient(120deg,#38283b,#30283f);color:#f5e7ff;border-color:#896a9d;
+}
+body.dark-mode .category-page-account-count strong{background:#241e2d;color:#f8eaff}
