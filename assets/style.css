@@ -9508,39 +9508,45 @@ body.dark-mode .rima-help-answer-body{background:linear-gradient(145deg,#302638,
 body.dark-mode .rima-help-answer-body p,body.dark-mode .rima-help-answer-body li{color:#dfd2e6}
 body.dark-mode .rima-help-answer-body b{color:#f0d8fa}
 body.dark-mode .rima-help-note{background:#203b2d;color:#bfe8cd!important;border-right-color:#63b887}
+body.rima-version-intro-active{overflow:hidden!important}
 .rima-version-intro-toast{
- position:fixed;z-index:10020;top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;
- display:flex;align-items:center;gap:12px;width:min(520px,calc(100vw - 26px));
- padding:15px 42px 17px 15px;transform:translateX(-50%);
- border:1px solid #d9c2e6;border-radius:19px;
- background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(250,241,251,.98) 58%,rgba(255,247,239,.98));
- color:#493454;box-shadow:0 15px 42px rgba(67,43,84,.22);
- backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
- animation:rimaVersionIntroIn .35s ease-out both;overflow:hidden
+ position:fixed;inset:0;z-index:100200;display:grid;place-items:center;
+ width:100%;min-height:100vh;min-height:100dvh;padding:28px 20px;
+ background:radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.98),rgba(250,241,251,.99) 58%,#f4eaf7 100%);
+ color:#493454;animation:rimaVersionIntroIn .38s ease-out both;overflow:hidden
+}
+.rima-version-intro-content{
+ position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ width:min(560px,100%);min-height:300px;padding:46px 28px 42px;text-align:center;
+ border:1px solid #dfcbe8;border-radius:30px;
+ background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(250,242,252,.98) 62%,rgba(255,249,241,.98));
+ box-shadow:0 24px 80px rgba(74,48,91,.15)
 }
 .rima-version-intro-close{
- position:absolute;top:8px;right:9px;display:grid;place-items:center;width:26px;height:26px;
+ position:absolute;top:18px;right:18px;display:grid;place-items:center;width:36px;height:36px;
  border:1px solid #e5d7eb;border-radius:50%;background:#fff;color:#765c82;
- font-size:19px;line-height:1;cursor:pointer
+ font-size:23px;line-height:1;cursor:pointer
 }
 .rima-version-intro-mark{
- display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;
- border:1px solid #dfc7a0;border-radius:15px;
- background:linear-gradient(135deg,#fff1d8,#f7e8fa);color:#9a7440;font-size:22px
+ display:grid;place-items:center;width:66px;height:66px;margin-bottom:22px;
+ border:1px solid #dfc7a0;border-radius:22px;
+ background:linear-gradient(135deg,#fff1d8,#f7e8fa);color:#9a7440;font-size:32px;
+ box-shadow:0 10px 26px rgba(154,116,64,.12)
 }
+.rima-version-intro-brand{margin-bottom:12px;color:#a07c47;font-size:11px;font-weight:1000;letter-spacing:2px}
 .rima-version-intro-copy{display:flex;min-width:0;flex-direction:column;gap:4px}
-.rima-version-intro-copy small{color:#a07c47;font-size:9px;font-weight:1000;letter-spacing:1.2px}
-.rima-version-intro-copy strong{font-size:13px;font-weight:1000;line-height:1.6}
-.rima-version-intro-copy p{margin:0;color:#807188;font-size:10px;line-height:1.7}
-.rima-version-intro-progress{position:absolute;right:0;bottom:0;left:0;height:3px;background:linear-gradient(90deg,#e9a0c5,#a58bd1,#d7b46b);transform-origin:right;animation:rimaVersionIntroProgress 4s linear forwards}
-.rima-version-intro-leaving{animation:rimaVersionIntroOut .25s ease-in forwards}
-body.dark-mode .rima-version-intro-toast{background:linear-gradient(135deg,rgba(43,34,52,.98),rgba(54,40,62,.98));border-color:#765d85;color:#f4e9fa;box-shadow:0 15px 42px rgba(0,0,0,.4)}
+.rima-version-intro-content strong{max-width:440px;font-size:clamp(20px,4.5vw,28px);font-weight:1000;line-height:1.8}
+.rima-version-intro-content p{max-width:410px;margin:12px 0 0;color:#807188;font-size:14px;line-height:2}
+.rima-version-intro-progress{position:absolute;right:0;bottom:0;left:0;height:4px;border-radius:0 0 30px 30px;background:linear-gradient(90deg,#e9a0c5,#a58bd1,#d7b46b);transform-origin:right;animation:rimaVersionIntroProgress 4s linear forwards}
+.rima-version-intro-leaving{animation:rimaVersionIntroOut .26s ease-in forwards}
+body.dark-mode .rima-version-intro-toast{background:radial-gradient(ellipse at 50% 38%,#302638,#241c2b 100%);color:#f4e9fa}
+body.dark-mode .rima-version-intro-content{background:linear-gradient(145deg,#392d43,#302638 62%,#382b3d);border-color:#70577f;box-shadow:0 24px 80px rgba(0,0,0,.38)}
 body.dark-mode .rima-version-intro-close{background:#44354f;border-color:#70577f;color:#f0e5f6}
 body.dark-mode .rima-version-intro-mark{background:linear-gradient(135deg,#49394c,#3d3048);border-color:#80658f;color:#e9c98d}
-body.dark-mode .rima-version-intro-copy small{color:#d8b77e}
-body.dark-mode .rima-version-intro-copy p{color:#c7b7d1}
-@keyframes rimaVersionIntroIn{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
-@keyframes rimaVersionIntroOut{to{opacity:0;transform:translate(-50%,-9px)}}
+body.dark-mode .rima-version-intro-brand{color:#d8b77e}
+body.dark-mode .rima-version-intro-content p{color:#c7b7d1}
+@keyframes rimaVersionIntroIn{from{opacity:0}to{opacity:1}}
+@keyframes rimaVersionIntroOut{to{opacity:0}}
 @keyframes rimaVersionIntroProgress{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @media(max-width:440px){
  .rima-help-quick-button{flex-basis:31px;width:31px;height:31px;border-radius:11px;font-size:12px}

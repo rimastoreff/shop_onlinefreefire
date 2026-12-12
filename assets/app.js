@@ -85,16 +85,21 @@ async function showRegisteredVersionIntro(){
     const notice=document.createElement('section');
     notice.id='rimaVersionIntroToast';
     notice.className='rima-version-intro-toast';
-    notice.setAttribute('role','status');
-    notice.setAttribute('aria-live','polite');
+    notice.setAttribute('role','dialog');
+    notice.setAttribute('aria-modal','true');
+    notice.setAttribute('aria-label','رسالة إصدار جديد من RIMA STORE FF');
     notice.setAttribute('dir','rtl');
-    notice.innerHTML='<button type="button" class="rima-version-intro-close" aria-label="إغلاق">×</button><span class="rima-version-intro-mark" aria-hidden="true">✦</span><div class="rima-version-intro-copy"><small>RIMA STORE FF · إصدار جديد</small><strong>نتمنى أن يعجبكم آخر إصدار من المتجر</strong><p>طوّرنا تجربتكم بعناية، ونتمنى لكم تصفحاً أسهل وأجمل. شكراً لوجودكم معنا.</p></div><span class="rima-version-intro-progress" aria-hidden="true"></span>';
+    notice.innerHTML='<button type="button" class="rima-version-intro-close" aria-label="إغلاق">×</button><div class="rima-version-intro-content"><span class="rima-version-intro-mark" aria-hidden="true">✦</span><small class="rima-version-intro-brand">RIMA STORE FF · إصدار جديد</small><strong>نتمنى أن يعجبكم آخر إصدار من المتجر</strong><p>طوّرنا تجربتكم بعناية، ونتمنى لكم تصفحاً أسهل وأجمل. شكراً لوجودكم معنا.</p><span class="rima-version-intro-progress" aria-hidden="true"></span></div>';
+    document.body.classList.add('rima-version-intro-active');
     document.body.appendChild(notice);
     let timer=window.setTimeout(closeVersionIntro,4000);
     function closeVersionIntro(){
         window.clearTimeout(timer);
         notice.classList.add('rima-version-intro-leaving');
-        window.setTimeout(()=>notice.remove(),260);
+        window.setTimeout(()=>{
+            notice.remove();
+            document.body.classList.remove('rima-version-intro-active');
+        },260);
     }
     notice.querySelector('.rima-version-intro-close').addEventListener('click',closeVersionIntro);
 }
