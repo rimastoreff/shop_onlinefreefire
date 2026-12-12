@@ -718,6 +718,8 @@ async function register(e){
 
         profile={name,token,gender};
         safeStorage.setItem(profileKey,JSON.stringify(profile));
+        // First-time registrations should not receive the returning-customer release note.
+        safeStorage.setItem(versionIntroKey+'_'+String(token),'1');
         lastTrackedVisit='';
         await trackSiteVisit();
 
