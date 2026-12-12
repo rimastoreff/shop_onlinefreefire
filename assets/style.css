@@ -8579,3 +8579,59 @@ body.dark-mode #payment .payment-card[data-payment-method="inwi"] .payment-icon{
   #payment .payment-grid{padding:8px!important;gap:12px!important}
   #payment .payment-card{padding-left:13px!important;padding-right:13px!important}
 }
+
+
+/* Final contrast and individual card identities for the storefront sections */
+#about .section-heading h2{
+  color:#56396f!important;
+  border:2px solid #b993cf!important;
+  box-shadow:0 8px 22px rgba(112,72,139,.16),inset 0 0 0 3px rgba(255,255,255,.58)!important;
+}
+#about .section-heading p{
+  color:#60436f!important;
+  border:1.5px dashed #b58ac5!important;
+  box-shadow:0 5px 15px rgba(112,72,139,.09)!important;
+}
+body.dark-mode #about .section-heading h2{color:#fff2ff!important}
+body.dark-mode #about .section-heading p{color:#f2e3fa!important}
+
+/* Give every payment option its own visible frame; RedotPay has a separate cool-toned identity */
+#payment .payment-card{
+  position:relative!important;
+  overflow:hidden!important;
+  border-radius:21px!important;
+}
+#payment #redotpayCard{
+  border:2px solid #9aa9d2!important;
+  background:linear-gradient(145deg,#f4f7ff 0%,#edf0fb 58%,#f8efff 100%)!important;
+  box-shadow:0 9px 22px rgba(76,93,145,.14),inset 0 0 0 4px rgba(167,183,224,.14)!important;
+}
+#payment #redotpayCard:before{
+  content:"";
+  position:absolute;
+  inset:6px;
+  border:1px dashed rgba(102,121,177,.42);
+  border-radius:15px;
+  pointer-events:none;
+}
+#payment #redotpayCard h3{color:#394d83!important}
+#payment #redotpayCard p{color:#536184!important}
+#payment #redotpayCard .payment-icon{
+  background:#e3eaff!important;
+  border:1px solid #c1cdeb!important;
+}
+body.dark-mode #payment #redotpayCard{
+  background:linear-gradient(145deg,#252e43,#2d3048 58%,#34283e)!important;
+  border-color:#8193c5!important;
+  box-shadow:0 9px 22px rgba(0,0,0,.25),inset 0 0 0 4px rgba(137,157,210,.08)!important;
+}
+body.dark-mode #payment #redotpayCard:before{border-color:rgba(164,180,225,.38)}
+body.dark-mode #payment #redotpayCard h3{color:#dce5ff!important}
+body.dark-mode #payment #redotpayCard p{color:#d6dced!important}
+body.dark-mode #payment #redotpayCard .payment-icon{background:#35415f!important;border-color:#687eae!important}
+
+@media(max-width:650px){
+  #about .section-heading h2,
+  #about .section-heading p{width:fit-content;max-width:100%;margin-left:auto!important;margin-right:auto!important}
+  #payment .payment-grid{border-radius:20px!important}
+}
