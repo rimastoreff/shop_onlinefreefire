@@ -8232,3 +8232,145 @@ body.dark-mode .payment-card:has(.recommended) .recommended{
   .payment-card h3{font-size:11px!important}
   .payment-card p{font-size:10px!important}
 }
+
+
+/* RIMA contrast refresh: readable text on every light/dark surface */
+:root{
+  --text:#30243b;
+  --muted:#5c5065;
+  --border:#e4d8e9;
+  --bg:#fbf7fc;
+  --white:#fff;
+  --lavender:#f1e9f8;
+}
+body.dark-mode{
+  --text:#fbf7ff;
+  --muted:#e0d7e8;
+  --border:#51465b;
+  --bg:#17141d;
+  --white:#24202b;
+  --lavender:#30283a;
+}
+/* Main home hero: clear heading, paragraph and label in both themes */
+.hero{color:#30243b!important}
+body.dark-mode .hero{color:#fbf7ff!important}
+.hero h1,.hero h1 span{font-weight:900!important}
+body:not(.dark-mode) .hero h1{color:#30243b!important}
+body.dark-mode .hero h1{color:#fff!important}
+.hero-description{font-weight:700!important}
+body:not(.dark-mode) .hero-description{color:#51445d!important}
+body.dark-mode .hero-description{color:#f0e8f5!important}
+.hero-label{
+  color:#674477!important;
+  background:#f4e8f4!important;
+  border:1px solid #d8c2e2!important;
+  box-shadow:0 4px 14px rgba(95,65,115,.10)!important;
+}
+body.dark-mode .hero-label{
+  color:#fff0ff!important;
+  background:#392b43!important;
+  border-color:#765b83!important;
+}
+/* Consistent contrast for all homepage headings and descriptions */
+body:not(.dark-mode) .section-heading h1,
+body:not(.dark-mode) .section-heading h2,
+body:not(.dark-mode) .about-card h3,
+body:not(.dark-mode) .payment-card h3,
+body:not(.dark-mode) .contact-box h2,
+body:not(.dark-mode) .accounts-box h3,
+body:not(.dark-mode) .modal-box h2{
+  color:#30243b!important;
+}
+body.dark-mode .section-heading h1,
+body.dark-mode .section-heading h2,
+body.dark-mode .about-card h3,
+body.dark-mode .payment-card h3,
+body.dark-mode .contact-box h2,
+body.dark-mode .accounts-box h3,
+body.dark-mode .modal-box h2{
+  color:#fff!important;
+}
+body:not(.dark-mode) .section-heading p,
+body:not(.dark-mode) .about-card p,
+body:not(.dark-mode) .payment-card p,
+body:not(.dark-mode) .contact-box p,
+body:not(.dark-mode) .accounts-box p,
+body:not(.dark-mode) .notice,
+body:not(.dark-mode) .footer-content p,
+body:not(.dark-mode) .muted{
+  color:#55485f!important;
+}
+body.dark-mode .section-heading p,
+body.dark-mode .about-card p,
+body.dark-mode .payment-card p,
+body.dark-mode .contact-box p,
+body.dark-mode .accounts-box p,
+body.dark-mode .notice,
+body.dark-mode .footer-content p,
+body.dark-mode .muted{
+  color:#e4dbea!important;
+}
+/* Distinct, refined borders and surfaces */
+.about-card,.payment-card,.accounts-box,.modal-box,.notice,.contact-box,
+.dynamic-card,.status-card,.profile-card,.order-card{
+  border:1px solid var(--border)!important;
+  box-shadow:0 10px 28px rgba(70,48,86,.10)!important;
+}
+body:not(.dark-mode) .about-card,
+body:not(.dark-mode) .payment-card,
+body:not(.dark-mode) .accounts-box,
+body:not(.dark-mode) .dynamic-card,
+body:not(.dark-mode) .modal-box{
+  background:#fff!important;
+}
+body.dark-mode .about-card,
+body.dark-mode .payment-card,
+body.dark-mode .accounts-box,
+body.dark-mode .dynamic-card,
+body.dark-mode .modal-box{
+  background:#24202b!important;
+}
+/* Labels, small captions and muted/white text that became hard to see */
+body:not(.dark-mode) small,
+body:not(.dark-mode) .small,
+body:not(.dark-mode) .caption,
+body:not(.dark-mode) .field label,
+body:not(.dark-mode) .form-label{
+  color:#51445d;
+}
+body.dark-mode small,
+body.dark-mode .small,
+body.dark-mode .caption,
+body.dark-mode .field label,
+body.dark-mode .form-label{
+  color:#eee6f4;
+}
+.field input,.field select,.field textarea,
+input,select,textarea{
+  color:var(--text);
+}
+body:not(.dark-mode) input::placeholder,
+body:not(.dark-mode) textarea::placeholder{
+  color:#75677e!important;opacity:1!important;
+}
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder{
+  color:#cfc3d8!important;opacity:1!important;
+}
+/* Navigation and footer stay readable */
+body:not(.dark-mode) .nav-links a{color:#51445d!important}
+body.dark-mode .nav-links a{color:#eee6f4!important}
+body:not(.dark-mode) footer{color:#30243b!important}
+body.dark-mode footer{color:#fbf7ff!important}
+/* Preserve colored status labels and button text; improve legibility */
+.primary-button,.account-explore-button,.instagram-button,.modal-confirm{
+  color:#fff!important;
+  font-weight:900!important;
+  text-shadow:0 1px 2px rgba(35,20,45,.22)!important;
+}
+@media(max-width:650px){
+  .hero h1{font-size:clamp(30px,8vw,42px)!important;line-height:1.5!important}
+  .hero-description{font-size:14px!important;line-height:2!important}
+  .hero-label{font-size:12px!important}
+  .section-heading h2{line-height:1.5!important}
+}
