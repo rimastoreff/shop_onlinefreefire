@@ -8670,3 +8670,90 @@ body.dark-mode #payment #redotpayCard .payment-icon{background:#35415f!important
   #payment .payment-card .payment-badges{min-height:38px!important;margin-bottom:9px!important}
   #payment .payment-card .recommended{padding:5px 8px!important;font-size:10px!important}
 }
+
+
+/* Clean premium layout for Diamonds and Membership payment cards */
+#payment .payment-card[data-payment-method="diamonds"],
+#payment .payment-card[data-payment-method="membership"]{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:12px!important;
+  min-height:190px!important;
+  padding:24px 16px!important;
+  text-align:center!important;
+}
+#payment .payment-card[data-payment-method="diamonds"] .payment-badges,
+#payment .payment-card[data-payment-method="membership"] .payment-badges{
+  display:flex!important;
+  width:100%!important;
+  min-height:0!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:0!important;
+  order:0!important;
+}
+#payment .payment-card[data-payment-method="diamonds"] .recommended,
+#payment .payment-card[data-payment-method="membership"] .recommended{
+  display:inline-flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:relative!important;
+  z-index:2!important;
+  min-height:34px!important;
+  padding:6px 13px!important;
+  border:1.5px solid #b88b36!important;
+  border-radius:999px!important;
+  background:linear-gradient(120deg,#fff0bd,#f4d98e)!important;
+  color:#553812!important;
+  font-size:clamp(10px,2.7vw,12px)!important;
+  font-weight:1000!important;
+  line-height:1.5!important;
+  white-space:nowrap!important;
+  box-shadow:0 4px 13px rgba(142,102,34,.22),0 0 0 3px rgba(218,181,99,.13)!important;
+}
+#payment .payment-card[data-payment-method="diamonds"] .payment-icon,
+#payment .payment-card[data-payment-method="membership"] .payment-icon{
+  display:grid!important;
+  place-items:center!important;
+  width:62px!important;
+  height:62px!important;
+  min-width:62px!important;
+  min-height:62px!important;
+  margin:0!important;
+  font-size:35px!important;
+  line-height:1!important;
+  border-radius:19px!important;
+  box-shadow:0 6px 15px rgba(139,103,47,.14)!important;
+}
+#payment .payment-card[data-payment-method="diamonds"] h3,
+#payment .payment-card[data-payment-method="membership"] h3{
+  display:block!important;
+  margin:0!important;
+  font-size:clamp(15px,3.7vw,19px)!important;
+  font-weight:1000!important;
+  line-height:1.5!important;
+}
+#payment .payment-card[data-payment-method="diamonds"] p,
+#payment .payment-card[data-payment-method="membership"] p{
+  display:none!important;
+}
+@media(max-width:620px){
+  #payment .payment-card[data-payment-method="diamonds"],
+  #payment .payment-card[data-payment-method="membership"]{
+    min-height:174px!important;
+    padding:17px 8px!important;
+    gap:10px!important;
+  }
+  #payment .payment-card[data-payment-method="diamonds"] .recommended,
+  #payment .payment-card[data-payment-method="membership"] .recommended{
+    padding:5px 8px!important;
+    font-size:10px!important;
+    white-space:normal!important;
+  }
+  #payment .payment-card[data-payment-method="diamonds"] .payment-icon,
+  #payment .payment-card[data-payment-method="membership"] .payment-icon{
+    width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important;font-size:31px!important;
+  }
+}
