@@ -710,11 +710,19 @@ function accountCard(a){
         :'<span class="tag reservation-unavailable">✦ الحجز غير متاح</span>';
     const createdAt=Date.parse(a.created_at||'');
     const now=Date.now();
-    // Special launch window: only accounts added from 11 Dec 2026, 23:00
-    // Morocco time are marked; the badge expires for all of them at 13 Dec, 23:00.
-    const newBadgeWindowStart=Date.parse('2026-12-11T23:00:00+00:00');
-    const newBadgeWindowEnd=newBadgeWindowStart+(48*60*60*1000);
-    const isNewAccount=Number.isFinite(createdAt)&&createdAt>=newBadgeWindowStart&&createdAt<=now&&now<newBadgeWindowEnd;
+    // Keep the six accounts from the initial launch batch; future accounts
+    // added after this rollout receive their own exact 48-hour badge period.
+    const initialNewAccountIds=new Set([
+        'd90948a4-ab07-43da-86c3-3b66a193ad3d',
+        '740d2faf-50a2-4e1b-b838-8f9edb52e251',
+        '424a9cba-0e8b-4fe3-aa15-9c04e5e621a6',
+        'd0fba968-87e0-43dc-b001-32546387c800',
+        'b7e2407a-3593-4f57-99b4-ee458f855c80',
+        '75337196-a1d4-4479-9884-1720a75892cd'
+    ]);
+    const newBadgeRolloutStart=Date.parse('2026-12-12T00:32:00Z');
+    const isEligibleNewAccount=initialNewAccountIds.has(String(a.id))||createdAt>=newBadgeRolloutStart;
+    const isNewAccount=Number.isFinite(createdAt)&&createdAt>0&&createdAt<=now&&isEligibleNewAccount&&(now-createdAt)<48*60*60*1000;
     const newAccountBadge=isNewAccount?'<span class="rima-new-account-badge"><i aria-hidden="true">✦</i> جديد <i aria-hidden="true">✦</i></span>':'';
     return '<article class="dynamic-card account-showcase-card rima-account-teaser">'
         +(img?'<img src="'+esc(img)+'" alt="'+esc(a.title)+'" loading="lazy">':'<div class="account-card-placeholder">🎮</div>')
