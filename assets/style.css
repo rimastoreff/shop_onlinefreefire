@@ -9457,3 +9457,97 @@ body.dark-mode #accountOrder .rima-reservation-auto-scroll .rima-auto-scroll-arr
  #accountOrder #reservationPlayerCard .rima-player-copy-button{min-width:84px!important;min-height:43px!important;padding:8px 9px!important;font-size:11px!important}
  #accountOrder .rima-reservation-auto-scroll{gap:9px!important;padding:11px!important}
 }
+
+
+/* V25 — refined reservation navigation, help center and returning-customer release note */
+#accountOrder #reservationPlayerCard.hidden{display:none!important}
+#accountOrder #reservationRechargeDetails.hidden{display:none!important}
+#accountOrder .rima-reservation-auto-scroll .rima-auto-scroll-copy b{letter-spacing:.05px}
+.rima-help-quick-button{
+ display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;padding:0;
+ border:1px solid #1f9b65;border-radius:12px;
+ background:linear-gradient(145deg,#eafff3,#c9f5dc);color:#137849;
+ font-family:inherit;font-size:14px;font-weight:1000;line-height:1;
+ box-shadow:0 4px 12px rgba(28,145,91,.16);cursor:pointer;
+ transition:transform .18s ease,box-shadow .18s ease
+}
+.rima-help-quick-button:hover{transform:translateY(-2px);box-shadow:0 7px 16px rgba(28,145,91,.22)}
+.rima-help-quick-button:active{transform:scale(.94)}
+body.dark-mode .rima-help-quick-button{background:linear-gradient(145deg,#183c2d,#20533a);border-color:#399b6d;color:#baf5d2}
+.rima-help-panel{max-width:590px}
+.rima-help-question-list{display:grid;gap:10px;margin-top:18px}
+.rima-help-question{
+ display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;
+ border:1px solid #e1d2e9;border-radius:17px;
+ background:linear-gradient(120deg,#fff 0%,#fbf5ff 58%,#fff9f4 100%);
+ color:var(--text,#42364e);text-align:right;font-family:inherit;cursor:pointer;
+ box-shadow:0 6px 16px rgba(73,48,95,.06);transition:transform .18s ease,border-color .18s ease
+}
+.rima-help-question:hover{transform:translateY(-2px);border-color:#b99acb}
+.rima-help-question-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid #ddc7e8;border-radius:14px;background:linear-gradient(135deg,#f5e8fb,#fff0f6);color:#78558d;font-size:20px;font-weight:900}
+.rima-help-question>span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.rima-help-question b{font-size:13px;font-weight:1000;color:var(--text,#42364e)}
+.rima-help-question small{font-size:10px;line-height:1.6;color:var(--muted,#8d8195)}
+.rima-help-question i{font-style:normal;font-size:21px;color:#9674a8}
+.rima-help-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 15px;padding:8px 12px;border:1px solid #dfd0e8;border-radius:12px;background:#fbf6ff;color:#72518a;font:inherit;font-size:11px;font-weight:900;cursor:pointer}
+.rima-help-answer-body{margin-top:17px;padding:17px;text-align:right;border:1px solid #e6d9ed;border-radius:18px;background:linear-gradient(145deg,#fff,#fbf7fd)}
+.rima-help-answer-body p,.rima-help-answer-body li{font-size:12px;line-height:2;color:#695d73}
+.rima-help-answer-body p{margin:0 0 12px}
+.rima-help-answer-body ol,.rima-help-answer-body ul{margin:7px 0 15px;padding-right:22px}
+.rima-help-answer-body li{padding:2px 0}
+.rima-help-answer-body b{color:#624174;font-weight:1000}
+.rima-help-note{padding:11px 13px!important;border-right:3px solid #65a77d;border-radius:10px;background:#eff9f2;color:#477457!important}
+.rima-help-instagram-handle{margin:9px 0 0!important;text-align:center;font-weight:1000;letter-spacing:.5px;color:#805a9b!important}
+body.dark-mode .rima-help-question{background:linear-gradient(120deg,#302638,#392d43);border-color:#655273;color:#f5edf8}
+body.dark-mode .rima-help-question b{color:#f5edf8}
+body.dark-mode .rima-help-question small{color:#c6b7cf}
+body.dark-mode .rima-help-question-icon{background:linear-gradient(135deg,#493653,#382b45);border-color:#70577f;color:#ead8f4}
+body.dark-mode .rima-help-question i{color:#d9bce6}
+body.dark-mode .rima-help-back{background:#392d43;border-color:#70577f;color:#eadcf3}
+body.dark-mode .rima-help-answer-body{background:linear-gradient(145deg,#302638,#382b43);border-color:#655273}
+body.dark-mode .rima-help-answer-body p,body.dark-mode .rima-help-answer-body li{color:#dfd2e6}
+body.dark-mode .rima-help-answer-body b{color:#f0d8fa}
+body.dark-mode .rima-help-note{background:#203b2d;color:#bfe8cd!important;border-right-color:#63b887}
+.rima-version-intro-toast{
+ position:fixed;z-index:10020;top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;
+ display:flex;align-items:center;gap:12px;width:min(520px,calc(100vw - 26px));
+ padding:15px 42px 17px 15px;transform:translateX(-50%);
+ border:1px solid #d9c2e6;border-radius:19px;
+ background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(250,241,251,.98) 58%,rgba(255,247,239,.98));
+ color:#493454;box-shadow:0 15px 42px rgba(67,43,84,.22);
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ animation:rimaVersionIntroIn .35s ease-out both;overflow:hidden
+}
+.rima-version-intro-close{
+ position:absolute;top:8px;right:9px;display:grid;place-items:center;width:26px;height:26px;
+ border:1px solid #e5d7eb;border-radius:50%;background:#fff;color:#765c82;
+ font-size:19px;line-height:1;cursor:pointer
+}
+.rima-version-intro-mark{
+ display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;
+ border:1px solid #dfc7a0;border-radius:15px;
+ background:linear-gradient(135deg,#fff1d8,#f7e8fa);color:#9a7440;font-size:22px
+}
+.rima-version-intro-copy{display:flex;min-width:0;flex-direction:column;gap:4px}
+.rima-version-intro-copy small{color:#a07c47;font-size:9px;font-weight:1000;letter-spacing:1.2px}
+.rima-version-intro-copy strong{font-size:13px;font-weight:1000;line-height:1.6}
+.rima-version-intro-copy p{margin:0;color:#807188;font-size:10px;line-height:1.7}
+.rima-version-intro-progress{position:absolute;right:0;bottom:0;left:0;height:3px;background:linear-gradient(90deg,#e9a0c5,#a58bd1,#d7b46b);transform-origin:right;animation:rimaVersionIntroProgress 4s linear forwards}
+.rima-version-intro-leaving{animation:rimaVersionIntroOut .25s ease-in forwards}
+body.dark-mode .rima-version-intro-toast{background:linear-gradient(135deg,rgba(43,34,52,.98),rgba(54,40,62,.98));border-color:#765d85;color:#f4e9fa;box-shadow:0 15px 42px rgba(0,0,0,.4)}
+body.dark-mode .rima-version-intro-close{background:#44354f;border-color:#70577f;color:#f0e5f6}
+body.dark-mode .rima-version-intro-mark{background:linear-gradient(135deg,#49394c,#3d3048);border-color:#80658f;color:#e9c98d}
+body.dark-mode .rima-version-intro-copy small{color:#d8b77e}
+body.dark-mode .rima-version-intro-copy p{color:#c7b7d1}
+@keyframes rimaVersionIntroIn{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes rimaVersionIntroOut{to{opacity:0;transform:translate(-50%,-9px)}}
+@keyframes rimaVersionIntroProgress{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media(max-width:440px){
+ .rima-help-quick-button{flex-basis:31px;width:31px;height:31px;border-radius:11px;font-size:12px}
+ .rima-help-question{gap:9px;padding:11px}
+ .rima-help-question-icon{flex-basis:37px;width:37px;height:37px}
+ .rima-version-intro-toast{gap:9px;padding:13px 39px 15px 11px}
+ .rima-version-intro-mark{flex-basis:37px;width:37px;height:37px}
+ .rima-version-intro-copy strong{font-size:12px}
+ .rima-version-intro-copy p{font-size:9px}
+}

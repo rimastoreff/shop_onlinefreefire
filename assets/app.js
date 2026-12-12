@@ -73,16 +73,30 @@ try{
     window.scrollTo(0,0);
 }catch(_){}
 const hideWelcomeKey='rima_store_hide_welcome_v1';
-const versionIntroKey='rima_store_version_intro_v2';
+const versionIntroKey='rima_store_version_intro_v3';
 function isWelcomeHidden(){return safeStorage.getItem(hideWelcomeKey)==='1'}
 async function showRegisteredVersionIntro(){
     if(!profile?.token)return;
     const key=versionIntroKey+'_'+String(profile.token);
     if(safeStorage.getItem(key)==='1')return;
-    const overlay=showStoreLoading('جاري تحميل آخر إصدار للموقع...');
-    await new Promise(resolve=>setTimeout(resolve,3000));
-    hideStoreLoading();
     safeStorage.setItem(key,'1');
+    const previous=$('#rimaVersionIntroToast');
+    if(previous)previous.remove();
+    const notice=document.createElement('section');
+    notice.id='rimaVersionIntroToast';
+    notice.className='rima-version-intro-toast';
+    notice.setAttribute('role','status');
+    notice.setAttribute('aria-live','polite');
+    notice.setAttribute('dir','rtl');
+    notice.innerHTML='<button type="button" class="rima-version-intro-close" aria-label="إغلاق">×</button><span class="rima-version-intro-mark" aria-hidden="true">✦</span><div class="rima-version-intro-copy"><small>RIMA STORE FF · إصدار جديد</small><strong>نتمنى أن يعجبكم آخر إصدار من المتجر</strong><p>طوّرنا تجربتكم بعناية، ونتمنى لكم تصفحاً أسهل وأجمل. شكراً لوجودكم معنا.</p></div><span class="rima-version-intro-progress" aria-hidden="true"></span>';
+    document.body.appendChild(notice);
+    let timer=window.setTimeout(closeVersionIntro,4000);
+    function closeVersionIntro(){
+        window.clearTimeout(timer);
+        notice.classList.add('rima-version-intro-leaving');
+        window.setTimeout(()=>notice.remove(),260);
+    }
+    notice.querySelector('.rima-version-intro-close').addEventListener('click',closeVersionIntro);
 }
 
 
@@ -436,25 +450,59 @@ $('#modal')?.addEventListener('click',event=>{
     if(event.target?.id==='modal')closeModal();
 });
 
-// Polished help panel; keep the original help guidance text intact.
-$('#helpBtn')?.addEventListener('click',()=>{
-    openModal(`
-        <section class="rima-help-panel" dir="rtl">
-            <div class="rima-help-emblem" aria-hidden="true">ⓘ</div>
-            <span class="rima-help-kicker">RIMA STORE FF</span>
-            <h2>المساعدة والدعم</h2>
-            <p class="rima-help-intro">نحن هنا لمساعدتك على استخدام المتجر بسهولة.</p>
-            <div class="rima-help-step">
-                <span class="rima-help-step-icon">↻</span>
-                <div><strong>تحديث الصفحة</strong><p>إذا لم تظهر لك المعلومات أو التغييرات، جرّب تحديث الصفحة.</p></div>
-            </div>
-            <div class="rima-help-step">
-                <span class="rima-help-step-icon">♡</span>
-                <div><strong>هل ما زالت المشكلة؟</strong><p>إذا واجهت مشكلاً، يمكنك تحديث الصفحة. وإذا استمر المشكل تواصل معنا عبر Instagram.</p></div>
-            </div>
-            <a class="rima-help-contact" href="https://www.instagram.com/rima.store.freefire/" target="_blank" rel="noopener noreferrer">التواصل عبر Instagram <span aria-hidden="true">↗</span></a>
-        </section>
-    `);
+const rimaHelpAnswers={
+    buy:{
+        title:'كيف أشتري الحساب؟',
+        icon:'✦',
+        body:'<p>اختَر الحساب الذي أعجبك من قسم حسابات البنات أو حسابات الشباب، ثم افتح صفحة الحساب وراجع الصور والتفاصيل والسعر بعناية.</p><ol><li>اضغط على زر <b>شراء الحساب</b>.</li><li>إذا طُلب منك التسجيل، احفظ اسمك للمتابعة.</li><li>اختر طريقة الأداء المتاحة واتبع المعلومات الظاهرة أمامك.</li><li>راجع ملخص الطلب، ثم أرسل الطلب وانتظر مراجعة المتجر.</li><li>يمكنك متابعة حالة الطلب من الإشعارات أو من صفحة حساباتي المحجوزة عندما تصبح متاحة.</li></ol><p class="rima-help-note">تأكد من مراجعة تفاصيل الحساب والطريقة المختارة قبل إرسال الطلب.</p>'
+    },
+    payment:{
+        title:'ما هي طرق الدفع؟',
+        icon:'◇',
+        body:'<p>يعرض المتجر طرق الأداء المتاحة حسب الخدمة والحساب المختار:</p><ul><li><b>الجواهر 💎:</b> طريقة متاحة لجميع الدول، ويُطلب منك معرّف اللاعب داخل اللعبة فقط.</li><li><b>Orange 🍊:</b> تعبئة Orange بالمغرب، مع إدخال كود التعبئة وقيمته.</li><li><b>Inwi:</b> تعبئة Inwi بالمغرب، مع إدخال كود التعبئة وقيمته.</li></ul><p>قد تختلف الطرق حسب إعدادات كل حساب. ستظهر لك فقط الطرق المفعّلة، وستجد تعليماتها داخل نموذج الطلب.</p><p class="rima-help-note">لا تُدخل معرّف اللاعب في خانات Orange أو Inwi؛ فهذه الطرق مخصصة لكود التعبئة وقيمته.</p>'
+    },
+    reserve:{
+        title:'كيف أحجز حساباً؟',
+        icon:'▣',
+        body:'<p>الحجز متاح فقط للحسابات التي يظهر عليها أن الحجز متاح.</p><ol><li>افتح الحساب الذي تريد حجزه.</li><li>اضغط على <b>حجز الحساب</b>.</li><li>اختر إحدى طرق الحجز الظاهرة أمامك.</li><li>في حالة الجواهر، ستجد معرّف اللاعب مع زر النسخ.</li><li>في حالة Orange أو Inwi، أدخل كود التعبئة وحدد القيمة المطابقة له.</li><li>راجع البيانات وأرسل طلب الحجز، ثم انتظر رد المتجر.</li></ol><p>بعد مراجعة الطلب، ستظهر حالته وتفاصيله في صفحة <b>حساباتي المحجوزة</b>.</p><p class="rima-help-note">الصور الخاصة بإثبات الأداء اختيارية إذا ظهر بجانبها أنها اختيارية.</p>'
+    },
+    contact:{
+        title:'كيف أتواصل مع صاحب المتجر؟',
+        icon:'♡',
+        body:'<p>للتواصل أو الاستفسار عن حساب أو طلب، راسلنا مباشرة عبر حساب Instagram الرسمي للمتجر.</p><p>اكتب سؤالك بوضوح، وإذا كان استفسارك عن طلب سابق فاذكر عنوان الحساب أو تفاصيل الطلب دون إرسال كلمات المرور أو بياناتك السرية.</p><a class="rima-help-contact" href="https://www.instagram.com/rima.store.freefire/" target="_blank" rel="noopener noreferrer">فتح Instagram الرسمي <span aria-hidden="true">↗</span></a><p class="rima-help-instagram-handle" dir="ltr">@rima.store.freefire</p>'
+    }
+};
+function openRimaHelpHome(){
+    openModal(`<section class="rima-help-panel rima-help-home" dir="rtl">
+        <div class="rima-help-emblem" aria-hidden="true">!؟</div>
+        <span class="rima-help-kicker">RIMA STORE FF · HELP CENTER</span>
+        <h2>ماذا تريد أن تعرف على الموقع؟</h2>
+        <p class="rima-help-intro">اختر سؤالك، وستظهر لك صفحة مستقلة تشرح كل شيء خطوة بخطوة.</p>
+        <div class="rima-help-question-list">
+            <button type="button" class="rima-help-question" data-help-question="buy"><span class="rima-help-question-icon">✦</span><span><b>كيف أشتري الحساب؟</b><small>من اختيار الحساب حتى إرسال الطلب</small></span><i>←</i></button>
+            <button type="button" class="rima-help-question" data-help-question="payment"><span class="rima-help-question-icon">◇</span><span><b>ما هي طرق الدفع؟</b><small>تعرّف على كل وسيلة أداء وشروطها</small></span><i>←</i></button>
+            <button type="button" class="rima-help-question" data-help-question="reserve"><span class="rima-help-question-icon">▣</span><span><b>كيف أحجز حساباً؟</b><small>شرح خطوات الحجز حسب الطريقة</small></span><i>←</i></button>
+            <button type="button" class="rima-help-question" data-help-question="contact"><span class="rima-help-question-icon">♡</span><span><b>كيف أتواصل مع صاحب المتجر؟</b><small>تواصل مباشر عبر Instagram الرسمي</small></span><i>←</i></button>
+        </div>
+    </section>`);
+}
+function openRimaHelpAnswer(key){
+    const item=rimaHelpAnswers[key];
+    if(!item)return;
+    openModal(`<section class="rima-help-panel rima-help-answer" dir="rtl">
+        <button type="button" class="rima-help-back" data-help-back>→ العودة إلى الأسئلة</button>
+        <div class="rima-help-emblem" aria-hidden="true">${item.icon}</div>
+        <span class="rima-help-kicker">RIMA STORE FF · دليل المتجر</span>
+        <h2>${item.title}</h2>
+        <div class="rima-help-answer-body">${item.body}</div>
+    </section>`);
+}
+$('#helpBtn')?.addEventListener('click',event=>{event.preventDefault();openRimaHelpHome();});
+$('#rimaHelpQuickButton')?.addEventListener('click',openRimaHelpHome);
+document.addEventListener('click',event=>{
+    const question=event.target.closest('[data-help-question]');
+    if(question){openRimaHelpAnswer(question.dataset.helpQuestion);return;}
+    if(event.target.closest('[data-help-back]'))openRimaHelpHome();
 });
 
 function getToken(){return profile?.token||''}
@@ -1259,10 +1307,11 @@ function showAccountReservation(a){
         if(playerCard)playerCard.classList.toggle('hidden',method.key!=='diamonds');
         const autoScrollButton=$('#reservationAutoScroll');
         if(autoScrollButton){
-            const targetLabel=method.key==='diamonds'?'معرّف اللاعب':'معلومات التعبئة';
+            const isDiamonds=method.key==='diamonds';
+            const targetLabel=isDiamonds?'معرّف اللاعب':'معلومات التعبئة';
             autoScrollButton.querySelector('b').textContent='انتقل إلى '+targetLabel;
-            autoScrollButton.querySelector('small').textContent='اضغط للانتقال مباشرة إلى '+(method.key==='diamonds'?'رقم اللاعب ونسخه':'خانات كود التعبئة');
-            autoScrollButton.dataset.target=method.key==='diamonds'?'reservationPlayerCard':'reservationRechargeDetails';
+            autoScrollButton.querySelector('small').textContent=isDiamonds?'انتقل مباشرة إلى معرّف اللاعب ونسخه.':'انتقل مباشرة إلى خانات كود التعبئة وقيمتها.';
+            autoScrollButton.dataset.target=isDiamonds?'reservationPlayerCard':'reservationRechargeDetails';
         }
         const rechargeDetails=$('#reservationRechargeDetails');
         if(rechargeDetails){
@@ -1294,9 +1343,16 @@ function showAccountReservation(a){
         $('#reservationHeading').textContent='اختر طريقة الحجز';
     };
     $('#reservationAutoScroll').onclick=()=>{
-        const targetId=$('#reservationAutoScroll')?.dataset.target;
+        const button=$('#reservationAutoScroll');
+        const targetId=button?.dataset.target;
         const target=targetId?document.getElementById(targetId):null;
-        if(target&&!target.classList.contains('hidden'))target.scrollIntoView({behavior:'smooth',block:'center'});
+        if(!target||target.classList.contains('hidden'))return;
+        target.scrollIntoView({behavior:'smooth',block:'end',inline:'nearest'});
+        const scroller=$('#accountPurchasePage .account-purchase-content');
+        if(scroller){
+            const targetBottom=target.getBoundingClientRect().bottom-scroller.getBoundingClientRect().top+scroller.scrollTop;
+            scroller.scrollTo({top:Math.max(0,targetBottom-scroller.clientHeight+18),behavior:'smooth'});
+        }
     };
     $('#copyReservationPlayer').onclick=async()=>{
         const button=$('#copyReservationPlayer');
