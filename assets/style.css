@@ -7864,3 +7864,162 @@ body.dark-mode :where(button,a,[role="button"],input[type="button"],input[type="
     font-size: 12px !important;
   }
 }
+
+
+/* RIMA STORE — visual clarity refresh: category cards, buttons and responsive text */
+:root{
+  --rima-focus:#8d70bd;
+  --rima-girls:#c65b91;
+  --rima-boys:#4f83c2;
+  --rima-green:#438b69;
+  --rima-orange:#bd783d;
+}
+body{line-height:1.75}
+.section-tag{font-size:13px!important;letter-spacing:.04em}
+.section-heading p,.hero-description,.about-card p,.payment-card p,.contact-box p,.notice,.footer-content p{font-size:14px!important;line-height:1.95!important}
+.hero-label{font-size:13px!important}
+.hero-actions a,.account-explore-button,.instagram-button,.nav-button,.primary-button,.secondary-button{
+  min-height:46px;
+  padding:12px 19px;
+  font-size:14px!important;
+  font-weight:900!important;
+  border-radius:14px!important;
+  letter-spacing:0;
+}
+.primary-button,.account-explore-button{
+  background:linear-gradient(120deg,#c75f98,#8768bd)!important;
+  color:#fff!important;
+  border:1px solid rgba(255,255,255,.25)!important;
+  box-shadow:0 7px 18px rgba(153,91,153,.2);
+}
+.secondary-button{
+  background:var(--white)!important;
+  color:var(--purple-dark)!important;
+  border:2px solid #a58bd1!important;
+}
+.instagram-button{
+  background:linear-gradient(120deg,#bd548f,#805fb7)!important;
+  color:#fff!important;
+  border:1px solid rgba(255,255,255,.3)!important;
+}
+.nav-button{background:#f5e8f1!important;color:#824c79!important;border:1px solid #d9b7d0!important}
+.theme-toggle,.header-theme-toggle,.menu-button{
+  border:1px solid #a58bd1!important;
+  box-shadow:0 3px 10px rgba(100,75,130,.1);
+}
+.payment-card{
+  border-width:1.5px!important;
+  min-height:190px;
+}
+.payment-card:nth-child(1){border-color:#e58b35!important}
+.payment-card:nth-child(2){border-color:#d65a68!important}
+.payment-card:nth-child(3){border-color:#668ec5!important}
+.payment-card:nth-child(4){border-color:#c36f9d!important}
+.payment-card:nth-child(5){border-color:#648fbd!important}
+.payment-card h3{font-size:16px!important;font-weight:900!important}
+.payment-card p{font-size:13px!important}
+.payment-card:nth-child(1) .payment-icon{background:#fff0dc!important;color:#a95e19}
+.payment-card:nth-child(2) .payment-icon{background:#ffeaed!important;color:#b63d4c}
+.payment-card:nth-child(3) .payment-icon{background:#e9f0ff!important;color:#4d72ad}
+.payment-card:nth-child(4) .payment-icon{background:#fce8f2!important;color:#a74f80}
+.payment-card:nth-child(5) .payment-icon{background:#e8f1ff!important;color:#4e79b3}
+.about-card{border-width:1.5px!important}
+.about-card:nth-child(1){border-color:#c58bb2!important}
+.about-card:nth-child(2){border-color:#8da8d4!important}
+.about-card:nth-child(3){border-color:#7cae98!important}
+.category-picker-page .section-heading h1{font-size:clamp(27px,4vw,36px)!important;font-weight:1000!important}
+.category-picker-page .section-heading p{font-size:15px!important}
+.category-picker-page .gender-choice-grid{gap:24px!important}
+.category-picker-page .gender-choice-card{
+  min-height:310px!important;
+  padding:30px 24px!important;
+  border-width:2px!important;
+  border-radius:27px!important;
+  box-shadow:0 14px 35px rgba(35,25,45,.09)!important;
+  gap:8px;
+}
+.category-picker-page .girls-choice{
+  border-color:#d36b9e!important;
+  background:linear-gradient(145deg,#fff7fb,#fce7f1 60%,#f5eaff)!important;
+}
+.category-picker-page .boys-choice{
+  border-color:#6596d0!important;
+  background:linear-gradient(145deg,#f8fbff,#e5efff 60%,#eeeaff)!important;
+}
+.category-picker-page .girls-choice:before{background:linear-gradient(180deg,#e779ad,#b34c83)!important;width:7px!important}
+.category-picker-page .boys-choice:before{background:linear-gradient(180deg,#6da5e6,#536db6)!important;width:7px!important}
+.category-picker-page .gender-choice-icon{
+  width:94px!important;height:94px!important;border-radius:27px!important;
+  border:2px solid currentColor!important;
+}
+.category-picker-page .girls-choice .gender-choice-icon{background:#f8d7e7!important;color:#a83f76!important}
+.category-picker-page .boys-choice .gender-choice-icon{background:#d7e7ff!important;color:#3f6da9!important}
+.category-picker-page .gender-choice-card h2{font-size:clamp(23px,3vw,29px)!important;font-weight:1000!important;margin:9px 0!important}
+.category-picker-page .girls-choice h2{color:#8d315f!important}
+.category-picker-page .boys-choice h2{color:#315f9c!important}
+.category-picker-page .gender-choice-card p{font-size:14px!important;color:#4f4657!important;line-height:2!important}
+.category-picker-page .girls-choice .account-explore-button{background:linear-gradient(120deg,#c9508b,#a33c78)!important}
+.category-picker-page .boys-choice .account-explore-button{background:linear-gradient(120deg,#477fc2,#5968b5)!important}
+.category-picker-page .gender-choice-card:focus-visible{outline:4px solid #a58bd1!important;outline-offset:4px!important}
+body.dark-mode .category-picker-page .girls-choice{
+  background:linear-gradient(145deg,#30202c,#392332 60%,#2d2539)!important;
+  border-color:#d77cac!important;
+}
+body.dark-mode .category-picker-page .boys-choice{
+  background:linear-gradient(145deg,#202a39,#253449 60%,#2c2940)!important;
+  border-color:#82aee5!important;
+}
+body.dark-mode .category-picker-page .girls-choice .gender-choice-icon{background:#4a2b40!important;color:#ffadd2!important}
+body.dark-mode .category-picker-page .boys-choice .gender-choice-icon{background:#263d5b!important;color:#a9ceff!important}
+body.dark-mode .category-picker-page .girls-choice h2{color:#ffc1dc!important}
+body.dark-mode .category-picker-page .boys-choice h2{color:#c0dcff!important}
+body.dark-mode .category-picker-page .gender-choice-card p{color:#f1eaf4!important}
+body.dark-mode .back-link{background:#292430!important;color:#e8d8f5!important;border-color:#665574!important}
+body.dark-mode .payment-card{background:#211e27!important}
+body.dark-mode .payment-card:nth-child(1){border-color:#e6a04f!important}
+body.dark-mode .payment-card:nth-child(2){border-color:#e17b87!important}
+body.dark-mode .payment-card:nth-child(3){border-color:#8eace1!important}
+body.dark-mode .payment-card:nth-child(4){border-color:#e09ac0!important}
+body.dark-mode .payment-card:nth-child(5){border-color:#8fb8e8!important}
+body.dark-mode .about-card{background:#211e27!important}
+body.dark-mode .about-card:nth-child(1){border-color:#bd83a9!important}
+body.dark-mode .about-card:nth-child(2){border-color:#819bc8!important}
+body.dark-mode .about-card:nth-child(3){border-color:#78a990!important}
+body.dark-mode .secondary-button{background:#292430!important;color:#e8d8f5!important;border-color:#b59bdc!important}
+body.dark-mode .nav-button{background:#382b3c!important;color:#f4d5e8!important;border-color:#8d668a!important}
+body.dark-mode .payment-card p,body.dark-mode .about-card p{color:#e7deec!important}
+button:disabled,[aria-disabled="true"]{opacity:.58;cursor:not-allowed!important}
+a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:3px solid #b78cda!important;outline-offset:3px!important}
+@media(max-width:760px){
+  .hero{padding:48px 0!important}
+  section{padding:52px 0!important}
+  .container{width:min(94%,1120px)!important}
+  .hero-description,.section-heading p,.about-card p,.payment-card p,.contact-box p,.notice{font-size:13px!important}
+  .payment-card{min-height:172px!important}
+  .payment-card h3{font-size:14px!important}
+  .payment-card p{font-size:12px!important}
+  .category-picker-page .gender-choice-card{min-height:265px!important}
+}
+@media(max-width:620px){
+  .category-picker-page .gender-choice-grid{grid-template-columns:1fr!important;gap:16px!important}
+  .category-picker-page .gender-choice-card{min-height:250px!important;padding:24px 18px!important}
+  .category-picker-page .gender-choice-icon{width:82px!important;height:82px!important}
+  .category-picker-page .gender-choice-card h2{font-size:24px!important}
+  .category-picker-page .gender-choice-card p{font-size:13px!important}
+  .category-picker-page .account-explore-button{font-size:13px!important;min-height:44px}
+  .hero-actions a{width:100%;max-width:320px}
+  .payment-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+  .payment-card{min-height:178px!important;padding:58px 11px 16px!important}
+  .payment-card h3{font-size:13px!important}
+  .payment-card p{font-size:12px!important}
+  .recommended,.all-countries,.morocco-only{font-size:10px!important}
+}
+@media(max-width:390px){
+  .payment-grid{grid-template-columns:1fr!important}
+  .payment-card{min-height:145px!important;padding:58px 15px 16px!important}
+  .payment-card h3{font-size:15px!important}
+  .payment-card p{font-size:13px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .gender-choice-card,.payment-card,.about-card,.primary-button,.secondary-button{transition:none!important}
+}
