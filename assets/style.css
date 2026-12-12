@@ -7729,3 +7729,16 @@ body.dark-mode .rima-new-account-badge i{color:#fff}
  transform:scale(.985);
  transition-duration:.08s!important;
 }
+
+/* V25.1 — reliable touch targets across the storefront */
+button, a, [role="button"], [data-account], [data-offer], [data-category-target],
+input[type="button"], input[type="submit"], label.choice {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button:not(:disabled), a, [role="button"], [data-account], [data-offer], [data-category-target] {
+  cursor: pointer;
+  pointer-events: auto;
+}
+.store-loading-overlay:not(.visible) { pointer-events: none !important; }
+.modal.hidden { display: none !important; pointer-events: none !important; }
