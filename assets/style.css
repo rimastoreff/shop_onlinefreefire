@@ -9565,3 +9565,21 @@ body.dark-mode .rima-version-intro-content p{color:#c7b7d1}
  .rima-version-intro-copy strong{font-size:12px}
  .rima-version-intro-copy p{font-size:9px}
 }
+
+
+/* V26 — high-visibility cyan help shortcut */
+.rima-help-quick-button{
+ border:1px solid #087fbd!important;
+ background:linear-gradient(145deg,#35d8f2,#00a6df)!important;
+ color:#062b43!important;
+ box-shadow:0 4px 14px rgba(0,166,223,.34),0 0 0 2px rgba(53,216,242,.16)!important;
+}
+.rima-help-quick-button:hover{
+ box-shadow:0 7px 18px rgba(0,166,223,.42),0 0 0 3px rgba(53,216,242,.20)!important;
+}
+body.dark-mode .rima-help-quick-button{
+ border-color:#58e5ff!important;
+ background:linear-gradient(145deg,#16b9dc,#087da9)!important;
+ color:#fff!important;
+ box-shadow:0 4px 15px rgba(22,185,220,.35),0 0 0 2px rgba(88,229,255,.15)!important;
+}
