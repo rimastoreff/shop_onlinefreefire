@@ -8908,3 +8908,146 @@ body.dark-mode .rima-detail-reservation-inwi{background:#3b2631;border-color:#a6
     .rima-detail-reservation-title{font-size:11px}
     .rima-detail-reservation-price{font-size:11px;padding:4px 7px}
 }
+
+
+/* Shared purchase/reservation presentation and global-recommendation badge */
+#accountPurchasePage #accountOrder,
+#accountPurchasePage #accountReservationForm{
+ border:2px solid #c7a5d8!important;
+ background:linear-gradient(145deg,#fffaff,#f6eefb)!important;
+ box-shadow:0 14px 34px rgba(83,48,105,.13),inset 0 0 0 4px rgba(255,255,255,.75)!important;
+}
+#accountPurchasePage #accountOrder .purchase-block,
+#accountPurchasePage #accountReservationForm .purchase-block{
+ border-color:#dfcce8!important;background:#fff!important;
+}
+#accountPurchasePage #accountReservationForm .reserve-method-choice{
+ border-color:#d4c0df!important;background:linear-gradient(130deg,#fff,#f8f2fc)!important;
+}
+#accountPurchasePage #accountReservationForm .reserve-method-choice b{color:#392348!important}
+#accountPurchasePage #accountReservationForm .reserve-method-choice:has(input:checked){
+ border-color:#8e55aa!important;background:linear-gradient(130deg,#f0e1f8,#fff8ff)!important;
+ box-shadow:0 0 0 3px rgba(142,85,170,.14),0 8px 20px rgba(74,46,91,.12)!important
+}
+#accountPurchasePage #accountReservationForm .rima-selected-summary{
+ border-color:#9b73b1!important;background:linear-gradient(135deg,#f4eafa,#fff)!important
+}
+#accountPurchasePage #accountReservationForm .rima-selected-summary .rima-summary-label{color:#6e4b82!important}
+#accountPurchasePage #accountReservationForm .rima-selected-method-name{color:#40244f!important}
+#accountPurchasePage #accountReservationForm .rima-selected-summary .rima-summary-meta{color:#493b53!important}
+#accountPurchasePage #accountReservationForm .rima-selected-summary .rima-summary-meta b{color:#146c45!important}
+#accountPurchasePage #accountReservationForm .reserve-account-summary{
+ border-color:#bda0ce!important;background:linear-gradient(120deg,#f4eafa,#fff)!important
+}
+#accountPurchasePage #accountReservationForm .reserve-account-summary span{color:#65516f!important}
+#accountPurchasePage #accountReservationForm .reserve-account-summary strong{color:#432852!important}
+.rima-global-recommended{
+ display:inline-flex!important;align-items:center!important;align-self:flex-start!important;
+ width:max-content!important;max-width:100%!important;margin-top:3px!important;
+ padding:4px 9px!important;border:1px solid #c49a43!important;border-radius:999px!important;
+ background:linear-gradient(120deg,#fff3c9,#f7df9b)!important;color:#624414!important;
+ font-size:10px!important;font-weight:1000!important;line-height:1.5!important;
+ white-space:normal!important;box-shadow:0 3px 9px rgba(160,119,42,.12)!important
+}
+/* Recharge fields in purchase follow the same framed layout as reservation */
+#accountPurchasePage #accountOrder #rechargeArea,
+#accountPurchasePage #accountReservationForm #reservationRechargeDetails{
+ border:1.5px solid #cbb3d8!important;border-radius:17px!important;
+ background:#fff!important;padding:14px!important
+}
+#accountPurchasePage #accountOrder .recharge-row{
+ margin:10px 0!important;padding:13px!important;border:1.5px solid #d8c7e2!important;
+ border-radius:15px!important;background:linear-gradient(130deg,#fff,#faf6fd)!important;
+ box-shadow:0 5px 14px rgba(83,48,105,.05)!important
+}
+#accountPurchasePage #accountOrder .recharge-row>div:first-child{
+ margin-bottom:10px!important;color:#493452!important
+}
+#accountPurchasePage #accountOrder .recharge-row .grid-two{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important
+}
+#accountPurchasePage #accountOrder .recharge-row .field,
+#accountPurchasePage #accountReservationForm #reservationRechargeDetails .field{
+ min-width:0!important;margin:7px 0!important;padding:10px!important;
+ border:1px solid #e5d9eb!important;border-radius:12px!important;background:#fcfaff!important
+}
+#accountPurchasePage #accountOrder .recharge-row .field label,
+#accountPurchasePage #accountReservationForm #reservationRechargeDetails .field label{
+ display:block!important;margin:0 0 7px!important;color:#493452!important;
+ font-size:12px!important;font-weight:950!important
+}
+#accountPurchasePage #accountOrder .recharge-row .field input,
+#accountPurchasePage #accountOrder .recharge-row .field select,
+#accountPurchasePage #accountReservationForm #reservationRechargeDetails .field input,
+#accountPurchasePage #accountReservationForm #reservationRechargeDetails .field select{
+ width:100%!important;min-height:47px!important;padding:10px 12px!important;
+ border:1.5px solid #cbb6d7!important;border-radius:11px!important;
+ background:#fff!important;color:#34243e!important;font-size:14px!important;font-weight:750!important;
+ box-sizing:border-box!important
+}
+#accountPurchasePage #accountOrder .recharge-row .field input:focus,
+#accountPurchasePage #accountOrder .recharge-row .field select:focus,
+#accountPurchasePage #accountReservationForm #reservationRechargeDetails .field input:focus,
+#accountPurchasePage #accountReservationForm #reservationRechargeDetails .field select:focus{
+ outline:none!important;border-color:#9466ad!important;box-shadow:0 0 0 3px rgba(148,102,173,.13)!important
+}
+#accountPurchasePage #accountOrder .recharge-row .remove-row{
+ border:1px solid #e4c9d5!important;border-radius:10px!important;
+ background:#fff4f7!important;color:#984b68!important;font-weight:900!important
+}
+body.dark-mode #accountPurchasePage #accountOrder,
+body.dark-mode #accountPurchasePage #accountReservationForm{
+ background:linear-gradient(145deg,#211b29,#292232)!important;border-color:#80618f!important
+}
+body.dark-mode #accountPurchasePage #accountOrder .purchase-block,
+body.dark-mode #accountPurchasePage #accountReservationForm .purchase-block{
+ background:#292331!important;border-color:#665274!important
+}
+body.dark-mode #accountPurchasePage #accountReservationForm .reserve-method-choice{
+ background:linear-gradient(130deg,#30283a,#272230)!important;border-color:#826a91!important
+}
+body.dark-mode #accountPurchasePage #accountReservationForm .reserve-method-choice b{color:#f7effb!important}
+body.dark-mode #accountPurchasePage #accountReservationForm .reserve-method-choice:has(input:checked){
+ background:linear-gradient(130deg,#392b45,#30283a)!important;border-color:#a77cbd!important
+}
+body.dark-mode #accountPurchasePage #accountReservationForm .rima-selected-summary{
+ background:linear-gradient(135deg,#30283a,#292331)!important;border-color:#80618f!important
+}
+body.dark-mode #accountPurchasePage #accountReservationForm .rima-selected-summary .rima-summary-label,
+body.dark-mode #accountPurchasePage #accountReservationForm .rima-selected-summary .rima-selected-method-name,
+body.dark-mode #accountPurchasePage #accountReservationForm .rima-selected-summary .rima-summary-meta{color:#f0e7f5!important}
+body.dark-mode #accountPurchasePage #accountReservationForm .reserve-account-summary{
+ background:linear-gradient(120deg,#30283a,#292331)!important;border-color:#80618f!important
+}
+body.dark-mode #accountPurchasePage #accountReservationForm .reserve-account-summary span,
+body.dark-mode #accountPurchasePage #accountReservationForm .reserve-account-summary strong{color:#f0e7f5!important}
+body.dark-mode #accountPurchasePage #accountOrder #rechargeArea,
+body.dark-mode #accountPurchasePage #accountReservationForm #reservationRechargeDetails{
+ background:#292331!important;border-color:#665274!important
+}
+body.dark-mode #accountPurchasePage #accountOrder .recharge-row{
+ background:linear-gradient(130deg,#30283a,#292331)!important;border-color:#705b7d!important
+}
+body.dark-mode #accountPurchasePage #accountOrder .recharge-row>div:first-child,
+body.dark-mode #accountPurchasePage #accountOrder .recharge-row .field label,
+body.dark-mode #accountPurchasePage #accountReservationForm #reservationRechargeDetails .field label{color:#f0e7f5!important}
+body.dark-mode #accountPurchasePage #accountOrder .recharge-row .field,
+body.dark-mode #accountPurchasePage #accountReservationForm #reservationRechargeDetails .field{
+ background:#241f2b!important;border-color:#665274!important
+}
+body.dark-mode #accountPurchasePage #accountOrder .recharge-row .field input,
+body.dark-mode #accountPurchasePage #accountOrder .recharge-row .field select,
+body.dark-mode #accountPurchasePage #accountReservationForm #reservationRechargeDetails .field input,
+body.dark-mode #accountPurchasePage #accountReservationForm #reservationRechargeDetails .field select{
+ background:#211c28!important;color:#fff!important;border-color:#816a90!important
+}
+body.dark-mode .rima-global-recommended{
+ background:linear-gradient(120deg,#59451f,#40331f)!important;color:#ffedbd!important;border-color:#b28c43!important
+}
+@media(max-width:560px){
+ #accountPurchasePage #accountOrder .recharge-row .grid-two{grid-template-columns:1fr!important;gap:5px!important}
+ #accountPurchasePage #accountOrder .recharge-row{padding:10px!important}
+ #accountPurchasePage #accountOrder #rechargeArea,
+ #accountPurchasePage #accountReservationForm #reservationRechargeDetails{padding:10px!important}
+ .rima-global-recommended{font-size:9px!important;padding:4px 7px!important}
+}
