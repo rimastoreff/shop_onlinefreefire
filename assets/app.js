@@ -26,6 +26,27 @@ function createStoreId(){
     return Date.now().toString(36) + Math.random().toString(36).slice(2);
 }
 const $ = (s, root=document) => root.querySelector(s);
+
+// Early, capture-phase touch navigation: works even if later UI setup is delayed.
+document.addEventListener('click',event=>{
+    const target=event.target instanceof Element?event.target:null;
+    if(!target)return;
+    const account=target.closest('[data-account]');
+    const offer=target.closest('[data-offer]');
+    const category=target.closest('[data-category-target]');
+    let destination='';
+    if(account?.dataset.account)destination='#account/'+encodeURIComponent(account.dataset.account);
+    else if(offer?.dataset.offer)destination='#offer/'+encodeURIComponent(offer.dataset.offer);
+    else if(category?.dataset.categoryTarget&&['girls','boys'].includes(category.dataset.categoryTarget))destination='#'+category.dataset.categoryTarget;
+    if(!destination)return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if(location.hash===destination){
+        if(typeof route==='function')route().catch(error=>{console.error(error);toast('تعذر فتح الصفحة، تحقق من الاتصال.');});
+    }else{
+        location.hash=destination;
+    }
+},true);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = (v,currency='DH') => Number(v||0).toLocaleString('fr-MA') + ' ' + (currency||'DH');
 const profileKey='rima_customer_profile_v1';
