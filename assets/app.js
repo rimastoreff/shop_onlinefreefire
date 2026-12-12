@@ -1229,8 +1229,8 @@ function showAccountReservation(a){
         '<p class="purchase-mini-hint">اختر طريقة الحجز المناسبة. ستظهر لك الخانات الخاصة بها بعد الاختيار.</p>'+
         '<div class="purchase-choice-grid rima-method-grid">'+choices+'</div></section>'+
         '<section id="reservationDetailsStep" class="rima-purchase-details-step hidden">'+
-        '<div class="rima-details-top"><button type="button" id="reservationBack" class="rima-back-arrow" aria-label="الرجوع">←</button><h3 class="purchase-section-title">أكمل بيانات الحجز</h3></div>'+
-        '<div id="reservationPlayerCard" class="purchase-block rima-player-card hidden"><div class="rima-player-card-head"><span class="rima-player-card-icon">🎮</span><span class="rima-player-card-titles"><b>الحساب الذي ستُشحن فيه</b><small>معرّف اللاعب داخل اللعبة · Player ID</small></span><span class="rima-player-card-tag">معلومات الشحن</span></div><div class="rima-player-id-display"><span class="rima-player-id-label">PLAYER ID</span><strong dir="ltr">'+esc(playerId)+'</strong><button type="button" id="copyReservationPlayer" class="rima-player-copy-button"><span aria-hidden="true">⧉</span> نسخ ID</button></div><p class="rima-player-card-note">تأكد من رقم المعرّف قبل تأكيد الحجز. سيتم استخدامه لشحن الجواهر في الحساب الصحيح.</p></div>'+
+        '<div class="rima-details-top"><button type="button" id="reservationBack" class="rima-back-arrow" aria-label="الرجوع">←</button><h3 class="purchase-section-title">أكمل بيانات الحجز</h3></div><button type="button" id="reservationAutoScroll" class="rima-reservation-auto-scroll"><span class="rima-auto-scroll-icon" aria-hidden="true">↓</span><span class="rima-auto-scroll-copy"><b>انتقل إلى معلومات الحجز</b><small>اضغط للانتقال مباشرة إلى بيانات الشحن</small></span><span class="rima-auto-scroll-arrow" aria-hidden="true">⌄</span></button>'+
+        '<div id="reservationPlayerCard" class="purchase-block rima-player-card hidden"><div class="rima-player-card-head"><span class="rima-player-card-icon">🎮</span><span class="rima-player-card-titles"><b>الحساب الذي ستُشحن فيه</b><small>معرّف اللاعب داخل اللعبة · Player ID</small></span><span class="rima-player-card-tag">معلومات الشحن</span></div><div class="rima-player-id-display"><span class="rima-player-id-label">PLAYER ID</span><strong dir="ltr">'+esc(playerId)+'</strong><button type="button" id="copyReservationPlayer" class="rima-player-copy-button"><span aria-hidden="true">⧉</span> نسخ ID</button></div><p class="rima-player-card-note">تأكد من رقم المعرّف قبل تأكيد الحجز.</p></div>'+
         '<div id="reservationSelectedSummary" class="rima-selected-summary"></div>'+
          '<div id="reservationRechargeDetails" class="purchase-block rima-purchase-recharge-panel hidden"><h3 class="purchase-section-title"><span>02</span> معلومات التعبئة</h3><p class="purchase-mini-hint">الخانات المعلّمة بـ * إجبارية. أدخل كود التعبئة وحدد القيمة المطابقة له.</p><div class="rima-code-warning">تأكد أن كود التعبئة صحيح ومطابق للشبكة المختارة.</div><div class="field"><label id="reservationRechargeCodeLabel" for="reservationRechargeCode">كود التعبئة <b class="required-star">*</b></label><input id="reservationRechargeCode" inputmode="numeric" autocomplete="off" maxlength="40" pattern="[0-9]{4,40}" placeholder="أدخل كود التعبئة" dir="ltr" required></div><div class="field"><label for="reservationRechargeAmount">قيمة التعبئة <b class="required-star">*</b></label><select id="reservationRechargeAmount" required></select></div></div>' +
         '<div class="field proof-field reserve-proof-field"><div class="rima-proof-heading"><span class="rima-proof-icon">▧</span><span class="rima-proof-title-wrap"><b class="proof-field-title">صورة إثبات الشحن</b><small>أرفق صورة واضحة لعملية التعبئة إن توفرت.</small></span><span class="rima-proof-optional">اختياري</span></div>'+
@@ -1257,6 +1257,13 @@ function showAccountReservation(a){
         $('#reservationSelectedSummary').innerHTML='<span class="rima-summary-label">الطريقة المختارة</span><strong>'+method.label+'</strong><div class="rima-summary-meta"><span>قيمة الحجز: <b>'+method.amount.toLocaleString('fr-MA')+' '+method.unit+'</b></span>'+(method.key==='diamonds'?'':'<span>أدخل كود التعبئة وحدد القيمة المطابقة له.</span>')+'</div>';
         const playerCard=$('#reservationPlayerCard');
         if(playerCard)playerCard.classList.toggle('hidden',method.key!=='diamonds');
+        const autoScrollButton=$('#reservationAutoScroll');
+        if(autoScrollButton){
+            const targetLabel=method.key==='diamonds'?'معرّف اللاعب':'معلومات التعبئة';
+            autoScrollButton.querySelector('b').textContent='انتقل إلى '+targetLabel;
+            autoScrollButton.querySelector('small').textContent='اضغط للانتقال مباشرة إلى '+(method.key==='diamonds'?'رقم اللاعب ونسخه':'خانات كود التعبئة');
+            autoScrollButton.dataset.target=method.key==='diamonds'?'reservationPlayerCard':'reservationRechargeDetails';
+        }
         const rechargeDetails=$('#reservationRechargeDetails');
         if(rechargeDetails){
             const needsRecharge=['orange','inwi'].includes(method.key);
@@ -1285,6 +1292,11 @@ function showAccountReservation(a){
         methodStep.classList.remove('hidden');
         setTimeout(()=>methodStep.scrollIntoView({behavior:'smooth',block:'start'}),80);
         $('#reservationHeading').textContent='اختر طريقة الحجز';
+    };
+    $('#reservationAutoScroll').onclick=()=>{
+        const targetId=$('#reservationAutoScroll')?.dataset.target;
+        const target=targetId?document.getElementById(targetId):null;
+        if(target&&!target.classList.contains('hidden'))target.scrollIntoView({behavior:'smooth',block:'center'});
     };
     $('#copyReservationPlayer').onclick=async()=>{
         const button=$('#copyReservationPlayer');
