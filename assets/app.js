@@ -73,12 +73,12 @@ try{
     window.scrollTo(0,0);
 }catch(_){}
 const hideWelcomeKey='rima_store_hide_welcome_v1';
-const versionIntroKey='rima_store_version_intro_v3';
+const versionIntroKey='rima_store_version_intro_v4';
 function isWelcomeHidden(){return safeStorage.getItem(hideWelcomeKey)==='1'}
 async function showRegisteredVersionIntro(){
-    if(!profile?.token)return;
+    if(!profile?.token)return false;
     const key=versionIntroKey+'_'+String(profile.token);
-    if(safeStorage.getItem(key)==='1')return;
+    if(safeStorage.getItem(key)==='1')return false;
     safeStorage.setItem(key,'1');
     const previous=$('#rimaVersionIntroToast');
     if(previous)previous.remove();
@@ -92,7 +92,7 @@ async function showRegisteredVersionIntro(){
     notice.innerHTML='<button type="button" class="rima-version-intro-close" aria-label="إغلاق">×</button><div class="rima-version-intro-content"><span class="rima-version-intro-mark" aria-hidden="true">✦</span><small class="rima-version-intro-brand">RIMA STORE FF · إصدار جديد</small><strong>نتمنى أن يعجبكم آخر إصدار من المتجر</strong><p>طوّرنا تجربتكم بعناية، ونتمنى لكم تصفحاً أسهل وأجمل. شكراً لوجودكم معنا.</p><a class="rima-version-intro-instagram" href="https://www.instagram.com/rima.store.freefire/" target="_blank" rel="noopener noreferrer" aria-label="زيارة حسابنا على إنستغرام">@rima.store.freefire</a><span class="rima-version-intro-progress" aria-hidden="true"></span></div>';
     document.body.classList.add('rima-version-intro-active');
     document.body.appendChild(notice);
-    let timer=window.setTimeout(closeVersionIntro,4000);
+    let timer=window.setTimeout(closeVersionIntro,7000);
     function closeVersionIntro(){
         window.clearTimeout(timer);
         notice.classList.add('rima-version-intro-leaving');
@@ -102,6 +102,7 @@ async function showRegisteredVersionIntro(){
         },260);
     }
     notice.querySelector('.rima-version-intro-close').addEventListener('click',closeVersionIntro);
+    return true;
 }
 
 
@@ -2567,8 +2568,8 @@ Promise.all([
 
     if(profile?.name){
         await ensureProfileGender();
-        await showRegisteredVersionIntro();
-        if(!hasShownWelcomeThisSession()){
+        const releaseIntroShown=await showRegisteredVersionIntro();
+        if(!releaseIntroShown&&!hasShownWelcomeThisSession()){
             markWelcomeShownThisSession();
             showWelcome(profile.name,false,profile.gender);
         }

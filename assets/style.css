@@ -9545,7 +9545,7 @@ body.rima-version-intro-active{overflow:hidden!important}
 }
 .rima-version-intro-instagram:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(160,68,131,.16)}
 body.dark-mode .rima-version-intro-instagram{background:linear-gradient(135deg,#503448,#403451);border-color:#80658f;color:#f0c5e6}
-.rima-version-intro-progress{position:absolute;right:0;bottom:0;left:0;height:4px;border-radius:0 0 30px 30px;background:linear-gradient(90deg,#e9a0c5,#a58bd1,#d7b46b);transform-origin:right;animation:rimaVersionIntroProgress 4s linear forwards}
+.rima-version-intro-progress{position:absolute;right:0;bottom:0;left:0;height:4px;border-radius:0 0 30px 30px;background:linear-gradient(90deg,#e9a0c5,#a58bd1,#d7b46b);transform-origin:right;animation:rimaVersionIntroProgress 7s linear forwards}
 .rima-version-intro-leaving{animation:rimaVersionIntroOut .26s ease-in forwards}
 body.dark-mode .rima-version-intro-toast{background:radial-gradient(ellipse at 50% 38%,#302638,#241c2b 100%);color:#f4e9fa}
 body.dark-mode .rima-version-intro-content{background:linear-gradient(145deg,#392d43,#302638 62%,#382b3d);border-color:#70577f;box-shadow:0 24px 80px rgba(0,0,0,.38)}
