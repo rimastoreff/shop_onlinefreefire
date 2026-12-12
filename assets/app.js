@@ -2237,7 +2237,8 @@ document.addEventListener('click',e=>{
 
 // Restore saved theme; the theme control now lives inside the hamburger menu.
 const savedTheme=safeStorage.getItem('rima_theme_v1');
-if(savedTheme==='dark')document.body.classList.add('dark-mode');
+// Dark mode is the default for every visitor, including registered customers; keep an explicit saved choice.
+if(savedTheme!=='light')document.body.classList.add('dark-mode');
 
 const menuButton=$('#menuButton');
 const navMenu=$('#navLinks');
