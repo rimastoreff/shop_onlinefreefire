@@ -1347,11 +1347,12 @@ function showAccountReservation(a){
         const targetId=button?.dataset.target;
         const target=targetId?document.getElementById(targetId):null;
         if(!target||target.classList.contains('hidden'))return;
-        target.scrollIntoView({behavior:'smooth',block:'end',inline:'nearest'});
         const scroller=$('#accountPurchasePage .account-purchase-content');
         if(scroller){
             const targetBottom=target.getBoundingClientRect().bottom-scroller.getBoundingClientRect().top+scroller.scrollTop;
             scroller.scrollTo({top:Math.max(0,targetBottom-scroller.clientHeight+18),behavior:'smooth'});
+        }else{
+            target.scrollIntoView({behavior:'smooth',block:'end',inline:'nearest'});
         }
     };
     $('#copyReservationPlayer').onclick=async()=>{
