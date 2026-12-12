@@ -709,8 +709,12 @@ function accountCard(a){
         ?'<span class="tag reservation-available">✦ الحجز متاح</span>'
         :'<span class="tag reservation-unavailable">✦ الحجز غير متاح</span>';
     const createdAt=Date.parse(a.created_at||'');
-    const ageMs=Date.now()-createdAt;
-    const isNewAccount=Number.isFinite(createdAt)&&createdAt>0&&ageMs>=0&&ageMs<48*60*60*1000;
+    const moroccoDateKey=value=>{
+        const date=new Date(value);
+        if(!Number.isFinite(date.getTime()))return '';
+        return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Casablanca',year:'numeric',month:'2-digit',day:'2-digit'}).format(date);
+    };
+    const isNewAccount=Number.isFinite(createdAt)&&createdAt>0&&moroccoDateKey(createdAt)===moroccoDateKey(Date.now());
     const newAccountBadge=isNewAccount?'<span class="rima-new-account-badge">جديد <i aria-hidden="true">✦</i></span>':'';
     return '<article class="dynamic-card account-showcase-card rima-account-teaser">'
         +(img?'<img src="'+esc(img)+'" alt="'+esc(a.title)+'" loading="lazy">':'<div class="account-card-placeholder">🎮</div>')
