@@ -846,8 +846,8 @@ async function loadAccountCategories(){
         const boysCount=(boysResult.data||[]).filter(x=>!reservedIds.has(String(x.id))).length;
         const girlsEl=$('#girlsAccountCount');
         const boysEl=$('#boysAccountCount');
-        if(girlsEl)girlsEl.textContent='✦ '+girlsCount+' حساب متوفر';
-        if(boysEl)boysEl.textContent='✦ '+boysCount+' حساب متوفر';
+        if(girlsEl)girlsEl.innerHTML='<b>'+girlsCount+'</b><span>حساب متوفر</span>';
+        if(boysEl)boysEl.innerHTML='<b>'+boysCount+'</b><span>حساب متوفر</span>';
     }catch(error){
         console.error('Category account counts:',error);
         ['girlsAccountCount','boysAccountCount'].forEach(id=>{
