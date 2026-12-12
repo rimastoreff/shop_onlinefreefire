@@ -709,15 +709,9 @@ function accountCard(a){
         ?'<span class="tag reservation-available">✦ الحجز متاح</span>'
         :'<span class="tag reservation-unavailable">✦ الحجز غير متاح</span>';
     const createdAt=Date.parse(a.created_at||'');
-    const moroccoDateKey=value=>{
-        const date=new Date(value);
-        if(!Number.isFinite(date.getTime()))return '';
-        const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Casablanca',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);
-        const part=type=>parts.find(item=>item.type===type)?.value||'';
-        return part('year')+'-'+part('month')+'-'+part('day');
-    };
-    const isNewAccount=Number.isFinite(createdAt)&&createdAt>0&&moroccoDateKey(createdAt)===moroccoDateKey(Date.now());
-    const newAccountBadge=isNewAccount?'<span class="rima-new-account-badge"><i aria-hidden="true">✦</i> جديد اليوم <i aria-hidden="true">✦</i></span>':'';
+    const now=Date.now();
+    const isNewAccount=Number.isFinite(createdAt)&&createdAt>0&&createdAt<=now&&(now-createdAt)<48*60*60*1000;
+    const newAccountBadge=isNewAccount?'<span class="rima-new-account-badge"><i aria-hidden="true">✦</i> جديد <i aria-hidden="true">✦</i></span>':'';
     return '<article class="dynamic-card account-showcase-card rima-account-teaser">'
         +(img?'<img src="'+esc(img)+'" alt="'+esc(a.title)+'" loading="lazy">':'<div class="account-card-placeholder">🎮</div>')
         +'<div class="account-card-body"><div class="account-card-top"><h3>'+esc(a.title)+'</h3>'
