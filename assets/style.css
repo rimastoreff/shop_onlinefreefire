@@ -8757,3 +8757,117 @@ body.dark-mode #payment #redotpayCard .payment-icon{background:#35415f!important
     width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important;font-size:31px!important;
   }
 }
+
+/* Purchase and reservation screens: framed, readable method choices */
+#accountPurchasePage .account-purchase-content{padding:16px 12px 28px!important}
+#accountPurchasePage #accountOrder,#accountPurchasePage #accountReservationForm{
+ width:min(100%,760px)!important;margin:0 auto!important;padding:clamp(12px,3vw,22px)!important;
+ border:2px solid #c7a5d8!important;border-radius:24px!important;
+ background:linear-gradient(145deg,#fffaff,#f6eefb)!important;
+ box-shadow:0 14px 34px rgba(83,48,105,.13),inset 0 0 0 4px rgba(255,255,255,.75)!important;
+ box-sizing:border-box!important
+}
+#accountPurchasePage #accountOrder .purchase-block,#accountPurchasePage #accountReservationForm .purchase-block{
+ border:1px solid #dfcce8!important;border-radius:18px!important;background:#fff!important;
+ padding:clamp(12px,3vw,19px)!important;margin:12px 0!important
+}
+#accountPurchasePage .purchase-mini-hint{color:#554460!important;font-size:14px!important;font-weight:800!important;line-height:1.9!important}
+#accountPurchasePage .purchase-choice-grid{gap:13px!important}
+#accountPurchasePage .purchase-choice,#accountPurchasePage .reserve-method-choice{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;
+ gap:10px!important;width:100%!important;min-height:92px!important;padding:15px!important;
+ box-sizing:border-box!important;border:2px solid #d4c0df!important;border-radius:18px!important;
+ background:linear-gradient(130deg,#fff,#f8f2fc)!important;box-shadow:0 6px 16px rgba(74,46,91,.08)!important;
+ color:#30223a!important
+}
+#accountPurchasePage .purchase-choice b,#accountPurchasePage .reserve-method-choice b{
+ display:block!important;color:#392348!important;font-size:16px!important;font-weight:1000!important;line-height:1.65!important
+}
+#accountPurchasePage .purchase-choice small,#accountPurchasePage .reserve-method-choice small{
+ display:block!important;color:#5b4b66!important;font-size:13px!important;font-weight:800!important;line-height:1.8!important;white-space:normal!important
+}
+#accountPurchasePage .purchase-choice input,#accountPurchasePage .reserve-method-choice input{accent-color:#8653a2!important;width:19px!important;height:19px!important}
+#accountPurchasePage .purchase-choice:has(input:checked),#accountPurchasePage .reserve-method-choice:has(input:checked){
+ border-color:#8e55aa!important;background:linear-gradient(130deg,#f0e1f8,#fff8ff)!important;
+ box-shadow:0 0 0 3px rgba(142,85,170,.14),0 8px 20px rgba(74,46,91,.12)!important
+}
+#accountPurchasePage .purchase-choice-diamonds,#accountPurchasePage .reserve-method-diamonds{border-color:#3d9ac5!important;background:linear-gradient(130deg,#effaff,#fff)!important}
+#accountPurchasePage .purchase-choice-diamonds b,#accountPurchasePage .reserve-method-diamonds b{color:#145d83!important}
+#accountPurchasePage .purchase-choice-membership{border-color:#c39a42!important;background:linear-gradient(130deg,#fff8e7,#fff)!important}
+#accountPurchasePage .purchase-choice-membership b{color:#795512!important}
+#accountPurchasePage .purchase-choice-orange,#accountPurchasePage .reserve-method-orange{border-color:#e58b35!important;background:linear-gradient(130deg,#fff5e9,#fff)!important}
+#accountPurchasePage .purchase-choice-orange b,#accountPurchasePage .reserve-method-orange b{color:#99500e!important}
+#accountPurchasePage .purchase-choice-inwi,#accountPurchasePage .reserve-method-inwi{border-color:#a34b68!important;background:linear-gradient(130deg,#fff0f5,#fff)!important}
+#accountPurchasePage .purchase-choice-inwi b,#accountPurchasePage .reserve-method-inwi b{color:#87304e!important}
+#accountPurchasePage .reserve-country-tag{display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:5px 10px!important;border:1px solid #d6c5df!important;border-radius:999px!important;background:#fff!important;color:#51415d!important;font-size:11px!important;font-weight:900!important}
+#accountPurchasePage .reserve-account-summary{border:2px solid #bda0ce!important;border-radius:16px!important;padding:14px!important;background:linear-gradient(120deg,#f4eafa,#fff)!important}
+#accountPurchasePage .reserve-account-summary span{color:#65516f!important;font-weight:800!important}
+#accountPurchasePage .reserve-account-summary strong{display:block!important;color:#432852!important;font-size:17px!important;line-height:1.8!important}
+#accountPurchasePage .rima-selected-summary{border:2px solid #9b73b1!important;border-radius:18px!important;padding:16px!important;background:linear-gradient(135deg,#f4eafa,#fff)!important;color:#3d2948!important}
+#accountPurchasePage .rima-selected-summary .rima-summary-label{color:#6e4b82!important;font-weight:900!important}
+#accountPurchasePage .rima-selected-method-name{display:block!important;color:#40244f!important;font-size:20px!important;font-weight:1000!important;line-height:1.6!important}
+#accountPurchasePage .rima-selected-summary .rima-summary-meta{display:flex!important;flex-direction:column!important;gap:7px!important;color:#493b53!important;font-size:14px!important;font-weight:800!important;line-height:1.9!important}
+#accountPurchasePage .rima-selected-summary .rima-summary-meta b{color:#146c45!important;font-size:17px!important;font-weight:1000!important}
+#accountPurchasePage .rima-reservation-extra-note{display:block!important;color:#5d4b68!important}
+#accountPurchasePage .reserve-player-card,#accountPurchasePage .purchase-contact-block,#accountPurchasePage .reserve-recharge-details,#accountPurchasePage .proof-field{
+ border:1.5px solid #cbb3d8!important;border-radius:16px!important;background:#fff!important;padding:14px!important
+}
+#accountPurchasePage .field label,#accountPurchasePage .purchase-section-title{color:#402c4c!important;font-weight:900!important}
+#accountPurchasePage .field input,#accountPurchasePage .field select{min-height:48px!important;border:1.5px solid #bda5cb!important;border-radius:12px!important;background:#fff!important;color:#30223a!important}
+#accountPurchasePage .purchase-review-note,#accountPurchasePage .notice{border:1.5px solid #c9b1d8!important;border-radius:15px!important;line-height:1.9!important}
+#accountPurchasePage .purchase-submit{min-height:52px!important;width:100%!important;font-weight:1000!important}
+/* Reservation gets its own calm green identity; purchase stays royal purple */
+#accountPurchasePage #accountReservationForm{
+ border-color:#83b994!important;background:linear-gradient(145deg,#f7fff9,#edf8f0)!important;
+ box-shadow:0 14px 34px rgba(37,104,62,.13),inset 0 0 0 4px rgba(255,255,255,.75)!important
+}
+#accountPurchasePage #accountReservationForm .purchase-block{border-color:#c4ddca!important}
+#accountPurchasePage #accountReservationForm .reserve-method-choice{border-color:#a7cbb0!important;background:linear-gradient(130deg,#fff,#f1faf3)!important}
+#accountPurchasePage #accountReservationForm .reserve-method-choice b{color:#285b38!important}
+#accountPurchasePage #accountReservationForm .reserve-method-diamonds{border-color:#3d9ac5!important;background:linear-gradient(130deg,#effaff,#fff)!important}
+#accountPurchasePage #accountReservationForm .reserve-method-diamonds b{color:#145d83!important}
+#accountPurchasePage #accountReservationForm .reserve-method-orange{border-color:#e58b35!important;background:linear-gradient(130deg,#fff5e9,#fff)!important}
+#accountPurchasePage #accountReservationForm .reserve-method-orange b{color:#99500e!important}
+#accountPurchasePage #accountReservationForm .reserve-method-inwi{border-color:#a34b68!important;background:linear-gradient(130deg,#fff0f5,#fff)!important}
+#accountPurchasePage #accountReservationForm .reserve-method-inwi b{color:#87304e!important}
+#accountPurchasePage #accountReservationForm .reserve-method-choice:has(input:checked){border-color:#328c50!important;background:linear-gradient(130deg,#e4f5e8,#fff)!important;box-shadow:0 0 0 3px rgba(50,140,80,.14)!important}
+#accountPurchasePage #accountReservationForm .rima-selected-summary{border-color:#73a984!important;background:linear-gradient(135deg,#e9f7ec,#fff)!important}
+#accountPurchasePage #accountReservationForm .rima-selected-summary .rima-summary-label{color:#326b43!important}
+#accountPurchasePage #accountReservationForm .rima-selected-method-name{color:#245b35!important}
+#accountPurchasePage #accountReservationForm .rima-selected-summary .rima-summary-meta{color:#355b40!important}
+#accountPurchasePage #accountReservationForm .rima-selected-summary .rima-summary-meta b{color:#176b3d!important}
+#accountPurchasePage #accountReservationForm .reserve-account-summary{border-color:#81b78f!important;background:linear-gradient(120deg,#eaf7ed,#fff)!important}
+#accountPurchasePage #accountReservationForm .reserve-account-summary span{color:#3e7050!important}
+#accountPurchasePage #accountReservationForm .reserve-account-summary strong{color:#245b35!important}
+body.dark-mode #accountPurchasePage #accountOrder,body.dark-mode #accountPurchasePage #accountReservationForm{background:linear-gradient(145deg,#211b29,#292232)!important;border-color:#80618f!important}
+body.dark-mode #accountPurchasePage #accountOrder .purchase-block,body.dark-mode #accountPurchasePage #accountReservationForm .purchase-block{background:#292331!important;border-color:#665274!important}
+body.dark-mode #accountPurchasePage .purchase-mini-hint,body.dark-mode #accountPurchasePage .field label,body.dark-mode #accountPurchasePage .purchase-section-title{color:#f0e7f5!important}
+body.dark-mode #accountPurchasePage .purchase-choice,body.dark-mode #accountPurchasePage .reserve-method-choice{background:linear-gradient(130deg,#30283a,#272230)!important;border-color:#826a91!important}
+body.dark-mode #accountPurchasePage .purchase-choice b,body.dark-mode #accountPurchasePage .reserve-method-choice b{color:#f7effb!important}
+body.dark-mode #accountPurchasePage .purchase-choice small,body.dark-mode #accountPurchasePage .reserve-method-choice small{color:#e0d3e8!important}
+body.dark-mode #accountPurchasePage .purchase-choice-diamonds,body.dark-mode #accountPurchasePage .reserve-method-diamonds{background:linear-gradient(130deg,#203748,#292331)!important;border-color:#4b9fc7!important}
+body.dark-mode #accountPurchasePage .purchase-choice-membership{background:linear-gradient(130deg,#3c321f,#292331)!important;border-color:#c39a42!important}
+body.dark-mode #accountPurchasePage .purchase-choice-orange,body.dark-mode #accountPurchasePage .reserve-method-orange{background:linear-gradient(130deg,#3d2b1d,#292331)!important;border-color:#df8a3b!important}
+body.dark-mode #accountPurchasePage .purchase-choice-inwi,body.dark-mode #accountPurchasePage .reserve-method-inwi{background:linear-gradient(130deg,#3d2530,#292331)!important;border-color:#b85b79!important}
+body.dark-mode #accountPurchasePage .rima-selected-summary{background:linear-gradient(135deg,#26372b,#30283a)!important;border-color:#83b78e!important}
+body.dark-mode #accountPurchasePage .rima-selected-summary .rima-summary-label,body.dark-mode #accountPurchasePage .rima-selected-summary .rima-selected-method-name,body.dark-mode #accountPurchasePage .rima-selected-summary .rima-summary-meta{color:#edf8ef!important}
+body.dark-mode #accountPurchasePage .rima-selected-summary .rima-summary-meta b{color:#a9edbb!important}
+body.dark-mode #accountPurchasePage #accountReservationForm{background:linear-gradient(145deg,#1d2b22,#262a27)!important;border-color:#649b73!important}
+body.dark-mode #accountPurchasePage #accountReservationForm .purchase-block{background:#242e27!important;border-color:#52745b!important}
+body.dark-mode #accountPurchasePage #accountReservationForm .reserve-method-choice{background:linear-gradient(130deg,#26342a,#202b24)!important;border-color:#6c9a76!important}
+body.dark-mode #accountPurchasePage #accountReservationForm .reserve-method-choice b{color:#f0fff2!important}
+body.dark-mode #accountPurchasePage #accountReservationForm .reserve-method-choice small{color:#d8ebdc!important}
+body.dark-mode #accountPurchasePage #accountReservationForm .reserve-method-diamonds{background:linear-gradient(130deg,#203748,#26342a)!important;border-color:#4b9fc7!important}
+body.dark-mode #accountPurchasePage #accountReservationForm .reserve-method-orange{background:linear-gradient(130deg,#3d2b1d,#26342a)!important;border-color:#df8a3b!important}
+body.dark-mode #accountPurchasePage #accountReservationForm .reserve-method-inwi{background:linear-gradient(130deg,#3d2530,#26342a)!important;border-color:#b85b79!important}
+body.dark-mode #accountPurchasePage #accountReservationForm .rima-selected-summary{background:linear-gradient(135deg,#203b29,#27352b)!important;border-color:#75a983!important}
+body.dark-mode #accountPurchasePage #accountReservationForm .rima-selected-summary .rima-summary-label,body.dark-mode #accountPurchasePage #accountReservationForm .rima-selected-summary .rima-selected-method-name,body.dark-mode #accountPurchasePage #accountReservationForm .rima-selected-summary .rima-summary-meta{color:#edfff0!important}
+body.dark-mode #accountPurchasePage #accountReservationForm .rima-selected-summary .rima-summary-meta b{color:#a9edbb!important}
+body.dark-mode #accountPurchasePage .field input,body.dark-mode #accountPurchasePage .field select{background:#211c28!important;color:#fff!important;border-color:#816a90!important}
+@media(max-width:600px){
+ #accountPurchasePage .account-purchase-content{padding:9px 7px 20px!important}
+ #accountPurchasePage #accountOrder,#accountPurchasePage #accountReservationForm{padding:10px!important;border-radius:19px!important}
+ #accountPurchasePage .purchase-choice,#accountPurchasePage .reserve-method-choice{min-height:84px!important;padding:12px!important;gap:8px!important}
+ #accountPurchasePage .purchase-choice b,#accountPurchasePage .reserve-method-choice b{font-size:15px!important}
+ #accountPurchasePage .purchase-choice small,#accountPurchasePage .reserve-method-choice small{font-size:12px!important}
+}
