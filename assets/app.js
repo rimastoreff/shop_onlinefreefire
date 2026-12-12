@@ -1279,7 +1279,7 @@ function showAccountReservation(a){
         '<p class="purchase-mini-hint">اختر طريقة الحجز المناسبة. ستظهر لك الخانات الخاصة بها بعد الاختيار.</p>'+
         '<div class="purchase-choice-grid rima-method-grid">'+choices+'</div></section>'+
         '<section id="reservationDetailsStep" class="rima-purchase-details-step hidden">'+
-        '<div class="rima-details-top"><button type="button" id="reservationBack" class="rima-back-arrow" aria-label="الرجوع">←</button><h3 class="purchase-section-title">أكمل بيانات الحجز</h3></div><button type="button" id="reservationAutoScroll" class="rima-reservation-auto-scroll"><span class="rima-auto-scroll-icon" aria-hidden="true">↓</span><span class="rima-auto-scroll-copy"><b>انتقل إلى معلومات الحجز</b><small>اضغط للانتقال مباشرة إلى بيانات الشحن</small></span><span class="rima-auto-scroll-arrow" aria-hidden="true">⌄</span></button>'+
+        '<div class="rima-details-top"><button type="button" id="reservationBack" class="rima-back-arrow" aria-label="الرجوع">←</button><h3 class="purchase-section-title">أكمل بيانات الحجز</h3></div><button type="button" id="reservationAutoScroll" class="rima-reservation-auto-scroll"><span class="rima-auto-scroll-icon" aria-hidden="true">↓</span><span class="rima-auto-scroll-copy"><b>اضغط هنا</b><small>للوصول إلى بيانات الشحن</small></span><span class="rima-auto-scroll-arrow" aria-hidden="true">⌄</span></button>'+
         '<div id="reservationPlayerCard" class="purchase-block rima-player-card hidden"><div class="rima-player-card-head"><span class="rima-player-card-icon">🎮</span><span class="rima-player-card-titles"><b>الحساب الذي ستُشحن فيه</b><small>معرّف اللاعب داخل اللعبة · Player ID</small></span><span class="rima-player-card-tag">معلومات الشحن</span></div><div class="rima-player-id-display"><span class="rima-player-id-label">PLAYER ID</span><strong dir="ltr">'+esc(playerId)+'</strong><button type="button" id="copyReservationPlayer" class="rima-player-copy-button"><span aria-hidden="true">⧉</span> نسخ ID</button></div><p class="rima-player-card-note">تأكد من رقم المعرّف قبل تأكيد الحجز.</p></div>'+
         '<div id="reservationSelectedSummary" class="rima-selected-summary"></div>'+
          '<div id="reservationRechargeDetails" class="purchase-block rima-purchase-recharge-panel hidden"><h3 class="purchase-section-title"><span>02</span> معلومات التعبئة</h3><p class="purchase-mini-hint">الخانات المعلّمة بـ * إجبارية. أدخل كود التعبئة وحدد القيمة المطابقة له.</p><div class="rima-code-warning">تأكد أن كود التعبئة صحيح ومطابق للشبكة المختارة.</div><div class="field"><label id="reservationRechargeCodeLabel" for="reservationRechargeCode">كود التعبئة <b class="required-star">*</b></label><input id="reservationRechargeCode" inputmode="numeric" autocomplete="off" maxlength="40" pattern="[0-9]{4,40}" placeholder="أدخل كود التعبئة" dir="ltr" required></div><div class="field"><label for="reservationRechargeAmount">قيمة التعبئة <b class="required-star">*</b></label><select id="reservationRechargeAmount" required></select></div></div>' +
@@ -1310,9 +1310,8 @@ function showAccountReservation(a){
         const autoScrollButton=$('#reservationAutoScroll');
         if(autoScrollButton){
             const isDiamonds=method.key==='diamonds';
-            const targetLabel=isDiamonds?'معرّف اللاعب':'معلومات التعبئة';
-            autoScrollButton.querySelector('b').textContent='انتقل إلى '+targetLabel;
-            autoScrollButton.querySelector('small').textContent=isDiamonds?'انتقل مباشرة إلى معرّف اللاعب ونسخه.':'انتقل مباشرة إلى خانات كود التعبئة وقيمتها.';
+            autoScrollButton.querySelector('b').textContent='اضغط هنا';
+            autoScrollButton.querySelector('small').textContent=isDiamonds?'للوصول إلى معرّف اللاعب':'للوصول إلى معلومات التعبئة';
             autoScrollButton.dataset.target=isDiamonds?'reservationPlayerCard':'reservationRechargeDetails';
         }
         const rechargeDetails=$('#reservationRechargeDetails');
@@ -1349,13 +1348,7 @@ function showAccountReservation(a){
         const targetId=button?.dataset.target;
         const target=targetId?document.getElementById(targetId):null;
         if(!target||target.classList.contains('hidden'))return;
-        const scroller=$('#accountPurchasePage .account-purchase-content');
-        if(scroller){
-            const targetBottom=target.getBoundingClientRect().bottom-scroller.getBoundingClientRect().top+scroller.scrollTop;
-            scroller.scrollTo({top:Math.max(0,targetBottom-scroller.clientHeight+18),behavior:'smooth'});
-        }else{
-            target.scrollIntoView({behavior:'smooth',block:'end',inline:'nearest'});
-        }
+        target.scrollIntoView({behavior:'smooth',block:'end',inline:'nearest'});
     };
     $('#copyReservationPlayer').onclick=async()=>{
         const button=$('#copyReservationPlayer');
