@@ -1175,7 +1175,7 @@ function showAccountReservation(a){
         const unit=key==='diamonds'?'جوهرة':'DH';
         const country=key==='diamonds'?'متاح لجميع الدول':'المغرب فقط';
         methods.push({key,amount,label,unit});
-        choices+='<label class="choice purchase-choice reserve-method-choice reserve-method-'+key+'"><input type="radio" name="reservationMethod" value="'+key+'" required><span class="reserve-method-copy"><b>'+label+'</b><small>'+(key==='diamonds'?'قيمة الحجز: '+amount.toLocaleString('fr-MA')+' '+unit:'اختر قيمة التعبئة وأدخل الكود')+'</small></span><span class="reserve-country-tag">'+country+'</span></label>';
+        choices+='<label class="choice purchase-choice reserve-method-choice reserve-method-'+key+'"><input type="radio" name="reservationMethod" value="'+key+'" required><span class="reserve-method-copy"><b>'+label+'</b><small>'+(amount>0?'قيمة الحجز: '+amount.toLocaleString('fr-MA')+' '+unit:(key==='diamonds'?'قيمة الحجز غير محددة':'اختر قيمة التعبئة وأدخل الكود'))+'</small></span><span class="reserve-country-tag">'+country+'</span></label>';
     }
     if(!methods.length){toast('لا توجد طريقة حجز مفعّلة لهذا الحساب حالياً');return;}
     openPurchasePage(
@@ -1210,7 +1210,7 @@ function showAccountReservation(a){
         detailsStep.classList.remove('hidden');
         setTimeout(()=>detailsStep.scrollIntoView({behavior:'smooth',block:'start'}),120);
         $('#reservationHeading').textContent='';
-        $('#reservationSelectedSummary').innerHTML='<div class="rima-reservation-summary-top"><span class="rima-summary-label">طريقة الحجز</span></div><strong class="rima-selected-method-name">'+method.label+'</strong><div class="rima-summary-meta"><span>'+(method.key==='diamonds'?'قيمة الحجز: <b>'+method.amount.toLocaleString('fr-MA')+' '+method.unit+'</b>':'حدد قيمة التعبئة من الخانة أسفله')+'</span></div>';
+        $('#reservationSelectedSummary').innerHTML='<div class="rima-reservation-summary-top"><span class="rima-summary-label">تفاصيل طريقة الحجز</span></div><strong class="rima-selected-method-name">'+method.label+'</strong><div class="rima-summary-meta"><span>'+(method.amount>0?'قيمة الحجز: <b>'+method.amount.toLocaleString('fr-MA')+' '+method.unit+'</b>':'قيمة الحجز غير محددة')+'</span>'+(method.key==='diamonds'?'':'<span class="rima-reservation-extra-note">أدخل كود التعبئة وحدد قيمته في الخانة التالية.</span>')+'</div>';
         const playerCard=$('#reservationPlayerCard');
         if(playerCard)playerCard.classList.toggle('hidden',method.key!=='diamonds');
         const rechargeDetails=$('#reservationRechargeDetails');
