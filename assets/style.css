@@ -9102,7 +9102,7 @@ body.dark-mode .boys-choice .category-account-count b{color:#dceaff!important}
 #accountReservationForm .rima-method-grid .reserve-method-choice .reserve-method-copy b{font-size:16px!important}
 #accountReservationForm .rima-method-grid .reserve-method-choice .reserve-method-copy small{font-size:12px!important}
 #accountReservationForm .rima-method-grid .reserve-method-choice .reserve-country-tag{font-size:10px!important;min-height:26px!important;padding:4px 9px!important}
-#accountReservationForm .rima-purchase-details-step{display:flex!important;flex-direction:column!important;gap:11px!important;padding:11px!important}
+#accountReservationForm .rima-purchase-details-step:not(.hidden){display:flex!important;flex-direction:column!important;gap:11px!important;padding:11px!important}
 #accountReservationForm .rima-details-top{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:9px!important;flex-wrap:wrap!important}
 #accountReservationForm .rima-details-top .purchase-section-title{margin:0!important;font-size:15px!important}
 #accountReservationForm .rima-player-card,#accountReservationForm .rima-purchase-recharge-panel,#accountReservationForm .reserve-proof-field{padding:12px!important;margin:0!important;border-radius:15px!important}
