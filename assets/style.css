@@ -9117,3 +9117,54 @@ body.dark-mode .boys-choice .category-account-count b{color:#dceaff!important}
 body.dark-mode #accountReservationForm .rima-player-card,body.dark-mode #accountReservationForm .rima-purchase-recharge-panel,body.dark-mode #accountReservationForm .reserve-proof-field{background:#292331!important;border-color:#665274!important}
 body.dark-mode #accountReservationForm .rima-player-card .player-copy-row strong{color:#fff!important}
 @media(max-width:560px){#accountReservationForm{padding:9px!important}#accountReservationForm .rima-method-grid{grid-template-columns:1fr!important;gap:9px!important}#accountReservationForm .rima-method-grid .reserve-method-choice{min-height:92px!important;padding:11px!important}#accountReservationForm .rima-purchase-details-step{padding:8px!important;gap:9px!important}}
+
+
+/* V22.1 — premium reservation amount, player ID and optional proof panels */
+#accountReservationForm .rima-reservation-overview{position:relative;overflow:hidden;margin:3px 0 14px;padding:14px;border:1.5px solid #d6bd79;border-radius:18px;background:linear-gradient(135deg,#fffdf6 0%,#f7f3ff 58%,#fff8f1 100%);box-shadow:0 8px 22px rgba(87,63,105,.09),inset 0 0 0 3px rgba(255,255,255,.72)}
+#accountReservationForm .rima-reservation-overview:before{content:"";position:absolute;inset:5px;border:1px solid rgba(184,151,81,.28);border-radius:13px;pointer-events:none}
+#accountReservationForm .rima-reservation-overview-head{position:relative;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#accountReservationForm .rima-reservation-overview-icon{display:grid;place-items:center;width:37px;height:37px;flex:0 0 37px;border-radius:12px;background:linear-gradient(135deg,#7b5b96,#c28bad);color:#fff;font-size:19px;box-shadow:0 4px 12px rgba(115,76,139,.2)}
+#accountReservationForm .rima-reservation-overview-head b{display:block;color:#44304f;font-size:15px;font-weight:1000}
+#accountReservationForm .rima-reservation-overview-head small{display:block;margin-top:2px;color:#786a7d;font-size:11px;font-weight:700}
+#accountReservationForm .rima-reservation-overview-items{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#accountReservationForm .rima-reservation-overview-item{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:10px 11px;border:1px solid #e0d2e8;border-radius:12px;background:rgba(255,255,255,.86)}
+#accountReservationForm .rima-reservation-overview-item span{font-size:12px;font-weight:850;color:#51405d}
+#accountReservationForm .rima-reservation-overview-item strong{font-size:13px;font-weight:1000;color:#79518c;white-space:nowrap}
+#accountReservationForm .rima-player-card{position:relative;overflow:hidden;border:1.5px solid #b8a0ca!important;background:linear-gradient(145deg,#fff 0%,#f7f0fc 100%)!important;box-shadow:0 8px 22px rgba(92,61,112,.1),inset 0 0 0 3px rgba(255,255,255,.8)!important}
+#accountReservationForm .rima-player-card-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+#accountReservationForm .rima-player-card-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:14px;background:linear-gradient(135deg,#76528e,#b47da9);font-size:21px;box-shadow:0 4px 12px rgba(105,68,131,.18)}
+#accountReservationForm .rima-player-card-titles{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+#accountReservationForm .rima-player-card-titles b{font-size:15px;line-height:1.55;font-weight:1000;color:#3f2d4c}
+#accountReservationForm .rima-player-card-titles small{font-size:11px;line-height:1.6;color:#75657e;font-weight:750}
+#accountReservationForm .rima-player-card-tag{padding:6px 9px;border:1px solid #d4c0df;border-radius:999px;background:#f5ebfa;color:#76558a;font-size:10px;font-weight:950;white-space:nowrap}
+#accountReservationForm .rima-player-id-display{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"label label" "number copy";align-items:center;gap:8px;padding:12px;border:1.5px solid #b69ac8;border-radius:15px;background:linear-gradient(135deg,#f8f1fc,#fff 70%);box-shadow:inset 0 2px 6px rgba(87,56,108,.05)}
+#accountReservationForm .rima-player-id-label{grid-area:label;font-size:10px;font-weight:1000;letter-spacing:1.5px;color:#80648f}
+#accountReservationForm .rima-player-id-display strong{grid-area:number;display:block;min-width:0;text-align:center;direction:ltr;font-size:clamp(22px,6vw,29px);letter-spacing:1.8px;line-height:1.35;font-weight:1000;color:#382445;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#accountReservationForm .rima-player-copy-button{grid-area:copy;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 12px;border:1px solid #8c6aa2;border-radius:12px;background:linear-gradient(135deg,#76518d,#a978a7);color:#fff;font-size:12px;font-weight:1000;box-shadow:0 4px 10px rgba(107,71,128,.18)}
+#accountReservationForm .rima-player-copy-button.copied{background:linear-gradient(135deg,#287c50,#4b9c6a);border-color:#287c50}
+#accountReservationForm .rima-player-card-note{margin:9px 1px 0;font-size:11px;line-height:1.8;color:#6f5e79;font-weight:700}
+#accountReservationForm .rima-summary-amount-label{display:block;font-size:11px;color:#75657e;font-weight:850}
+#accountReservationForm .rima-summary-amount-value{display:block;margin-top:2px;font-size:19px;color:#68427f;font-weight:1000}
+#accountReservationForm .rima-summary-step-tag{padding:5px 9px;border-radius:999px;background:#e8f6ec;color:#287445;font-size:10px;font-weight:950}
+#accountReservationForm .reserve-proof-field{border:1.5px solid #b8a0ca!important;background:linear-gradient(145deg,#fff,#faf6fd)!important;box-shadow:0 7px 18px rgba(92,61,112,.07)!important}
+#accountReservationForm .rima-proof-heading{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:10px;border:1px solid #ddcde7;border-radius:13px;background:linear-gradient(110deg,#f7effb,#fff)}
+#accountReservationForm .rima-proof-icon{display:grid;place-items:center;width:37px;height:37px;flex:0 0 37px;border-radius:12px;background:#eadcf2;color:#76518d;font-size:21px;font-weight:1000}
+#accountReservationForm .rima-proof-title-wrap{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+#accountReservationForm .rima-proof-title-wrap .proof-field-title{font-size:14px;font-weight:1000;color:#463251}
+#accountReservationForm .rima-proof-title-wrap small{font-size:10px;line-height:1.6;color:#786981;font-weight:700}
+#accountReservationForm .rima-proof-optional{padding:6px 10px;border:1px solid #8dbb9b;border-radius:999px;background:#eaf7ed;color:#246d3c;font-size:11px;font-weight:1000;white-space:nowrap}
+#accountReservationForm .reserve-proof-upload{display:grid!important;grid-template-columns:44px minmax(0,1fr) auto!important;align-items:center!important;gap:10px!important;padding:13px!important;border:1.5px dashed #a989bd!important;border-radius:14px!important;background:#fbf7fd!important}
+#accountReservationForm .reserve-proof-upload .proof-upload-icon{width:42px!important;height:42px!important;border-radius:13px!important;background:#eee2f5!important;color:#75508d!important}
+#accountReservationForm .reserve-proof-upload .proof-upload-copy strong{font-size:12px!important;color:#463251!important;font-weight:950!important}
+#accountReservationForm .reserve-proof-upload .proof-upload-copy small{font-size:10px!important;line-height:1.6!important;color:#7c6c83!important}
+#accountReservationForm .reserve-proof-upload .proof-upload-action{padding:8px 10px!important;border-radius:10px!important;background:#79568e!important;color:#fff!important;font-size:10px!important;font-weight:950!important}
+#accountReservationForm .rima-proof-final-hint{margin:10px 0 0!important;padding:9px 11px!important;border:1px solid #b7d6bd!important;border-radius:11px!important;background:#f0faf2!important;color:#326443!important;font-size:11px!important;line-height:1.8!important}
+#accountReservationForm .rima-proof-final-hint b{font-weight:1000!important}
+body.dark-mode #accountReservationForm .rima-reservation-overview,body.dark-mode #accountReservationForm .rima-player-card,body.dark-mode #accountReservationForm .reserve-proof-field{background:linear-gradient(145deg,#282132,#30263a)!important;border-color:#80618f!important}
+body.dark-mode #accountReservationForm .rima-reservation-overview-head b,body.dark-mode #accountReservationForm .rima-player-card-titles b,body.dark-mode #accountReservationForm .rima-proof-title-wrap .proof-field-title{color:#f2e9f7!important}
+body.dark-mode #accountReservationForm .rima-reservation-overview-head small,body.dark-mode #accountReservationForm .rima-player-card-titles small,body.dark-mode #accountReservationForm .rima-player-card-note{color:#c5b5ce!important}
+body.dark-mode #accountReservationForm .rima-reservation-overview-item,body.dark-mode #accountReservationForm .rima-player-id-display,body.dark-mode #accountReservationForm .rima-proof-heading,body.dark-mode #accountReservationForm .reserve-proof-upload{background:#211b29!important;border-color:#725b80!important}
+body.dark-mode #accountReservationForm .rima-reservation-overview-item span,body.dark-mode #accountReservationForm .rima-player-id-display strong,body.dark-mode #accountReservationForm .rima-proof-title-wrap small{color:#eadff0!important}
+body.dark-mode #accountReservationForm .rima-reservation-overview-item strong,body.dark-mode #accountReservationForm .rima-player-id-label{color:#d8b7e8!important}
+body.dark-mode #accountReservationForm .rima-proof-final-hint{background:#203328!important;border-color:#477957!important;color:#c5e7cc!important}
+@media(max-width:560px){#accountReservationForm .rima-reservation-overview{padding:11px!important}#accountReservationForm .rima-reservation-overview-items{grid-template-columns:1fr!important}#accountReservationForm .rima-player-card-head{gap:8px!important}#accountReservationForm .rima-player-card-tag{font-size:9px!important;padding:5px 7px!important}#accountReservationForm .rima-player-id-display{padding:10px!important;grid-template-columns:minmax(0,1fr) auto!important}#accountReservationForm .rima-player-id-display strong{font-size:clamp(20px,6vw,25px)!important;letter-spacing:1px!important}#accountReservationForm .rima-player-copy-button{padding:8px 9px!important;font-size:11px!important}#accountReservationForm .reserve-proof-upload{grid-template-columns:38px minmax(0,1fr)!important}#accountReservationForm .reserve-proof-upload .proof-upload-action{grid-column:2;justify-self:start}}
