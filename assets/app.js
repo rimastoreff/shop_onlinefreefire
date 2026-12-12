@@ -971,7 +971,13 @@ async function loadCategory(category){
         const {data:raw,error}=await Promise.race([query,timeout]);
         if(error)throw error;
         const reservedIds=await getMyReservedAccountIds();
-        const visibleAccounts=(raw||[]).filter(account=>!reservedIds.has(String(account.id)));
+        const alwaysVisibleAccountIds=new Set([
+            '192fc35c-0388-4caa-b09e-93aff32b7a8d', // حساب برايم 3 😊
+            '3c1cd1f1-0a2e-4b6e-b7e4-dd130c49782b'  // حساب برايم 1 نادر🫀
+        ]);
+        const visibleAccounts=(raw||[]).filter(account=>
+            alwaysVisibleAccountIds.has(String(account.id))||!reservedIds.has(String(account.id))
+        );
         const data=await attachDiscounts(visibleAccounts);
         const countEl=$('#categoryAccountCount');
         if(countEl)countEl.innerHTML='<strong>'+visibleAccounts.length+'</strong><span>حساب متوفر</span>';
