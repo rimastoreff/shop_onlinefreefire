@@ -27,8 +27,8 @@ body.dark-mode {
     --gold: #d6b978;
     --bg: #17151B;
     --white: #211E27;
-    --text: #F1EDF4;
-    --muted: #AAA1B3;
+    --text: #F7F3FA;
+    --muted: #C7BDCF;
     --border: #35303B;
     --shadow: 0 8px 25px rgba(0,0,0,.18);
 }
@@ -3020,7 +3020,7 @@ a,button,[role="button"],input[type="submit"]{
 
 /* Keep purchase-dialog theme tokens used by later purchase-only updates. */
 :root{--rima-ink:#392b42;--rima-body:#5d5065;--rima-muted:#786c80;--rima-pink:#d987b4;--rima-pink-deep:#b95f93;--rima-lilac:#9277bd;--rima-line:#eaddea;--rima-card:#fff;--rima-soft:#fbf5fa;--rima-shadow:0 16px 42px rgba(74,49,82,.09)}
-body.dark-mode{--rima-ink:#f4edf8;--rima-body:#e4d9eb;--rima-muted:#c0b2c9;--rima-line:#4a3c50;--rima-card:#27212d;--rima-soft:#302838;--rima-shadow:0 16px 42px rgba(0,0,0,.25)}
+body.dark-mode{--rima-ink:#fbf7ff;--rima-body:#eee5f3;--rima-muted:#d4c9dc;--rima-line:#4a3c50;--rima-card:#27212d;--rima-soft:#302838;--rima-shadow:0 16px 42px rgba(0,0,0,.25)}
 
 /* V21+ purchase-only improvements retained. */
 /* V21.0 — adaptive account-purchase experience for desktop, tablet and phones */
@@ -3182,7 +3182,7 @@ body.dark-mode{--rima-ink:#f4edf8;--rima-body:#e4d9eb;--rima-muted:#c0b2c9;--rim
 
 /* V23.0 — theme-aware purchase modal, visible controls and reliable touch feedback */
 :root{--purchase-panel:#ffffff;--purchase-panel-soft:#fbf7fc;--purchase-ink:#382342;--purchase-muted:#685a70;--purchase-line:#e5d8e9;--purchase-accent:#a56ca7;--purchase-accent-soft:#f8eff9;--purchase-input:#ffffff}
-body.dark-mode{--purchase-panel:#211d29;--purchase-panel-soft:#292331;--purchase-ink:#f5edf8;--purchase-muted:#c6b8ce;--purchase-line:#494052;--purchase-accent:#d6a3d5;--purchase-accent-soft:#352b3b;--purchase-input:#292431}
+body.dark-mode{--purchase-panel:#211d29;--purchase-panel-soft:#292331;--purchase-ink:#fbf7ff;--purchase-muted:#ddd2e5;--purchase-line:#494052;--purchase-accent:#d6a3d5;--purchase-accent-soft:#352b3b;--purchase-input:#292431}
 #accountOrder,.modal-box:has(#accountOrder){color:var(--purchase-ink)!important}
 .modal-box:has(#accountOrder){background:var(--purchase-panel)!important;border-color:var(--purchase-line)!important}
 #accountOrder .purchase-modal-head h2,#accountOrder .purchase-section-title,#accountOrder .purchase-choice b,#accountOrder .field label{color:var(--purchase-ink)!important}
@@ -7742,3 +7742,36 @@ button:not(:disabled), a, [role="button"], [data-account], [data-offer], [data-c
 }
 .store-loading-overlay:not(.visible) { pointer-events: none !important; }
 .modal.hidden { display: none !important; pointer-events: none !important; }
+
+
+/* Dark-mode readability: stronger contrast for supporting text and form controls. */
+body.dark-mode .nav-links a,
+body.dark-mode .hero-description,
+body.dark-mode .section-heading p,
+body.dark-mode .accounts-box p,
+body.dark-mode .about-card p,
+body.dark-mode .payment-card p,
+body.dark-mode .contact-box p,
+body.dark-mode .footer-content p,
+body.dark-mode .notice,
+body.dark-mode .muted,
+body.dark-mode .modal-box p,
+body.dark-mode .register-description,
+body.dark-mode .register-field label,
+body.dark-mode .register-input-wrap input,
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  color: var(--text);
+}
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #c7bdcf;
+  opacity: 1;
+}
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  background-color: #292430;
+  border-color: #554b5e;
+}
