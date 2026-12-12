@@ -9342,3 +9342,118 @@ body.dark-mode #accountOrder .rima-auto-scroll-arrow{color:#d8bce4!important}
   #accountOrder .rima-player-id-display strong{font-size:clamp(19px,5.8vw,24px)!important;letter-spacing:1px!important}
   #accountOrder .rima-player-copy-button{min-height:42px;padding:8px 10px!important;font-size:11px!important}
 }
+
+
+/* V24 — refreshed reservation luxury UI (cache-busted) */
+#accountOrder #reservationPlayerCard{
+ display:block!important;position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ width:100%!important;box-sizing:border-box!important;margin:14px 0!important;padding:17px!important;
+ border:2px solid #c49bd7!important;border-radius:23px!important;
+ background:linear-gradient(145deg,#fff 0%,#fbf3fc 48%,#fff2f8 100%)!important;
+ box-shadow:0 13px 30px rgba(99,61,122,.16),inset 0 1px 0 #fff!important
+}
+#accountOrder #reservationPlayerCard:before{
+ content:"";position:absolute;z-index:-1;inset:0 0 auto;height:5px;
+ background:linear-gradient(90deg,#e9a0c5 0%,#a58bd1 52%,#d9b66f 100%)!important
+}
+#accountOrder #reservationPlayerCard .rima-player-card-head{
+ display:flex!important;align-items:center!important;gap:10px!important;margin:2px 0 15px!important
+}
+#accountOrder #reservationPlayerCard .rima-player-card-icon{
+ display:grid!important;place-items:center!important;flex:0 0 44px!important;width:44px!important;height:44px!important;
+ border:1px solid #e0c6eb!important;border-radius:15px!important;
+ background:linear-gradient(135deg,#f9e8f2,#eee5fb)!important;font-size:22px!important;
+ box-shadow:0 5px 13px rgba(118,81,141,.13)!important
+}
+#accountOrder #reservationPlayerCard .rima-player-card-titles{display:flex!important;flex:1!important;min-width:0!important;flex-direction:column!important;gap:4px!important}
+#accountOrder #reservationPlayerCard .rima-player-card-titles b{font-size:14px!important;line-height:1.5!important;font-weight:1000!important;color:#493254!important}
+#accountOrder #reservationPlayerCard .rima-player-card-titles small{font-size:10px!important;line-height:1.5!important;color:#88758f!important;font-weight:800!important}
+#accountOrder #reservationPlayerCard .rima-player-card-tag{
+ padding:6px 9px!important;border:1px solid #d6bde4!important;border-radius:999px!important;
+ background:#f6eafb!important;color:#76518d!important;font-size:9px!important;font-weight:1000!important;white-space:nowrap!important
+}
+#accountOrder #reservationPlayerCard .rima-player-id-display{
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"label label" "number copy"!important;
+ align-items:center!important;gap:11px!important;width:100%!important;box-sizing:border-box!important;padding:15px!important;
+ border:2px solid #b895cd!important;border-radius:19px!important;
+ background:linear-gradient(135deg,#f2e7fa 0%,#fff 55%,#fff0f7 100%)!important;
+ box-shadow:inset 0 2px 6px rgba(86,54,108,.07),0 6px 16px rgba(102,68,124,.08)!important
+}
+#accountOrder #reservationPlayerCard .rima-player-id-label{
+ grid-area:label!important;display:block!important;font-size:10px!important;letter-spacing:2px!important;
+ font-weight:1000!important;color:#80608f!important
+}
+#accountOrder #reservationPlayerCard .rima-player-id-display strong{
+ grid-area:number!important;display:block!important;min-width:0!important;text-align:center!important;direction:ltr!important;
+ font-size:clamp(20px,6.4vw,29px)!important;letter-spacing:1.3px!important;line-height:1.45!important;
+ font-weight:1000!important;color:#382445!important;font-variant-numeric:tabular-nums!important;overflow-wrap:anywhere!important
+}
+#accountOrder #reservationPlayerCard .rima-player-copy-button{
+ grid-area:copy!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+ min-width:94px!important;min-height:47px!important;padding:10px 13px!important;
+ border:1px solid #654078!important;border-radius:14px!important;
+ background:linear-gradient(135deg,#604073,#9164a5 62%,#b27ba8)!important;color:#fff!important;
+ font-size:12px!important;font-weight:1000!important;white-space:nowrap!important;
+ box-shadow:0 7px 17px rgba(91,55,113,.26),inset 0 1px 0 rgba(255,255,255,.24)!important
+}
+#accountOrder #reservationPlayerCard .rima-player-copy-button:active{transform:scale(.96)!important}
+#accountOrder #reservationPlayerCard .rima-player-copy-button.copied{
+ border-color:#287c50!important;background:linear-gradient(135deg,#287c50,#4b9c6a)!important
+}
+#accountOrder #reservationPlayerCard .rima-player-card-note{
+ display:flex!important;align-items:center!important;gap:7px!important;margin:12px 2px 0!important;
+ padding:9px 11px!important;border:1px solid #e3d5eb!important;border-radius:12px!important;
+ background:rgba(255,255,255,.72)!important;color:#705c7c!important;font-size:11px!important;
+ line-height:1.7!important;font-weight:850!important
+}
+#accountOrder .rima-reservation-auto-scroll{
+ display:flex!important;align-items:center!important;gap:12px!important;width:100%!important;box-sizing:border-box!important;
+ margin:13px 0 16px!important;padding:13px 14px!important;border:2px solid #b995cd!important;border-radius:17px!important;
+ background:linear-gradient(110deg,#fff4f9 0%,#f3eafa 55%,#fff8ed 100%)!important;
+ color:#573a68!important;text-align:right!important;cursor:pointer!important;
+ box-shadow:0 8px 19px rgba(103,67,125,.14),inset 0 1px 0 #fff!important
+}
+#accountOrder .rima-reservation-auto-scroll:active{transform:scale(.985)!important}
+#accountOrder .rima-reservation-auto-scroll .rima-auto-scroll-icon{
+ display:grid!important;place-items:center!important;flex:0 0 39px!important;width:39px!important;height:39px!important;
+ border:1px solid rgba(255,255,255,.35)!important;border-radius:13px!important;
+ background:linear-gradient(135deg,#68447f,#a675ad)!important;color:#fff!important;font-size:23px!important;
+ box-shadow:0 5px 12px rgba(104,68,127,.23)!important
+}
+#accountOrder .rima-reservation-auto-scroll .rima-auto-scroll-copy{
+ display:flex!important;flex:1!important;min-width:0!important;flex-direction:column!important;gap:4px!important
+}
+#accountOrder .rima-reservation-auto-scroll .rima-auto-scroll-copy b{
+ display:block!important;font-size:12px!important;line-height:1.5!important;font-weight:1000!important;color:#543765!important
+}
+#accountOrder .rima-reservation-auto-scroll .rima-auto-scroll-copy small{
+ display:block!important;font-size:10px!important;line-height:1.5!important;color:#816c8d!important;font-weight:800!important
+}
+#accountOrder .rima-reservation-auto-scroll .rima-auto-scroll-arrow{
+ display:grid!important;place-items:center!important;flex:0 0 27px!important;width:27px!important;height:27px!important;
+ border:1px solid #ddc8e7!important;border-radius:9px!important;background:#fff9!important;color:#805d91!important;font-size:18px!important
+}
+body.dark-mode #accountOrder #reservationPlayerCard{
+ border-color:#89699a!important;background:linear-gradient(145deg,#2b2233,#35283e 52%,#342431)!important;
+ box-shadow:0 13px 30px rgba(0,0,0,.3)!important
+}
+body.dark-mode #accountOrder #reservationPlayerCard .rima-player-card-titles b{color:#f7eefa!important}
+body.dark-mode #accountOrder #reservationPlayerCard .rima-player-card-titles small{color:#cbb9d5!important}
+body.dark-mode #accountOrder #reservationPlayerCard .rima-player-card-tag{background:#45334f!important;border-color:#80658f!important;color:#f0dff8!important}
+body.dark-mode #accountOrder #reservationPlayerCard .rima-player-id-display{background:linear-gradient(135deg,#392b45,#211a2a 58%,#3b2939)!important;border-color:#9272a4!important}
+body.dark-mode #accountOrder #reservationPlayerCard .rima-player-id-label{color:#d9bce7!important}
+body.dark-mode #accountOrder #reservationPlayerCard .rima-player-id-display strong{color:#fff4ff!important}
+body.dark-mode #accountOrder #reservationPlayerCard .rima-player-card-note{background:#302638!important;border-color:#5b4668!important;color:#e0d0e8!important}
+body.dark-mode #accountOrder .rima-reservation-auto-scroll{background:linear-gradient(110deg,#35283e,#2d2439 58%,#3b2b39)!important;border-color:#89699a!important}
+body.dark-mode #accountOrder .rima-reservation-auto-scroll .rima-auto-scroll-copy b{color:#f8edfc!important}
+body.dark-mode #accountOrder .rima-reservation-auto-scroll .rima-auto-scroll-copy small{color:#d0bfd9!important}
+body.dark-mode #accountOrder .rima-reservation-auto-scroll .rima-auto-scroll-arrow{background:#3b2e46!important;border-color:#70577f!important;color:#eadcf3!important}
+@media(max-width:390px){
+ #accountOrder #reservationPlayerCard{padding:12px!important}
+ #accountOrder #reservationPlayerCard .rima-player-card-head{gap:7px!important}
+ #accountOrder #reservationPlayerCard .rima-player-card-tag{padding:5px 7px!important;font-size:8px!important}
+ #accountOrder #reservationPlayerCard .rima-player-id-display{gap:8px!important;padding:10px!important}
+ #accountOrder #reservationPlayerCard .rima-player-id-display strong{font-size:clamp(18px,5.7vw,23px)!important;letter-spacing:.6px!important}
+ #accountOrder #reservationPlayerCard .rima-player-copy-button{min-width:84px!important;min-height:43px!important;padding:8px 9px!important;font-size:11px!important}
+ #accountOrder .rima-reservation-auto-scroll{gap:9px!important;padding:11px!important}
+}
