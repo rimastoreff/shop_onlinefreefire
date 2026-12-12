@@ -8413,3 +8413,169 @@ body.dark-mode .hero h1 span{
     border-width:1.5px!important;
   }
 }
+
+
+/* RIMA STORE section identity cards: about, Instagram contact and payment */
+#about .section-heading h2{
+  display:table;
+  max-width:100%;
+  margin:0 auto 13px!important;
+  padding:12px 22px!important;
+  color:#56396f!important;
+  background:linear-gradient(120deg,#fff7fc,#f0e8ff)!important;
+  border:1.5px solid #c7a6d8!important;
+  border-radius:16px!important;
+  box-shadow:0 7px 20px rgba(112,72,139,.13),inset 0 1px 0 #fff!important;
+}
+#about .section-heading p{
+  display:table;
+  max-width:100%;
+  margin:0 auto!important;
+  padding:9px 18px!important;
+  color:#684b78!important;
+  background:#f8effa!important;
+  border:1px dashed #c9a9d6!important;
+  border-radius:12px!important;
+  font-weight:800!important;
+}
+body.dark-mode #about .section-heading h2{
+  color:#fff2ff!important;
+  background:linear-gradient(120deg,#392b45,#493455)!important;
+  border-color:#9b79ae!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.3),0 0 0 3px rgba(186,144,207,.10)!important;
+}
+body.dark-mode #about .section-heading p{
+  color:#f2e3fa!important;
+  background:#302638!important;
+  border-color:#896b99!important;
+}
+/* Instagram contact: its own berry-plum identity, separate from payment cards */
+#contact .contact-box{
+  position:relative!important;
+  overflow:hidden!important;
+  background:linear-gradient(125deg,#fce8f2 0%,#f1e8ff 55%,#e6eaff 100%)!important;
+  border:2px solid #bd8dc5!important;
+  box-shadow:0 13px 32px rgba(139,75,133,.16),inset 0 0 0 5px rgba(255,255,255,.48)!important;
+}
+#contact .contact-box:before{
+  content:"";
+  position:absolute;
+  inset:9px;
+  border:1px dashed rgba(145,83,151,.42);
+  border-radius:19px;
+  pointer-events:none;
+}
+#contact .contact-box h2{color:#56335f!important}
+#contact .contact-box p{color:#654d70!important}
+#contact .contact-box .section-tag{color:#96517f!important}
+#contact .instagram-button{
+  background:linear-gradient(110deg,#a83d79,#704aa5)!important;
+  border:1px solid #e5bfdc!important;
+  box-shadow:0 7px 18px rgba(116,55,132,.25),inset 0 1px 0 rgba(255,255,255,.25)!important;
+}
+body.dark-mode #contact .contact-box{
+  background:linear-gradient(125deg,#382536 0%,#30263f 55%,#252d43 100%)!important;
+  border-color:#a978a9!important;
+  box-shadow:0 13px 32px rgba(0,0,0,.3),inset 0 0 0 5px rgba(255,255,255,.035)!important;
+}
+body.dark-mode #contact .contact-box:before{border-color:rgba(219,173,222,.4)}
+body.dark-mode #contact .contact-box h2{color:#fff2ff!important}
+body.dark-mode #contact .contact-box p{color:#eaddec!important}
+body.dark-mode #contact .contact-box .section-tag{color:#e6acd5!important}
+/* Payment section gets a defined frame without changing its layout */
+#payment .payment-grid{
+  padding:12px!important;
+  border:1px solid #d8c5e4!important;
+  border-radius:25px!important;
+  background:linear-gradient(135deg,rgba(247,235,250,.72),rgba(239,235,255,.72))!important;
+  box-shadow:inset 0 0 0 4px rgba(255,255,255,.48)!important;
+}
+#payment .payment-card{
+  border-width:1.5px!important;
+  box-shadow:0 8px 20px rgba(78,55,95,.09)!important;
+}
+/* Premium gold-violet frame for the two recommended global options */
+#payment .payment-card[data-payment-method="diamonds"],
+#payment .payment-card[data-payment-method="membership"]{
+  border:2px solid #d3ad63!important;
+  background:linear-gradient(145deg,#fffdf7 0%,#fff8e9 48%,#f8efff 100%)!important;
+  box-shadow:0 10px 25px rgba(153,112,47,.17),inset 0 0 0 4px rgba(224,194,126,.16),inset 0 1px 0 #fff!important;
+}
+#payment .payment-card[data-payment-method="diamonds"]:before,
+#payment .payment-card[data-payment-method="membership"]:before{
+  content:"";
+  position:absolute;
+  inset:6px;
+  border:1px dashed rgba(173,132,65,.48);
+  border-radius:15px;
+  pointer-events:none;
+}
+#payment .payment-card[data-payment-method="diamonds"] h3,
+#payment .payment-card[data-payment-method="membership"] h3{color:#694b28!important}
+#payment .payment-card[data-payment-method="diamonds"] p,
+#payment .payment-card[data-payment-method="membership"] p{color:#66566b!important}
+#payment .payment-card[data-payment-method="diamonds"] .payment-icon,
+#payment .payment-card[data-payment-method="membership"] .payment-icon{
+  background:linear-gradient(135deg,#f8e7b9,#ead8f8)!important;
+  border:1px solid #e3ca91!important;
+}
+/* Orange and Inwi recharge: distinct copper-green framed style */
+#payment .payment-card[data-payment-method="orange"],
+#payment .payment-card[data-payment-method="inwi"]{
+  border:2px solid #91b99e!important;
+  background:linear-gradient(145deg,#f3fff6 0%,#edf8f1 58%,#f8f4ff 100%)!important;
+  box-shadow:0 9px 22px rgba(65,128,88,.13),inset 0 0 0 4px rgba(156,201,169,.13)!important;
+}
+#payment .payment-card[data-payment-method="orange"]:before,
+#payment .payment-card[data-payment-method="inwi"]:before{
+  content:"";
+  position:absolute;
+  inset:6px;
+  border:1px solid rgba(102,157,116,.34);
+  border-radius:15px;
+  pointer-events:none;
+}
+#payment .payment-card[data-payment-method="orange"] h3,
+#payment .payment-card[data-payment-method="inwi"] h3{color:#315f43!important}
+#payment .payment-card[data-payment-method="orange"] p,
+#payment .payment-card[data-payment-method="inwi"] p{color:#4d6b58!important}
+#payment .payment-card[data-payment-method="orange"] .payment-icon,
+#payment .payment-card[data-payment-method="inwi"] .payment-icon{
+  background:#e0f2e5!important;
+  border:1px solid #b8d8c0!important;
+}
+body.dark-mode #payment .payment-grid{
+  background:linear-gradient(135deg,#292330,#30283a)!important;
+  border-color:#665574!important;
+  box-shadow:inset 0 0 0 4px rgba(255,255,255,.025)!important;
+}
+body.dark-mode #payment .payment-card[data-payment-method="diamonds"],
+body.dark-mode #payment .payment-card[data-payment-method="membership"]{
+  background:linear-gradient(145deg,#352d29 0%,#3b3030 48%,#332b40 100%)!important;
+  border-color:#c5a15e!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.28),inset 0 0 0 4px rgba(220,187,113,.09)!important;
+}
+body.dark-mode #payment .payment-card[data-payment-method="diamonds"] h3,
+body.dark-mode #payment .payment-card[data-payment-method="membership"] h3{color:#ffe9b8!important}
+body.dark-mode #payment .payment-card[data-payment-method="diamonds"] p,
+body.dark-mode #payment .payment-card[data-payment-method="membership"] p{color:#eee0ef!important}
+body.dark-mode #payment .payment-card[data-payment-method="diamonds"] .payment-icon,
+body.dark-mode #payment .payment-card[data-payment-method="membership"] .payment-icon{background:#514231!important;border-color:#9b7b49!important}
+body.dark-mode #payment .payment-card[data-payment-method="orange"],
+body.dark-mode #payment .payment-card[data-payment-method="inwi"]{
+  background:linear-gradient(145deg,#24372c,#29352f 58%,#30283a)!important;
+  border-color:#78a989!important;
+  box-shadow:0 9px 22px rgba(0,0,0,.24),inset 0 0 0 4px rgba(130,185,146,.07)!important;
+}
+body.dark-mode #payment .payment-card[data-payment-method="orange"] h3,
+body.dark-mode #payment .payment-card[data-payment-method="inwi"] h3{color:#d8f5df!important}
+body.dark-mode #payment .payment-card[data-payment-method="orange"] p,
+body.dark-mode #payment .payment-card[data-payment-method="inwi"] p{color:#d5e9da!important}
+body.dark-mode #payment .payment-card[data-payment-method="orange"] .payment-icon,
+body.dark-mode #payment .payment-card[data-payment-method="inwi"] .payment-icon{background:#304d39!important;border-color:#628e6d!important}
+@media(max-width:650px){
+  #about .section-heading h2{padding:10px 13px!important;font-size:20px!important}
+  #about .section-heading p{padding:8px 12px!important;font-size:12px!important}
+  #payment .payment-grid{padding:8px!important;gap:12px!important}
+  #payment .payment-card{padding-left:13px!important;padding-right:13px!important}
+}
