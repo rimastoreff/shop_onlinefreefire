@@ -740,8 +740,11 @@ function accountCard(a){
         '0392a82d-50d8-424d-a782-ed9ca92d8b78'
     ]);
     const newBadgeRolloutStart=Date.parse('2026-12-12T00:32:00Z');
-    const isEligibleNewAccount=initialNewAccountIds.has(String(a.id))||createdAt>=newBadgeRolloutStart;
-    const isNewAccount=Number.isFinite(createdAt)&&createdAt>0&&createdAt<=now&&isEligibleNewAccount&&(now-createdAt)<48*60*60*1000;
+    const isInitialBoysBatch=a.category==='boys'&&initialNewAccountIds.has(String(a.id));
+    const isFutureNewAccount=Number.isFinite(createdAt)&&createdAt>=newBadgeRolloutStart;
+    const isEligibleNewAccount=isInitialBoysBatch||isFutureNewAccount;
+    const ageMs=now-createdAt;
+    const isNewAccount=Number.isFinite(createdAt)&&createdAt>0&&ageMs>=0&&ageMs<172800000&&isEligibleNewAccount;
     const newAccountBadge=isNewAccount?'<span class="rima-new-account-badge"><i aria-hidden="true">✦</i> جديد <i aria-hidden="true">✦</i></span>':'';
     return '<article class="dynamic-card account-showcase-card rima-account-teaser">'
         +(img?'<img src="'+esc(img)+'" alt="'+esc(a.title)+'" loading="lazy">':'<div class="account-card-placeholder">🎮</div>')
