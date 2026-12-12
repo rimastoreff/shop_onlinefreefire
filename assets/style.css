@@ -7692,22 +7692,23 @@ body.dark-mode .rima-broadcast-footer{border-color:#5b4d61}
 }
 
 
-/* New account label — automatically visible for 48 hours after account creation */
+/* Premium badge for accounts added today in Morocco */
 .rima-new-account-badge{
- display:inline-flex;align-items:center;justify-content:center;gap:5px;
- flex:0 0 auto;min-height:27px;padding:5px 11px;box-sizing:border-box;
- border:1px solid #83c9bd;border-radius:999px;
- background:linear-gradient(125deg,#e2fff5 0%,#c8f4e9 52%,#dff8ff 100%);
- color:#167b70;font-size:11px;font-weight:1000;line-height:1.2;
- box-shadow:0 4px 12px rgba(52,166,145,.16);
- white-space:nowrap;
+ display:inline-flex!important;align-items:center;justify-content:center;gap:6px;
+ flex:0 0 auto;min-height:30px;padding:6px 13px;box-sizing:border-box;
+ border:1px solid #ff3b83;border-radius:999px;
+ background:linear-gradient(115deg,#ff286f 0%,#e6007e 48%,#852bdb 100%);
+ color:#fff!important;font-size:12px;font-weight:1000;line-height:1.2;
+ letter-spacing:.2px;text-shadow:0 1px 2px rgba(60,0,40,.25);
+ box-shadow:0 5px 16px rgba(230,0,126,.34),inset 0 1px 0 rgba(255,255,255,.3);
+ white-space:nowrap;position:relative;z-index:2;
 }
-.rima-new-account-badge i{font-style:normal;color:#259f91;font-size:12px}
+.rima-new-account-badge i{font-style:normal;color:#fff;font-size:12px}
 body.dark-mode .rima-new-account-badge{
- border-color:#4d9e91;background:linear-gradient(125deg,#24483f,#294c59);
- color:#c9fff0;box-shadow:0 4px 13px rgba(0,0,0,.22)
+ border-color:#ff65a0;background:linear-gradient(115deg,#ff286f 0%,#d90083 48%,#7834d6 100%);
+ color:#fff!important;box-shadow:0 5px 18px rgba(255,40,111,.4)
 }
-body.dark-mode .rima-new-account-badge i{color:#9cebdc}
+body.dark-mode .rima-new-account-badge i{color:#fff}
 @media(max-width:480px){
- .rima-new-account-badge{min-height:24px;padding:4px 9px;font-size:10px}
+ .rima-new-account-badge{min-height:27px;padding:5px 10px;font-size:11px}
 }
