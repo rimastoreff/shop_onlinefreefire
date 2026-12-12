@@ -7801,8 +7801,7 @@ body.dark-mode :where(
   .rima-help-step p,.rima-help-step strong,
   .rima-success-order-number,.rima-success-next-step,
   .rima-success-proof-note,.rima-purchase-heading p
-):not(.good):not(.bad):not(.notification-new):not(.notification-read-label)
- :not(.recommended):not(.all-countries):not(.morocco-only):not(.rima-new-account-badge) {
+):not(.good):not(.bad):not(.notification-new):not(.notification-read-label):not(.recommended):not(.all-countries):not(.morocco-only):not(.rima-new-account-badge) {
   color: #F4EEF8 !important;
 }
 body.dark-mode small,
