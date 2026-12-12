@@ -712,10 +712,12 @@ function accountCard(a){
     const moroccoDateKey=value=>{
         const date=new Date(value);
         if(!Number.isFinite(date.getTime()))return '';
-        return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Casablanca',year:'numeric',month:'2-digit',day:'2-digit'}).format(date);
+        const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Casablanca',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);
+        const part=type=>parts.find(item=>item.type===type)?.value||'';
+        return part('year')+'-'+part('month')+'-'+part('day');
     };
     const isNewAccount=Number.isFinite(createdAt)&&createdAt>0&&moroccoDateKey(createdAt)===moroccoDateKey(Date.now());
-    const newAccountBadge=isNewAccount?'<span class="rima-new-account-badge">جديد <i aria-hidden="true">✦</i></span>':'';
+    const newAccountBadge=isNewAccount?'<span class="rima-new-account-badge"><i aria-hidden="true">✦</i> جديد اليوم <i aria-hidden="true">✦</i></span>':'';
     return '<article class="dynamic-card account-showcase-card rima-account-teaser">'
         +(img?'<img src="'+esc(img)+'" alt="'+esc(a.title)+'" loading="lazy">':'<div class="account-card-placeholder">🎮</div>')
         +'<div class="account-card-body"><div class="account-card-top"><h3>'+esc(a.title)+'</h3>'
