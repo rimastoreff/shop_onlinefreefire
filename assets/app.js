@@ -62,8 +62,8 @@ try {
 let currentAccount=null;
 let pendingDestination=null;
 let pendingPaymentMethod=null;
-const announcementSeenKey='rima_store_seen_announcements_v1';
-const customerNotificationSeenKey='rima_store_seen_customer_notifications_v1';
+const announcementSeenKey='rima_store_seen_announcements_v2';
+const customerNotificationSeenKey='rima_store_seen_customer_notifications_v2';
 
 // Always open the storefront at its home page after a full page re-entry.
 // In-site navigation still uses the hash normally without reloading.
@@ -112,7 +112,7 @@ function getSeenCustomerNotifications(){try{return new Set(JSON.parse(safeStorag
 function saveSeenCustomerNotifications(ids){safeStorage.setItem(customerNotificationSeenKey,JSON.stringify([...ids].slice(-1000)))}
 function markAnnouncementSeen(id){const seen=getSeenAnnouncements();seen.add(String(id));saveSeenAnnouncements(seen)}
 function markCustomerNotificationSeen(id){const seen=getSeenCustomerNotifications();seen.add(String(id));saveSeenCustomerNotifications(seen)}
-async function fetchStoreAnnouncements(){try{const {data,error}=await db.rpc('get_customer_store_announcements_v1',{p_customer_token:getToken()});if(error)throw error;return data||[]}catch(e){console.warn('Store announcements unavailable',e);return []}}
+async function fetchStoreAnnouncements(){if(!db||!profile)return [];try{const {data,error}=await db.rpc('get_customer_store_announcements_v1',{p_customer_token:getToken()});if(error)throw error;return Array.isArray(data)?data:(data?[data]:[])}catch(e){console.warn('Store announcements unavailable',e);return []}}
 
 async function combineProofImages(files){
  const list=[...files];if(!list.length)return null;if(list.length>8)throw new Error('يمكنك اختيار 8 صور كحد أقصى.');
@@ -2002,6 +2002,10 @@ async function loadNotifications(){
         showRegister();
         return;
     }
+    if(!db){
+        $('#app').innerHTML='<section class="container notifications-page" style="padding:35px 0"><a href="#home">← الرئيسية</a><div class="rima-notice-empty"><span>✧</span><h3>تعذر الاتصال بخدمة الإشعارات</h3><p>تحقق من اتصال الإنترنت ثم أعد المحاولة.</p><button type="button" class="primary-button" onclick="location.reload()">إعادة المحاولة</button></div></section>';
+        return;
+    }
 
     $('#app').innerHTML=`
         <section class="container notifications-page" style="padding:35px 0">
@@ -2064,13 +2068,8 @@ async function loadNotifications(){
         return tb-ta;
     });
 
-    // Opening the notification center acknowledges everything currently displayed.
-    // Keep the original unread snapshot for this visit so "جديد" remains visible
-    // until the customer leaves and opens the center again.
-    items.forEach(item=>{
-        if(item.kind==='announcement')markAnnouncementSeen(item.id);
-        else markCustomerNotificationSeen(item.id);
-    });
+    // Merely opening the notification center must never mark messages as read.
+    // Each notification is acknowledged only after the customer opens/clicks it.
     refreshNotifications();
 
     const renderItem=n=>{
@@ -2188,11 +2187,26 @@ async function loadNotifications(){
         button.onclick=()=>applyFilter(button.dataset.notificationFilter);
     });
 
-    const markCardAsRead=card=>{
+    const markCardAsRead=async card=>{
         if(!card||card.dataset.readMarked==='1')return;
         const id=card.dataset.notificationId;
-        if(card.dataset.notificationKind==='accounts')markAnnouncementSeen(id);
-        else markCustomerNotificationSeen(id);
+        if(card.dataset.notificationKind==='accounts'){
+            markAnnouncementSeen(id);
+        }else{
+            try{
+                const {data,error}=await db.rpc('mark_customer_notification_read_v1',{
+                    p_customer_token:getToken(),
+                    p_notification_id:id
+                });
+                if(error)throw error;
+                if(data!==true)throw new Error('لم يتم تأكيد تسجيل قراءة الإشعار.');
+                markCustomerNotificationSeen(id);
+            }catch(error){
+                console.warn('Could not mark customer notification as read:',error);
+                toast('تعذر تسجيل قراءة الإشعار. تحقق من الاتصال وحاول مرة أخرى.');
+                return;
+            }
+        }
         card.dataset.readMarked='1';
         card.classList.remove('announcement-unread','notification-unread');
         const fresh=card.querySelector('.notification-new');
@@ -2208,7 +2222,7 @@ async function loadNotifications(){
 }
 
 async function refreshNotifications(){
-    if(!profile)return;
+    if(!profile||!db)return;
 
     try{
         const [{data,error},announcements]=await Promise.all([
@@ -2590,6 +2604,7 @@ refreshNotifications().catch(error=>console.warn('Initial notification refresh f
 
 setInterval(()=>{
     refreshNotifications().catch(error=>console.warn('Notification refresh failed:',error));
+    syncOpenNotificationPage();
 },45000);
 
 document.addEventListener('click',async e=>{
