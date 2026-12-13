@@ -727,6 +727,8 @@ async function register(e){
         safeStorage.setItem(versionIntroKey+'_'+String(token),'1');
         lastTrackedVisit='';
         await trackSiteVisit();
+        // Fetch this customer's unread notifications immediately after first registration.
+        refreshNotifications().catch(error=>console.warn('Post-registration notification refresh failed:',error));
 
         const registerPanel=$('.register-panel');
         if(registerPanel){
