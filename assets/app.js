@@ -2029,10 +2029,18 @@ async function loadNotifications(){
         </section>
     `;
 
-    const [{data,error},announcements]=await Promise.all([
+    // Record that the customer opened the notification center, without marking individual cards as read.
+    db.rpc('mark_customer_notification_center_opened_v1',{p_customer_token:getToken()})
+      .then(({data,error})=>{if(error||data!==true)console.warn('Notification center visit was not recorded',error)})
+      .catch(error=>console.warn('Notification center visit receipt failed',error));
+    const [{data,error},announcements,pollsResult,pinsResult]=await Promise.all([
         db.rpc('get_customer_notifications_v10',{p_customer_token:getToken()}),
-        fetchStoreAnnouncements()
+        fetchStoreAnnouncements(),
+        db.rpc('get_customer_polls_v1',{p_customer_token:getToken()}),
+        db.rpc('get_customer_pinned_messages_v1',{p_customer_token:getToken()})
     ]);
+    const polls=Array.isArray(pollsResult.data)?pollsResult.data:[];
+    const pinnedMessages=Array.isArray(pinsResult.data)?pinsResult.data:[];
 
     const rows=Array.isArray(data)?data:(data?[data]:[]);
     const seenAnnouncements=getSeenAnnouncements();
@@ -2070,8 +2078,7 @@ async function loadNotifications(){
         return tb-ta;
     });
 
-    // Merely opening the notification center must never mark messages as read.
-    // Each notification is acknowledged only after the customer opens/clicks it.
+    // Opening the center is recorded for Admin analytics; individual notices stay unread until a detail link is opened.
     refreshNotifications();
 
     const renderItem=n=>{
@@ -2170,13 +2177,31 @@ async function loadNotifications(){
         <div class="rima-notice-stat"><span class="rima-notice-stat-icon">✉</span><div><strong>${items.length}</strong><small>إجمالي الإشعارات</small></div></div>
         <div class="rima-notice-stat"><span class="rima-notice-stat-icon rima-notice-stat-new">✦</span><div><strong>${unreadCount}</strong><small>إشعارات جديدة</small></div></div>
         <div class="rima-notice-stat"><span class="rima-notice-stat-icon rima-notice-stat-done">✓</span><div><strong>${items.length-unreadCount}</strong><small>تمت قراءتها</small></div></div>`;
-    if(items.length){
-        list.innerHTML=items.map(renderItem).join('');
-    }else{
-        list.innerHTML=error
-            ?`<div class="rima-notice-empty"><span>✧</span><h3>لم نتمكن من تحميل الإشعارات</h3><p>${esc(error.message)}</p><small>حاول تحديث الصفحة بعد قليل.</small></div>`
-            :'<div class="rima-notice-empty"><span>✧</span><h3>لا توجد إشعارات حالياً</h3><p>عندما يصلك تحديث جديد أو تتم إضافة حساب، ستجده هنا بتفاصيله.</p><small>نحن هنا لإبقائك على اطلاع دائم.</small></div>';
-    }
+    const pinnedMarkup=pinnedMessages.map(m=>`<article class="rima-pinned-message rima-pinned-${esc(m.kind||'notice')}"><div class="rima-pinned-kicker">📌 رسالة مثبتة من الإدارة</div><h3>${esc(m.title||'إعلان من الإدارة')}</h3><p>${esc(m.message||'')}</p><small>${esc(m.created_at||'')}</small></article>`).join('');
+    const pollsMarkup=polls.map(p=>{
+        const options=Array.isArray(p.options)?p.options:[];
+        const voted=!!p.selected_option_id;
+        const selected=options.find(o=>String(o.id)===String(p.selected_option_id));
+        return `<article class="rima-poll-card ${voted?'is-voted':''}" data-poll-id="${esc(p.id)}"><div class="rima-poll-kicker">✦ تصويت RIMA STORE FF</div><h3>${esc(p.title)}</h3><p>${esc(p.question)}</p>${voted?`<div class="rima-poll-locked">✓ تم تسجيل اختيارك: <strong>${esc(selected?.label||'اختيارك')}</strong><br><small>ملاحظة: يمكنك التصويت مرة واحدة فقط ولا يمكن تغيير اختيارك.</small></div>`:options.map(o=>`<label class="rima-poll-option"><input type="radio" name="poll-${esc(p.id)}" value="${esc(o.id)}"><span>${esc(o.label)}</span></label>`).join('')+`<button class="rima-poll-submit" type="button" data-submit-poll="${esc(p.id)}">إرسال التصويت</button><small class="rima-poll-note">اختيار واحد فقط، ولا يمكن تغييره بعد الإرسال.</small>`}</article>`;
+    }).join('');
+    const ordinaryMarkup=items.length?items.map(renderItem).join(''):(error
+        ?`<div class="rima-notice-empty"><span>✧</span><h3>لم نتمكن من تحميل الإشعارات</h3><p>${esc(error.message)}</p><small>حاول تحديث الصفحة بعد قليل.</small></div>`
+        :'<div class="rima-notice-empty"><span>✧</span><h3>لا توجد إشعارات حالياً</h3><p>عندما يصلك تحديث جديد أو تتم إضافة حساب، ستجده هنا بتفاصيله.</p><small>نحن هنا لإبقائك على اطلاع دائم.</small></div>');
+    list.innerHTML=pinnedMarkup+pollsMarkup+ordinaryMarkup;
+    list.querySelectorAll('[data-submit-poll]').forEach(button=>button.addEventListener('click',async()=>{
+        const pollId=button.dataset.submitPoll;
+        const card=button.closest('[data-poll-id]');
+        const choice=card?.querySelector('input[type="radio"]:checked');
+        if(!choice){toast('اختار جواباً واحداً قبل الإرسال.');return}
+        button.disabled=true;button.textContent='جارٍ تسجيل التصويت...';
+        try{
+            const {data,error}=await db.rpc('submit_customer_poll_vote_v1',{p_customer_token:getToken(),p_poll_id:pollId,p_option_id:choice.value});
+            if(error)throw error;
+            if(data!==true)throw new Error('قد تكون صوتت من قبل أو انتهى التصويت.');
+            toast('تم تسجيل صوتك بنجاح.');
+            await loadNotifications();
+        }catch(e){console.warn('Poll vote failed',e);toast('لم يتم تسجيل التصويت. قد تكون اخترت سابقاً أو انتهى التصويت.');button.disabled=false;button.textContent='إرسال التصويت'}
+    }));
 
     const applyFilter=filter=>{
         document.querySelectorAll('[data-notification-filter]').forEach(button=>button.classList.toggle('active',button.dataset.notificationFilter===filter));
@@ -2216,7 +2241,9 @@ async function loadNotifications(){
         refreshNotifications();
     };
     list.addEventListener('click',e=>{
-        const card=e.target.closest('[data-notification-id]');
+        const detailLink=e.target.closest('[data-open-announcement],[data-open-customer-notification]');
+        if(!detailLink)return;
+        const card=detailLink.closest('[data-notification-id]');
         if(card)markCardAsRead(card);
     });
 
