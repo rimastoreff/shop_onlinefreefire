@@ -9583,3 +9583,32 @@ body.dark-mode .rima-help-quick-button{
  color:#fff!important;
  box-shadow:0 4px 15px rgba(22,185,220,.35),0 0 0 2px rgba(88,229,255,.15)!important;
 }
+
+
+/* RIMA STORE FF V14.27 — community polls and pinned admin messages */
+.rima-pinned-message{position:relative;margin:0 0 16px;padding:18px 18px 16px;border:1px solid #b99a55;border-radius:18px;background:linear-gradient(135deg,#fff8e8,#fff 52%,#f5edff);box-shadow:0 12px 30px rgba(132,99,42,.13);color:#51412a;overflow:hidden}
+.rima-pinned-message:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(#d8b96c,#9275c9)}
+.rima-pinned-kicker,.rima-poll-kicker{font-size:11px;font-weight:900;letter-spacing:.2px;margin-bottom:8px;color:#92702d}
+.rima-pinned-message h3,.rima-poll-card h3{font-size:17px;margin:0 0 8px;font-weight:900}
+.rima-pinned-message p{margin:0 0 10px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;color:#5e523f}
+.rima-pinned-message small{font-size:10px;color:#9a8a6e}
+.rima-pinned-important{background:linear-gradient(135deg,#fff0f0,#fff 55%,#fff4e7);border-color:#d88b8b}
+.rima-pinned-important .rima-pinned-kicker{color:#a34550}
+.rima-pinned-update{background:linear-gradient(135deg,#edf7ff,#fff 55%,#f2edff);border-color:#92b5d8}
+.rima-pinned-update .rima-pinned-kicker{color:#4e76a2}
+.rima-poll-card{margin:0 0 16px;padding:18px;border:1px solid #a994d6;border-radius:18px;background:linear-gradient(145deg,#f8f3ff,#fff 62%,#f5efff);box-shadow:0 12px 28px rgba(112,84,157,.12);color:#443657}
+.rima-poll-kicker{color:#7c5bb2}
+.rima-poll-card>p{margin:0 0 14px;line-height:1.8;color:#6c5d7b}
+.rima-poll-option{display:flex;align-items:center;gap:10px;padding:11px 13px;margin:8px 0;border:1px solid #e1d7ef;border-radius:12px;background:#fff;cursor:pointer;font-weight:800}
+.rima-poll-option input{width:17px;height:17px;accent-color:#8668bd}
+.rima-poll-submit{display:block;width:100%;margin-top:12px;padding:12px 16px;border:1px solid #8063b5;border-radius:12px;background:linear-gradient(110deg,#9d7bd0,#7660ad);color:#fff;font-weight:900;cursor:pointer}
+.rima-poll-submit:disabled{opacity:.6;cursor:wait}
+.rima-poll-note{display:block;margin-top:9px;text-align:center;color:#8c7c9d;font-size:10px}
+.rima-poll-locked{padding:13px;border:1px solid #b7d9c3;border-radius:12px;background:#effaf2;color:#3d7954;font-weight:800;line-height:1.9}
+.rima-poll-locked small{font-weight:600;color:#62856d}
+body.dark-mode .rima-pinned-message{background:linear-gradient(135deg,#302b22,#282332);color:#f3e8d2;border-color:#79663e}
+body.dark-mode .rima-pinned-message p{color:#e0d3bd}
+body.dark-mode .rima-poll-card{background:linear-gradient(145deg,#282235,#211e2c);color:#eee5fb;border-color:#66558c}
+body.dark-mode .rima-poll-card>p{color:#c6b7d9}
+body.dark-mode .rima-poll-option{background:#302a3a;color:#eee5fb;border-color:#51445f}
+body.dark-mode .rima-poll-locked{background:#20352b;color:#a9e2bd;border-color:#416b51}
