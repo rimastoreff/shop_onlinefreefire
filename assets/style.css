@@ -9624,3 +9624,13 @@ body.dark-mode .rima-poll-locked{background:#20352b;color:#a9e2bd;border-color:#
 .rima-tiktok-contact-action{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:12px;background:linear-gradient(110deg,#fe2c55,#e94b9a);color:#fff;font-size:12px;font-weight:900;white-space:nowrap}
 .rima-tiktok-contact-action b{font-size:17px}
 @media(max-width:560px){.rima-tiktok-contact{gap:11px;padding:15px 13px;border-radius:17px}.rima-tiktok-contact-icon{flex-basis:42px;width:42px;height:42px;font-size:27px}.rima-tiktok-contact-copy strong{font-size:13px}.rima-tiktok-contact-copy small{font-size:10px}.rima-tiktok-contact-action{padding:9px 10px;font-size:11px}}
+
+
+/* TikTok contact CTA — prominent placement between quick purchase and payment links */
+.hero-actions .rima-tiktok-contact{flex:0 1 auto;width:auto;max-width:100%;margin:0;padding:12px 15px;gap:9px;border-radius:13px;border:1px solid rgba(238,91,167,.65);box-shadow:0 8px 22px rgba(12,10,18,.16),0 0 0 3px rgba(238,91,167,.09)}
+.hero-actions .rima-tiktok-contact-icon{flex:0 0 32px;width:32px;height:32px;border-radius:10px;font-size:22px}
+.hero-actions .rima-tiktok-contact-copy{gap:1px}
+.hero-actions .rima-tiktok-contact-copy strong{font-size:11px;white-space:nowrap}
+.hero-actions .rima-tiktok-contact-copy small{font-size:9px;white-space:nowrap}
+.hero-actions .rima-tiktok-contact-action{padding:7px 9px;font-size:10px;border-radius:9px}
+@media(max-width:700px){.hero-actions .rima-tiktok-contact{order:0;flex:1 1 100%;width:100%;justify-content:center;margin:0}.hero-actions .rima-tiktok-contact-copy{flex:0 1 auto}.hero-actions .rima-tiktok-contact-copy strong{font-size:12px}.hero-actions .rima-tiktok-contact-copy small{font-size:10px}}
