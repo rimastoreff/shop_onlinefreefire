@@ -9612,3 +9612,15 @@ body.dark-mode .rima-poll-card{background:linear-gradient(145deg,#282235,#211e2c
 body.dark-mode .rima-poll-card>p{color:#c6b7d9}
 body.dark-mode .rima-poll-option{background:#302a3a;color:#eee5fb;border-color:#51445f}
 body.dark-mode .rima-poll-locked{background:#20352b;color:#a9e2bd;border-color:#416b51}
+
+
+/* Direct TikTok contact card — placed directly after payment methods */
+.rima-tiktok-contact{display:flex;align-items:center;gap:16px;width:min(760px,100%);margin:26px auto 8px;padding:19px 22px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(112deg,#17151b 0%,#25202d 58%,#39203d 100%);border:1px solid rgba(238,91,167,.48);box-shadow:0 12px 32px rgba(12,10,18,.18),0 0 0 3px rgba(238,91,167,.07);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.rima-tiktok-contact:hover{transform:translateY(-3px);border-color:#ff4fa3;box-shadow:0 16px 38px rgba(12,10,18,.25),0 0 22px rgba(255,79,163,.16)}
+.rima-tiktok-contact-icon{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#25f4ee,#fe2c55);color:#17151b;font-size:31px;font-weight:900;text-shadow:2px 2px 0 #fff}
+.rima-tiktok-contact-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+.rima-tiktok-contact-copy strong{font-size:15px;font-weight:900;line-height:1.6}
+.rima-tiktok-contact-copy small{font-size:12px;color:#e9dce9;direction:ltr;text-align:right;overflow-wrap:anywhere}
+.rima-tiktok-contact-action{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:12px;background:linear-gradient(110deg,#fe2c55,#e94b9a);color:#fff;font-size:12px;font-weight:900;white-space:nowrap}
+.rima-tiktok-contact-action b{font-size:17px}
+@media(max-width:560px){.rima-tiktok-contact{gap:11px;padding:15px 13px;border-radius:17px}.rima-tiktok-contact-icon{flex-basis:42px;width:42px;height:42px;font-size:27px}.rima-tiktok-contact-copy strong{font-size:13px}.rima-tiktok-contact-copy small{font-size:10px}.rima-tiktok-contact-action{padding:9px 10px;font-size:11px}}
