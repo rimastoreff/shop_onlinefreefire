@@ -9634,3 +9634,25 @@ body.dark-mode .rima-poll-locked{background:#20352b;color:#a9e2bd;border-color:#
 .hero-actions .rima-tiktok-contact-copy small{font-size:9px;white-space:nowrap}
 .hero-actions .rima-tiktok-contact-action{padding:7px 9px;font-size:10px;border-radius:9px}
 @media(max-width:700px){.hero-actions .rima-tiktok-contact{order:0;flex:1 1 100%;width:100%;justify-content:center;margin:0}.hero-actions .rima-tiktok-contact-copy{flex:0 1 auto}.hero-actions .rima-tiktok-contact-copy strong{font-size:12px}.hero-actions .rima-tiktok-contact-copy small{font-size:10px}}
+
+/* V14.28 — visible TikTok account chooser between payment methods and quick purchase notice */
+.rima-tiktok-chooser{width:min(820px,100%);margin:28px auto 22px;border:1px solid #d94d91;border-radius:21px;background:linear-gradient(120deg,#241c2c 0%,#48243f 58%,#263b48 100%);color:#fff;box-shadow:0 13px 34px rgba(96,42,91,.2),0 0 0 3px rgba(233,80,157,.09);overflow:hidden}
+.rima-tiktok-chooser summary{display:flex;align-items:center;gap:14px;padding:19px 21px;cursor:pointer;list-style:none}
+.rima-tiktok-chooser summary::-webkit-details-marker{display:none}
+.rima-tiktok-chooser summary:focus-visible,.rima-tiktok-accounts a:focus-visible{outline:3px solid #25f4ee;outline-offset:3px}
+.rima-tiktok-chooser-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#25f4ee,#fe2c55);color:#17151b;font-size:31px;font-weight:1000;text-shadow:2px 2px #fff}
+.rima-tiktok-chooser-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.rima-tiktok-chooser-copy strong{font-size:15px;font-weight:1000;line-height:1.6}
+.rima-tiktok-chooser-copy small{font-size:11px;color:#eadce9;line-height:1.7}
+.rima-tiktok-chooser-action{display:inline-flex;align-items:center;gap:7px;padding:10px 13px;border-radius:12px;background:linear-gradient(110deg,#fe2c55,#e94b9a);color:#fff;font-size:11px;font-weight:1000;white-space:nowrap}
+.rima-tiktok-chooser-action b{font-size:17px;transition:transform .2s}
+.rima-tiktok-chooser[open] .rima-tiktok-chooser-action b{transform:rotate(180deg)}
+.rima-tiktok-accounts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:0 18px 18px}
+.rima-tiktok-accounts a{display:flex;align-items:center;gap:11px;min-width:0;padding:13px;border:1px solid rgba(255,255,255,.19);border-radius:15px;background:rgba(255,255,255,.09);color:#fff;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.rima-tiktok-accounts a:hover{transform:translateY(-2px);border-color:#25f4ee;background:rgba(255,255,255,.15)}
+.rima-tiktok-account-number{display:grid;place-items:center;flex:0 0 35px;width:35px;height:35px;border-radius:11px;background:rgba(37,244,238,.16);color:#75fff7;font-size:12px;font-weight:1000}
+.rima-tiktok-accounts a>span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.rima-tiktok-accounts a strong{font-size:11px;overflow-wrap:anywhere}
+.rima-tiktok-accounts a small{font-size:10px;color:#e6d6e8;direction:ltr;text-align:right;overflow-wrap:anywhere}
+.rima-tiktok-accounts a>b{font-size:19px;color:#ff8bc1}
+@media(max-width:600px){.rima-tiktok-chooser{margin:22px auto 18px;border-radius:17px}.rima-tiktok-chooser summary{gap:10px;padding:14px 12px}.rima-tiktok-chooser-icon{flex-basis:40px;width:40px;height:40px;font-size:26px}.rima-tiktok-chooser-copy strong{font-size:12px}.rima-tiktok-chooser-copy small{font-size:9px}.rima-tiktok-chooser-action{padding:9px 9px;font-size:9px}.rima-tiktok-accounts{grid-template-columns:1fr;padding:0 12px 13px;gap:8px}.rima-tiktok-accounts a{padding:11px}}
