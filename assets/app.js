@@ -239,7 +239,7 @@ function showWelcome(name,isFirstVisit=false,gender=''){
     clearTimeout(window.rimaWelcomeTimer);
     const safeName=String(name||'').trim().slice(0,24)||'زائرنا';
     const title=isFirstVisit?(gender==='girl'?'مرحباً يا حبيبتي 🎀':'مرحباً يا أسطورة ⚡'):(gender==='girl'?'مرحباً بعودتك يا حبيبتي 🎀':'مرحباً بعودتك يا أسطورة ⚡');
-    const subtitle=isFirstVisit?'أهلاً بك لأول مرة في RIM':'سعداء بعودتك إلى عائلة RIM';
+    const subtitle=isFirstVisit?'مرحبا بك في متجر ريم 💝':'سعداء بعودتك إلى عائلة RIM';
     const el=document.createElement('section');
     el.id='rimaWelcomeToast';el.className='rima-welcome-overlay';
     el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-live','polite');el.setAttribute('dir','rtl');
