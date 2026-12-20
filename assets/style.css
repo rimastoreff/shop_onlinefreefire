@@ -978,7 +978,7 @@ footer {
 @media(prefers-reduced-motion:reduce){.store-loader{animation-duration:1.5s}.store-loading-overlay{transition:none}}
 
 /* =====================================
-   RESPONSIVE DESIGN — RIMA STORE FF
+   RESPONSIVE DESIGN — RIM STORE
    Phone, Tablet and Desktop
 ===================================== */
 
@@ -3360,7 +3360,7 @@ body:not(.dark-mode){background:#fffafd}
   box-shadow:0 22px 55px rgba(120,91,137,.11),inset 0 1px 0 #fff!important;
 }
 .hero-visual:before{
-  content:"✦  RIMA STORE FF  ✦";position:absolute;top:23px;right:24px;
+  content:"✦  RIM STORE  ✦";position:absolute;top:23px;right:24px;
   color:#a987b1;font-size:10px;font-weight:900;letter-spacing:2px;
 }
 .hero-visual:after{
@@ -3559,7 +3559,7 @@ button,a,input,select,textarea{font-family:'Cairo',sans-serif}
 .primary-button{color:#fff!important;background:linear-gradient(110deg,#d77eae,#947dc1)!important;box-shadow:0 10px 23px rgba(173,112,160,.22)!important}
 .secondary-button{color:#765d85!important;background:#fff!important;border:1px solid #eadbea!important}
 .hero-visual{min-height:clamp(290px,36vw,420px)!important;border-radius:36px!important;border:1px solid rgba(234,214,235,.95)!important;background:radial-gradient(circle at 50% 47%,#fff 0 22%,transparent 22.5%),radial-gradient(circle at 16% 16%,rgba(248,211,231,.9),transparent 43%),radial-gradient(circle at 90% 90%,rgba(216,207,243,.95),transparent 48%),linear-gradient(145deg,#fff9fc,#f3eefb)!important;box-shadow:0 25px 60px rgba(91,64,105,.12),inset 0 1px 0 #fff!important}
-.hero-visual:before{content:"✦  RIMA STORE FF  ✦";position:absolute;top:23px;right:25px;color:#9877a5;font-size:10px;font-weight:1000;letter-spacing:2px}
+.hero-visual:before{content:"✦  RIM STORE  ✦";position:absolute;top:23px;right:25px;color:#9877a5;font-size:10px;font-weight:1000;letter-spacing:2px}
 .hero-visual:after{content:"حسابات  •  جواهر  •  عضويات";position:absolute;bottom:23px;color:#786582;background:rgba(255,255,255,.9);border:1px solid #eaddec;border-radius:999px;padding:9px 16px;font-size:10px;font-weight:950}
 .hero-emblem{width:clamp(155px,18vw,205px)!important;height:clamp(155px,18vw,205px)!important;border-radius:48px!important;transform:rotate(-7deg)!important;background:linear-gradient(145deg,#e7a1c4,#a38acb)!important;border:9px solid rgba(255,255,255,.75)!important;box-shadow:0 28px 55px rgba(145,107,164,.27),inset 0 1px 9px rgba(255,255,255,.35)!important;font-size:65px!important}
 section{padding:clamp(58px,7vw,88px) 0!important}.section-heading{margin:0 auto 38px!important;max-width:760px}
@@ -4590,7 +4590,7 @@ footer{background:var(--rima-card)!important;border-top:1px solid var(--rima-lin
 }
 
 
-/* RIMA STORE FF — compact purchase form, especially for phones */
+/* RIM STORE — compact purchase form, especially for phones */
 #accountOrder .purchase-modal-head{
     margin-bottom:10px!important;
 }
@@ -4774,7 +4774,7 @@ footer{background:var(--rima-card)!important;border-top:1px solid var(--rima-lin
 }
 
 
-/* RIMA STORE FF — fresh compact purchase panel */
+/* RIM STORE — fresh compact purchase panel */
 .modal:has(#accountOrder){
     align-items:center!important;
     padding:10px!important;
@@ -6381,7 +6381,7 @@ body.dark-mode .reservation-unavailable{
 }
 
 
-/* V21.4 — simplified browser-style header requested for RIMA STORE FF */
+/* V21.4 — simplified browser-style header requested for RIM STORE */
 .nav-content{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .nav-actions{display:flex;align-items:center;justify-content:flex-start;gap:9px;flex-wrap:nowrap}
 .nav-actions #reservationTopBtn{order:2;display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:7px 13px;border:1px solid #d9bd78;border-radius:12px;background:linear-gradient(115deg,#fff8e6,#f3e2b5);color:#76551d!important;font:800 12px Cairo,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 3px 11px rgba(170,126,43,.12)}
@@ -8376,7 +8376,7 @@ body.dark-mode footer{color:#fbf7ff!important}
 }
 
 
-/* Signature title plaque for RIMA STORE FF in the homepage hero */
+/* Signature title plaque for RIM STORE in the homepage hero */
 .hero h1 span{
   display:inline-block!important;
   margin-top:9px!important;
@@ -9585,7 +9585,7 @@ body.dark-mode .rima-help-quick-button{
 }
 
 
-/* RIMA STORE FF V14.27 — community polls and pinned admin messages */
+/* RIM STORE V14.27 — community polls and pinned admin messages */
 .rima-pinned-message{position:relative;margin:0 0 16px;padding:18px 18px 16px;border:1px solid #b99a55;border-radius:18px;background:linear-gradient(135deg,#fff8e8,#fff 52%,#f5edff);box-shadow:0 12px 30px rgba(132,99,42,.13);color:#51412a;overflow:hidden}
 .rima-pinned-message:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(#d8b96c,#9275c9)}
 .rima-pinned-kicker,.rima-poll-kicker{font-size:11px;font-weight:900;letter-spacing:.2px;margin-bottom:8px;color:#92702d}
@@ -9656,3 +9656,7 @@ body.dark-mode .rima-poll-locked{background:#20352b;color:#a9e2bd;border-color:#
 .rima-tiktok-accounts a small{font-size:10px;color:#e6d6e8;direction:ltr;text-align:right;overflow-wrap:anywhere}
 .rima-tiktok-accounts a>b{font-size:19px;color:#ff8bc1}
 @media(max-width:600px){.rima-tiktok-chooser{margin:22px auto 18px;border-radius:17px}.rima-tiktok-chooser summary{gap:10px;padding:14px 12px}.rima-tiktok-chooser-icon{flex-basis:40px;width:40px;height:40px;font-size:26px}.rima-tiktok-chooser-copy strong{font-size:12px}.rima-tiktok-chooser-copy small{font-size:9px}.rima-tiktok-chooser-action{padding:9px 9px;font-size:9px}.rima-tiktok-accounts{grid-template-columns:1fr;padding:0 12px 13px;gap:8px}.rima-tiktok-accounts a{padding:11px}}
+
+
+/* Hide the TikTok contact card across the storefront. */
+.rima-tiktok-contact{display:none!important;}
