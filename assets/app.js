@@ -1,4 +1,4 @@
-/* RIM public static frontend — Supabase browser client */
+/* LUNA public static frontend — Supabase browser client */
 // Supabase is optional for rendering the public landing page. If its CDN is unavailable,
 // keep the storefront visible and let protected actions show a temporary connection notice.
 const supabaseReady = !!(window.supabase && typeof window.supabase.createClient === 'function');
@@ -8,7 +8,7 @@ if(supabaseReady && storeConfig.SUPABASE_URL && storeConfig.SUPABASE_ANON_KEY){
     try{
         db = window.supabase.createClient(storeConfig.SUPABASE_URL, storeConfig.SUPABASE_ANON_KEY);
     }catch(error){
-        console.error('RIMA STORE: تعذر تهيئة الاتصال، سيبقى التصفح متاحاً.',error);
+        console.error('LUNA STORE: تعذر تهيئة الاتصال، سيبقى التصفح متاحاً.',error);
     }
 }
 const safeStorage = {
@@ -87,9 +87,9 @@ async function showRegisteredVersionIntro(){
     notice.className='rima-version-intro-toast';
     notice.setAttribute('role','dialog');
     notice.setAttribute('aria-modal','true');
-    notice.setAttribute('aria-label','رسالة إصدار جديد من RIM');
+    notice.setAttribute('aria-label','رسالة إصدار جديد من LUNA');
     notice.setAttribute('dir','rtl');
-    notice.innerHTML='<button type="button" class="rima-version-intro-close" aria-label="إغلاق">×</button><div class="rima-version-intro-content"><span class="rima-version-intro-mark" aria-hidden="true">✦</span><small class="rima-version-intro-brand">RIM · إصدار جديد</small><strong>نتمنى أن يعجبكم آخر إصدار من المتجر</strong><p>طوّرنا تجربتكم بعناية، ونتمنى لكم تصفحاً أسهل وأجمل. شكراً لوجودكم معنا.</p><span class="rima-version-intro-progress" aria-hidden="true"></span></div>';
+    notice.innerHTML='<button type="button" class="rima-version-intro-close" aria-label="إغلاق">×</button><div class="rima-version-intro-content"><span class="rima-version-intro-mark" aria-hidden="true">✦</span><small class="rima-version-intro-brand">LUNA · إصدار جديد</small><strong>نتمنى أن يعجبكم آخر إصدار من المتجر</strong><p>طوّرنا تجربتكم بعناية، ونتمنى لكم تصفحاً أسهل وأجمل. شكراً لوجودكم معنا.</p><span class="rima-version-intro-progress" aria-hidden="true"></span></div>';
     document.body.classList.add('rima-version-intro-active');
     document.body.appendChild(notice);
     let timer=window.setTimeout(closeVersionIntro,7000);
@@ -148,7 +148,7 @@ function showKissSurprise(){
             <div class="rima-welcome-orbit rima-welcome-orbit-one"></div>
             <div class="rima-welcome-orbit rima-welcome-orbit-two"></div>
             <div class="rima-welcome-emblem" aria-hidden="true"><span>👻</span><i>✦</i></div>
-            <span class="rima-welcome-kicker">RIM</span>
+            <span class="rima-welcome-kicker">LUNA</span>
             <strong class="rima-welcome-brand">SURPRISE ✦</strong>
             <span class="rima-welcome-divider"><i>✦</i></span>
             <strong class="rima-welcome-title">بووووووه 👻</strong>
@@ -239,7 +239,7 @@ function showWelcome(name,isFirstVisit=false,gender=''){
     clearTimeout(window.rimaWelcomeTimer);
     const safeName=String(name||'').trim().slice(0,24)||'زائرنا';
     const title=isFirstVisit?(gender==='girl'?'مرحباً يا حبيبتي 🎀':'مرحباً يا أسطورة ⚡'):(gender==='girl'?'مرحباً بعودتك يا حبيبتي 🎀':'مرحباً بعودتك يا أسطورة ⚡');
-    const subtitle=isFirstVisit?'مرحبا بك في متجر ريم 💝':'سعداء بعودتك إلى عائلة RIM';
+    const subtitle=isFirstVisit?'مرحبا بك في متجر ريم 💝':'سعداء بعودتك إلى عائلة LUNA';
     const el=document.createElement('section');
     el.id='rimaWelcomeToast';el.className='rima-welcome-overlay';
     el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-live','polite');el.setAttribute('dir','rtl');
@@ -250,7 +250,7 @@ function showWelcome(name,isFirstVisit=false,gender=''){
             <div class="rima-welcome-orbit rima-welcome-orbit-two"></div>
             <div class="rima-welcome-emblem" aria-hidden="true"><span>R</span><i>✦</i></div>
             <span class="rima-welcome-kicker">WELCOME TO</span>
-            <strong class="rima-welcome-brand">RIM</strong>
+            <strong class="rima-welcome-brand">LUNA</strong>
             <span class="rima-welcome-divider"><i>✦</i></span>
             <div class="rima-welcome-greeting-row">
                 <strong class="rima-welcome-title"></strong>
@@ -287,7 +287,7 @@ async function ensureProfileGender(){
         openModal(`
             <section class="register-panel" dir="rtl">
                 <div class="register-icon" aria-hidden="true"><span>R</span></div>
-                <span class="register-kicker">RIM</span>
+                <span class="register-kicker">LUNA</span>
                 <h2>اختيار بسيط قبل المتابعة</h2>
                 <p class="register-description">اختَر ولد أو بنت مرة واحدة فقط حتى نرحّب بك بالطريقة المناسبة.</p>
                 <form id="genderForm" class="register-form">
@@ -351,11 +351,11 @@ function openPurchasePage(html){
     page.innerHTML=`
         <header class="account-purchase-topbar">
             <button type="button" class="account-purchase-back" id="purchasePageBack">← <span>الرجوع</span></button>
-            <a class="account-purchase-brand" href="#home"><span>R</span> RIM</a>
+            <a class="account-purchase-brand" href="#home"><span>R</span> LUNA</a>
             <span class="account-purchase-secure">طلب آمن <b>✦</b></span>
         </header>
         <div class="account-purchase-content">${html}</div>
-        <footer class="account-purchase-bottom">RIM <span>✧</span> شكراً لثقتك بنا</footer>
+        <footer class="account-purchase-bottom">LUNA <span>✧</span> شكراً لثقتك بنا</footer>
     `;
     document.body.appendChild(page);
     document.body.classList.add('purchase-page-open');
@@ -375,7 +375,7 @@ function showReservationProofConfirm(){
             <section class="rima-proof-confirm-card" dir="rtl" role="dialog" aria-modal="true" aria-labelledby="rimaProofConfirmTitle" aria-describedby="rimaProofConfirmMessage">
                 <div class="rima-proof-confirm-glow" aria-hidden="true"></div>
                 <div class="rima-proof-confirm-icon" aria-hidden="true"><span>✦</span><b>!</b></div>
-                <span class="rima-proof-confirm-brand">RIM</span>
+                <span class="rima-proof-confirm-brand">LUNA</span>
                 <h2 id="rimaProofConfirmTitle">لم تُرفق صورة إثبات التعبئة</h2>
                 <p id="rimaProofConfirmMessage">يمكنك إرسال طلب الحجز بدون صورة، لكن قد تستغرق مراجعته وقتاً أطول. هل تريد المتابعة؟</p>
                 <div class="rima-proof-confirm-note"><span>ⓘ</span> يمكنك إرفاق الصورة في طلبك قبل الإرسال إذا رغبت.</div>
@@ -481,7 +481,7 @@ const rimaHelpAnswers={
 function openRimaHelpHome(){
     openModal(`<section class="rima-help-panel rima-help-home" dir="rtl">
         <div class="rima-help-emblem" aria-hidden="true">!؟</div>
-        <span class="rima-help-kicker">RIM · HELP CENTER</span>
+        <span class="rima-help-kicker">LUNA · HELP CENTER</span>
         <h2>ماذا تريد أن تعرف على الموقع؟</h2>
         <p class="rima-help-intro">اختر سؤالك، وستظهر لك صفحة مستقلة تشرح كل شيء خطوة بخطوة.</p>
         <div class="rima-help-question-list">
@@ -497,7 +497,7 @@ function openRimaHelpAnswer(key){
     openModal(`<section class="rima-help-panel rima-help-answer" dir="rtl">
         <button type="button" class="rima-help-back" data-help-back>→ العودة إلى الأسئلة</button>
         <div class="rima-help-emblem" aria-hidden="true">${item.icon}</div>
-        <span class="rima-help-kicker">RIM · دليل المتجر</span>
+        <span class="rima-help-kicker">LUNA · دليل المتجر</span>
         <h2>${item.title}</h2>
         <div class="rima-help-answer-body">${item.body}</div>
     </section>`);
@@ -650,7 +650,7 @@ function showRegister(){
         <section class="register-panel" dir="rtl">
             <div class="register-decoration" aria-hidden="true">✧</div>
             <div class="register-icon" aria-hidden="true"><span>R</span></div>
-            <span class="register-kicker">RIM · WELCOME</span>
+            <span class="register-kicker">LUNA · WELCOME</span>
             <h2>مرحبا بك في متجرنا</h2>
             <p class="register-description">اختَر اسماً يظهر معنا في طلباتك، واحتفظ به لتجربة تسوق أسهل في كل زيارة.</p>
             <form id="registerForm" class="register-form">
@@ -735,7 +735,7 @@ async function register(e){
             registerPanel.classList.add('register-success-state');
             registerPanel.innerHTML=`
                 <div class="register-success-mark" aria-hidden="true"><span>✓</span></div>
-                <span class="register-kicker">RIM</span>
+                <span class="register-kicker">LUNA</span>
                 <h2>تم حفظ اسمك بنجاح</h2>
                 <p class="register-description">أهلاً بك معنا. حسابك جاهز، نتمنى لك تجربة تسوق سهلة وممتعة.</p>
                 <div class="register-success-line"><span></span></div>
@@ -774,7 +774,7 @@ if(profileButton){
         if(!profile){showRegister();return;}
         openModal('<section class="rima-account-panel" dir="rtl">'+
             '<div class="rima-account-panel-mark">R</div>'+
-            '<span class="rima-account-panel-kicker">RIM</span>'+
+            '<span class="rima-account-panel-kicker">LUNA</span>'+
             '<h2>حسابي</h2>'+
             '<div class="rima-account-panel-info"><small>اسم الحساب</small><strong>'+esc(profile.name)+'</strong><small>القسم</small><strong>'+(profile.gender==='girl'?'حسابات البنات 🎀':'حسابات الشباب ⚡')+'</strong></div>'+
             '<p class="rima-account-locked-note">تم حفظ حسابك على هذا الجهاز. لا يمكن تسجيل الخروج أو تغيير الاسم من داخل المتجر.</p>'+
@@ -1035,7 +1035,7 @@ async function loadCustomerReservations(){
     if(!profile){showRegister();return;}
     $('#app').innerHTML='<section class="container rima-customer-reservations" style="padding:35px 0">'+
         '<a class="back-link" href="#accounts">← العودة إلى الحسابات</a>'+
-        '<div class="section-heading"><div class="section-tag">RIMA STORE · MY RESERVATIONS</div><h1>حساباتي المحجوزة ✦</h1><p>طلبات الحجز التي تمت مراجعتها، سواء بالقبول أو الرفض، مع جميع تفاصيلها.</p></div>'+
+        '<div class="section-heading"><div class="section-tag">LUNA STORE · MY RESERVATIONS</div><h1>حساباتي المحجوزة ✦</h1><p>طلبات الحجز التي تمت مراجعتها، سواء بالقبول أو الرفض، مع جميع تفاصيلها.</p></div>'+
         '<div id="customerReservationList"><p class="muted">جاري تحميل حجوزاتك...</p></div></section>';
     try{
         const {data,error}=await db.rpc('get_customer_reservations_v1',{p_customer_token:getToken(),p_device_id:deviceId});
@@ -1437,7 +1437,7 @@ function showAccountReservation(a){
             closePurchasePage();
             openModal('<section class="rima-reservation-success" dir="rtl">'+
                 '<div class="rima-success-emblem" aria-hidden="true"><span>✓</span></div>'+
-                '<span class="rima-success-kicker">RIM</span><h2>تم إرسال طلب الحجز بنجاح</h2>'+
+                '<span class="rima-success-kicker">LUNA</span><h2>تم إرسال طلب الحجز بنجاح</h2>'+
                 '<p>وصل طلبك إلى الإدارة، وهو الآن في انتظار المراجعة.</p>'+
                 '<div class="rima-success-status"><span class="rima-success-status-dot"></span> الحجز قيد المراجعة</div>'+
                 '<p class="rima-reservation-success-note">'+(file?'تم إرفاق صورة الإثبات، وهذا يساعد على مراجعة الطلب بسرعة أكبر. ':'لم تُرفق صورة الإثبات؛ إذا طُلب منك ذلك يمكنك التواصل مع المتجر لإرسالها. ')+'سيبقى الحساب ظاهراً إلى أن يتم قبول الحجز. سنرسل لك إشعاراً عند اتخاذ القرار.</p>'+
@@ -1765,7 +1765,7 @@ async function submitAccountOrder(e,a){
     openModal(`
         <section class="rima-order-success" dir="rtl">
             <div class="rima-success-emblem" aria-hidden="true"><span>✓</span></div>
-            <span class="rima-success-kicker">RIM</span>
+            <span class="rima-success-kicker">LUNA</span>
             <h2>تم استلام طلبك بنجاح</h2>
             <p class="rima-success-lead">شكراً لثقتك بنا. وصلنا طلبك وهو الآن في انتظار المراجعة.</p>
             <div class="rima-success-status"><span class="rima-success-status-dot"></span> الطلب قيد المراجعة</div>
@@ -1780,7 +1780,7 @@ async function submitAccountOrder(e,a){
             </div>
             ${['diamonds','membership'].includes(selected)&&!proofUrl?'<div class="rima-success-proof-note">لم تُرفق صورة إثبات الشحن. تم استلام طلبك، ويمكنك التواصل مع المتجر إذا احتجت إلى إضافة توضيح.</div>':''}
             <button id="trackNow" class="primary-button rima-success-track">متابعة الطلب <span aria-hidden="true">←</span></button>
-            <p class="rima-success-footer">RIM · شكراً لاختيارك متجرنا</p>
+            <p class="rima-success-footer">LUNA · شكراً لاختيارك متجرنا</p>
         </section>
     `);
 
@@ -2013,7 +2013,7 @@ async function loadNotifications(){
         <section class="container notifications-page" style="padding:35px 0">
             <a href="#home">← الرئيسية</a>
             <div class="section-heading rima-notice-hero">
-                <div class="section-tag">RIMA STORE · NOTIFICATIONS</div>
+                <div class="section-tag">LUNA STORE · NOTIFICATIONS</div>
                 <h1>مركز إشعاراتك <span aria-hidden="true">✦</span></h1>
                 <p>آخر تحديثات الطلبات والحسابات.</p>
             </div>
@@ -2108,7 +2108,7 @@ async function loadNotifications(){
 
         if(n.event_type==='discount_alert'){
             return `<article class="status-card notification-card rima-notice-card rima-discount-notice ${unread?'notification-unread':''}" data-notification-kind="discounts" data-notification-id="${esc(n.id)}" style="border:1px solid #e8c66f;background:linear-gradient(135deg,#fffaf0,#fff 58%,#f8f0ff);box-shadow:0 12px 30px rgba(180,135,45,.12)">
-                <div class="rima-notice-card-top"><span class="rima-notice-icon" aria-hidden="true" style="background:#fff0c9;color:#9b6b12">🏷️</span><div class="rima-notice-top-copy"><span class="notification-kind" style="color:#94640d">عرض خاص من RIMA STORE</span><small>إشعار تخفيضات مميز</small></div>${label}</div>
+                <div class="rima-notice-card-top"><span class="rima-notice-icon" aria-hidden="true" style="background:#fff0c9;color:#9b6b12">🏷️</span><div class="rima-notice-top-copy"><span class="notification-kind" style="color:#94640d">عرض خاص من LUNA STORE</span><small>إشعار تخفيضات مميز</small></div>${label}</div>
                 <div class="rima-notice-card-content"><h3>${esc(n.title||'تخفيض جديد')}</h3><p class="rima-notice-message">${esc(n.message||'يوجد تخفيض جديد في المتجر.')}</p></div>
                 ${dateMarkup}
                 <div class="rima-notice-actions"><a class="announcement-open" href="#accounts">اكتشف التخفيضات والحسابات <span aria-hidden="true">←</span></a></div>
@@ -2127,17 +2127,17 @@ async function loadNotifications(){
                         <span class="rima-broadcast-seal" aria-hidden="true">R</span>
                         <div class="rima-broadcast-heading">
                             <span class="rima-broadcast-eyebrow">رسالة رسمية من الإدارة</span>
-                            <small>RIM · تواصل مباشر</small>
+                            <small>LUNA · تواصل مباشر</small>
                         </div>
                         <span class="rima-broadcast-tag">إعلان عام ✦</span>
                     </div>
                     <div class="rima-broadcast-divider"><span>✦</span></div>
                     <div class="rima-broadcast-content">
-                        <h3>${esc(n.title||'إشعار من إدارة RIMA STORE')}</h3>
+                        <h3>${esc(n.title||'إشعار من إدارة LUNA STORE')}</h3>
                         <p class="rima-notice-message">${esc(n.message||'')}</p>
                     </div>
                     <div class="rima-broadcast-footer">
-                        <span>صادرة عن إدارة RIM</span>
+                        <span>صادرة عن إدارة LUNA</span>
                         <span>${date}</span>
                     </div>
                 </div>
@@ -2149,14 +2149,14 @@ async function loadNotifications(){
             const waiting=n.event_type==='waiting_reminder';
             const reservationStatus=waiting?'<span class="rima-order-status">◷ قيد المراجعة</span>':statusMarkup;
             return '<article class="status-card notification-card notification-order rima-notice-card rima-notice-order rima-reservation-notice '+(unread?'notification-unread':'')+' '+(rejected?'order-rejected':accepted?'order-accepted':'order-pending')+'" data-notification-kind="orders" data-notification-id="'+esc(n.id)+'">'+
-                '<div class="rima-notice-card-top"><span class="rima-notice-icon rima-notice-order-icon" aria-hidden="true">✦</span><div class="rima-notice-top-copy"><span class="notification-kind">'+(waiting?'تذكير بخصوص الحجز':'تحديث حجز الحساب')+'</span><small>RIMA STORE</small></div><div class="rima-order-labels">'+reservationStatus+label+'</div></div>'+
+                '<div class="rima-notice-card-top"><span class="rima-notice-icon rima-notice-order-icon" aria-hidden="true">✦</span><div class="rima-notice-top-copy"><span class="notification-kind">'+(waiting?'تذكير بخصوص الحجز':'تحديث حجز الحساب')+'</span><small>LUNA STORE</small></div><div class="rima-order-labels">'+reservationStatus+label+'</div></div>'+
                 '<div class="rima-notice-card-content"><h3>'+esc(n.title)+'</h3><p class="rima-notice-message">'+esc(n.message||'يوجد تحديث بخصوص حجزك.')+'</p>'+
                 (n.admin_note?'<div class="rima-notice-admin-message"><strong>رسالة الإدارة</strong><p>'+esc(n.admin_note)+'</p></div>':'')+'</div>'+
                 dateMarkup+'<div class="rima-notice-actions">'+(accepted?'<a class="announcement-open" href="#reservations">عرض حساباتي المحجوزة ←</a>':'')+'</div></article>';
         }
         const waiting=n.event_type==='waiting_reminder';
         return `<article class="status-card notification-card notification-order rima-notice-card rima-notice-order ${unread?'notification-unread':''} ${rejected?'order-rejected':accepted?'order-accepted':'order-pending'}" data-notification-kind="orders" data-notification-id="${esc(n.id)}">
-            <div class="rima-notice-card-top"><span class="rima-notice-icon rima-notice-order-icon" aria-hidden="true">♧</span><div class="rima-notice-top-copy"><span class="notification-kind">${waiting?'تذكير بخصوص الطلب':'تحديث الطلب'}</span><small>RIMA STORE</small></div><div class="rima-order-labels">${waiting?'<span class="rima-order-status">◷ قيد المراجعة</span>':statusMarkup}${label}</div></div>
+            <div class="rima-notice-card-top"><span class="rima-notice-icon rima-notice-order-icon" aria-hidden="true">♧</span><div class="rima-notice-top-copy"><span class="notification-kind">${waiting?'تذكير بخصوص الطلب':'تحديث الطلب'}</span><small>LUNA STORE</small></div><div class="rima-order-labels">${waiting?'<span class="rima-order-status">◷ قيد المراجعة</span>':statusMarkup}${label}</div></div>
             <div class="rima-notice-card-content">
                 <h3>${esc(n.title)}</h3>
                 <p class="rima-notice-message">${esc(n.message||'يوجد تحديث جديد بخصوص طلبك.')}</p>
@@ -2182,7 +2182,7 @@ async function loadNotifications(){
         const options=Array.isArray(p.options)?p.options:[];
         const voted=!!p.selected_option_id;
         const selected=options.find(o=>String(o.id)===String(p.selected_option_id));
-        return `<article class="rima-poll-card ${voted?'is-voted':''}" data-poll-id="${esc(p.id)}"><div class="rima-poll-kicker">✦ تصويت RIM</div><h3>${esc(p.title)}</h3><p>${esc(p.question)}</p>${voted?`<div class="rima-poll-locked">✓ تم تسجيل اختيارك: <strong>${esc(selected?.label||'اختيارك')}</strong><br><small>ملاحظة: يمكنك التصويت مرة واحدة فقط ولا يمكن تغيير اختيارك.</small></div>`:options.map(o=>`<label class="rima-poll-option"><input type="radio" name="poll-${esc(p.id)}" value="${esc(o.id)}"><span>${esc(o.label)}</span></label>`).join('')+`<button class="rima-poll-submit" type="button" data-submit-poll="${esc(p.id)}">إرسال التصويت</button><small class="rima-poll-note">اختيار واحد فقط، ولا يمكن تغييره بعد الإرسال.</small>`}</article>`;
+        return `<article class="rima-poll-card ${voted?'is-voted':''}" data-poll-id="${esc(p.id)}"><div class="rima-poll-kicker">✦ تصويت LUNA</div><h3>${esc(p.title)}</h3><p>${esc(p.question)}</p>${voted?`<div class="rima-poll-locked">✓ تم تسجيل اختيارك: <strong>${esc(selected?.label||'اختيارك')}</strong><br><small>ملاحظة: يمكنك التصويت مرة واحدة فقط ولا يمكن تغيير اختيارك.</small></div>`:options.map(o=>`<label class="rima-poll-option"><input type="radio" name="poll-${esc(p.id)}" value="${esc(o.id)}"><span>${esc(o.label)}</span></label>`).join('')+`<button class="rima-poll-submit" type="button" data-submit-poll="${esc(p.id)}">إرسال التصويت</button><small class="rima-poll-note">اختيار واحد فقط، ولا يمكن تغييره بعد الإرسال.</small>`}</article>`;
     }).join('');
     const ordinaryMarkup=items.length?items.map(renderItem).join(''):(error
         ?`<div class="rima-notice-empty"><span>✧</span><h3>لم نتمكن من تحميل الإشعارات</h3><p>${esc(error.message)}</p><small>حاول تحديث الصفحة بعد قليل.</small></div>`
