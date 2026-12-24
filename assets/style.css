@@ -5333,7 +5333,7 @@ body.purchase-page-open{overflow:hidden!important}
 }
 
 
-/* RIMA Store purchase flow refresh: clean account cards and guided two-step checkout. */
+/* LINA Store purchase flow refresh: clean account cards and guided two-step checkout. */
 .rima-account-teaser .account-card-body{gap:13px!important}
 .rima-account-teaser .account-card-body>.primary-button{width:100%;min-height:48px;border-radius:14px}
 .rima-purchase-heading{margin-bottom:18px}
