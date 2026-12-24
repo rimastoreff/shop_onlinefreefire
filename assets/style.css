@@ -9698,3 +9698,68 @@ body.dark-mode .rima-poll-locked{background:#20352b;color:#a9e2bd;border-color:#
     .hero-emblem{width:145px;height:145px;font-size:62px;border-radius:43px 30px 43px 30px}
     .hero-emblem:after{bottom:18px;font-size:9px}
 }
+
+
+/* LINA STORE — homepage lavender refresh only */
+.hero{
+  background:
+    radial-gradient(ellipse at 10% 12%,rgba(190,169,235,.34),transparent 36%),
+    radial-gradient(ellipse at 90% 82%,rgba(218,204,246,.42),transparent 39%),
+    linear-gradient(180deg,#fbf9ff 0%,#f3effb 100%)!important;
+}
+.hero:before,.hero:after{border-color:rgba(157,132,201,.22)!important}
+.hero-label{
+  border-color:#e3d9f4!important;
+  background:rgba(255,255,255,.88)!important;
+  color:#8064ad!important;
+  box-shadow:0 5px 16px rgba(128,100,173,.09)!important;
+}
+.hero h1{color:#403653!important}
+.hero h1 span{background:linear-gradient(100deg,#8f75c5 5%,#b39cdd 88%)!important;-webkit-background-clip:text!important}
+.hero-description{color:#776d89!important}
+.primary-button{
+  background:linear-gradient(110deg,#8d75c1,#aa96d5)!important;
+  box-shadow:0 9px 22px rgba(126,101,177,.22)!important;
+}
+.secondary-button{
+  border-color:#e2d9ef!important;color:#725c9d!important;
+  background:rgba(255,255,255,.9)!important;
+}
+.hero-visual{
+  border-color:rgba(218,207,239,.95)!important;
+  background:
+    radial-gradient(circle at 50% 48%,rgba(255,255,255,.96) 0 23%,transparent 24%),
+    radial-gradient(circle at 18% 20%,rgba(218,205,245,.92),transparent 42%),
+    radial-gradient(circle at 85% 85%,rgba(192,177,229,.78),transparent 48%),
+    linear-gradient(145deg,#f9f6ff,#ece6f8)!important;
+  box-shadow:0 22px 55px rgba(111,91,151,.13),inset 0 1px 0 #fff!important;
+}
+.hero-visual:before{color:#8069ac!important}
+.hero-visual:after{
+  color:#71618c!important;
+  background:rgba(255,255,255,.82)!important;
+  border-color:rgba(218,207,239,.9)!important;
+}
+.hero-emblem{
+  background:linear-gradient(145deg,#8068b5 4%,#b5a0dc 100%)!important;
+  box-shadow:0 25px 55px rgba(111,88,163,.28),inset 0 1px 10px rgba(255,255,255,.3)!important;
+}
+body.dark-mode .hero{
+  background:
+    radial-gradient(ellipse at 10% 12%,rgba(106,82,151,.24),transparent 36%),
+    radial-gradient(ellipse at 90% 82%,rgba(87,70,126,.25),transparent 39%),
+    linear-gradient(180deg,#211d2a 0%,#191621 100%)!important;
+}
+body.dark-mode .hero h1{color:#f3edf9!important}
+body.dark-mode .hero-description{color:#c7bdd5!important}
+body.dark-mode .hero-label{background:rgba(49,41,63,.9)!important;border-color:#514365!important;color:#c8b5eb!important}
+body.dark-mode .secondary-button{background:#292333!important;border-color:#514365!important;color:#d1c1ee!important}
+body.dark-mode .hero-visual{
+  background:
+    radial-gradient(circle at 50% 48%,rgba(57,47,73,.96) 0 23%,transparent 24%),
+    radial-gradient(circle at 18% 20%,rgba(83,66,112,.8),transparent 42%),
+    radial-gradient(circle at 85% 85%,rgba(67,54,95,.8),transparent 48%),
+    linear-gradient(145deg,#30283d,#211c2d)!important;
+  border-color:#4c405f!important;
+}
+body.dark-mode .hero-visual:after{background:rgba(44,36,57,.88)!important;color:#d0c3e4!important;border-color:#514365!important}
